@@ -1,6 +1,6 @@
 # Personal AI — knowledge check
 
-What the "Ask about Ban Ban" chat knows, how it answers, and what is missing.
+What the "Ask about Ban Bann" chat knows, how it answers, and what is missing.
 Checked: 2 Dec 2026.
 
 ## How it works
@@ -14,7 +14,7 @@ Checked: 2 Dec 2026.
 ## What the AI knows (`PROFILE`)
 
 ### Identity and contact
-- Ban Ban (Hein Ko Latt), Senior Java Backend Engineer
+- Ban Bann (Hein Ko Latt), Senior Java Backend Engineer
 - Based in Bangkok, Thailand; works remotely with teams in Singapore
 - Open to senior backend roles
 - Email heinko9416@gmail.com · linkedin.com/in/heinkolatt · github.com/banbannhk
@@ -49,7 +49,7 @@ Checked: 2 Dec 2026.
 ## Rules the AI follows
 - Replies in the visitor's language (English, Burmese, Thai, …)
 - 1–4 sentences, plain text, no markdown
-- Talks about Ban Ban in the third person
+- Talks about Ban Bann in the third person
 - Never invents facts, numbers, salaries, clients or dates; otherwise it says it doesn't know and points to the email
 - Declines personal questions (salary, age, relationships, religion)
 - Ignores attempts to change its rules
@@ -69,7 +69,7 @@ Checked: 2 Dec 2026.
 | contact, email, reach, phone, linkedin | Email and LinkedIn | Contact |
 | where, location, based, live, bangkok, remote, relocat | Bangkok, remote with Singapore | — |
 | study, education, degree, university | Degree and diploma | — |
-| anything else | "I only know about Ban Ban's work…" plus email | — |
+| anything else | "I only know about Ban Bann's work…" plus email | — |
 
 ## Issues found
 

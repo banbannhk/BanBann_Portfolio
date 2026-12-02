@@ -1,6 +1,6 @@
 import "./globals.css";
 
-export const metadata = { title: "Ban Ban · Backend Engineer" };
+export const metadata = { title: "Ban Bann · Backend Engineer" };
 
 export default function RootLayout({ children }) {
   return (

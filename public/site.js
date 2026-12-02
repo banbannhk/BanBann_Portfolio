@@ -102,7 +102,9 @@ filt.innerHTML='<span>Filter by</span>'+cats.map((c,i)=>{const n=c=="All"?P.leng
 const BG={port:"JP",api:"BB",ticket:"S",cart:"AS",shield:"TA",flow:"S"};
 grid.innerHTML=P.map(p=>`<a class="card" data-c="${p.c}" href="#work-${p.id}"><div class="th">${mock(p)}<span class="cbadge" aria-hidden="true">${BG[p.id]||''}</span></div><div class="body"><h4>${p.t} <span aria-hidden="true">↗</span></h4><p class="cdesc">${p.sum}</p><ul>${p.tags.slice(0,3).map(t=>`<li>${t}</li>`).join('')}<li class="cat">${p.c}</li></ul></div></a>`).join('');
 
-filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!="All"&&c.dataset.c!=b.dataset.c))});
+function pairGrid(){const vis=[...grid.querySelectorAll('.card:not(.hide)')];grid.querySelectorAll('.card').forEach(c=>c.classList.remove('has-r'));for(let i=0;i+1<vis.length;i+=2)vis[i].classList.add('has-r')}
+pairGrid();
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!="All"&&c.dataset.c!=b.dataset.c));pairGrid()});
 
 /* ---------- work detail pages (#work-<id>) ---------- */
 const det=document.getElementById('detail'),main=document.getElementById('main');
@@ -125,17 +127,12 @@ function detail(p){
  ${row('Tools',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
  <div class="pd-pn" role="navigation" aria-label="More projects"><div class="pd-pnh"><a href="#work-${pv.id}">← Previous project</a><a href="#work-${nx.id}">Next project →</a></div>
   <div class="pd-cards">${card(pv,'Previous')}${card(nx,'Next')}</div></div>
- <section class="pd-contact"><h2 class="pd-l">Contact</h2>
-  <p class="pd-big">Let's build the next one together.</p>
-  <a class="pd-mail" href="mailto:heinko9416@gmail.com">heinko9416@gmail.com</a>
-  <ul class="pd-soc"><li><a href="https://www.linkedin.com/in/heinkolatt" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/banbannhk" target="_blank" rel="noopener">GitHub</a></li><li><a href="#home">Home</a></li></ul>
- </section>
  </div>`;
 }
 function route(){
  const h=location.hash.slice(1),p=P.find(x=>"work-"+x.id==h);
- if(p){det.innerHTML=detail(p);det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Ban"}
- else{const was=main.hidden;det.hidden=true;main.hidden=false;document.title="Ban Ban · Backend Engineer";if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+ if(p){det.innerHTML=detail(p);det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Bann"}
+ else{const was=main.hidden;det.hidden=true;main.hidden=false;document.title="Ban Bann · Backend Engineer";if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 }
 addEventListener('hashchange',route);route();
 
@@ -179,7 +176,7 @@ if(ty)tick();
   const NS='http://www.w3.org/2000/svg';
   /* nodes: [id, wideLabel, midLabel, narrowLabel] */
   const CO={
-   codigo:{name:'Codigo · Jurong Port',tag:'Berth booking',color:'#6ea8fe',
+   codigo:{name:'Codigo',tag:'Berth booking',color:'#6ea8fe',
     hubSub:'ECS Fargate · Kafka · SNS/SQS',seqSub:'GraphQL → SNS / SQS',total:31,
     hub:['Spring Boot','ECS Fargate · DSL','ECS Fargate'],
     L:[['web','Web · GraphQL','Web · GraphQL','GraphQL'],['apigw','API Gateway','API Gateway','API GW'],['bff','BFF · Spring Security','BFF · Security','BFF · Auth']],
@@ -192,7 +189,7 @@ if(ty)tick();
      {f:2,t:4,l:'SNS → SQS',log:'aws: SNS fan-out → SQS queue → Lambda async workflow',e:['sns','lambda']},
      {f:2,t:1,l:'201 Created',r:1,log:'oracle: berth B3 reserved · redis cache refreshed',e:['db','redis']},
      {f:1,t:0,l:'OK · confirmed',r:1,log:'200 OK  berth B3 confirmed · ECS Fargate',e:['web','apigw']}]},
-   sistic:{name:'SISTIC',tag:'Ticket checkout',color:'#fb7185',
+   sistic:{name:'SISTIC',tag:'Ticket checkout',color:'#f07186',
     hubSub:'Spring Boot · RabbitMQ · Redis',seqSub:'REST → Redis → Oracle',total:18,
     hub:['Spring Boot · MVC','Hibernate · Docker','Hibernate'],
     L:[['web','Web · Box office','Box office','Box office'],['rest','REST APIs','REST APIs','REST APIs'],['partner','Partner systems','Partner systems','Partners']],
@@ -211,10 +208,11 @@ if(ty)tick();
   function movePill(immediate){
    const btn=tabs.find(b=>b.dataset.co==co);
    if(!pill||!btn)return;
-   if(immediate)pill.style.transition='none';
+   if(immediate)pill.classList.remove('anim');
+   else pill.classList.add('anim');
    pill.style.width=btn.offsetWidth+'px';
    pill.style.transform=`translate3d(${btn.offsetLeft}px,0,0)`;
-   if(immediate){void pill.offsetWidth;pill.style.transition='';}
+   if(immediate)requestAnimationFrame(()=>requestAnimationFrame(()=>pill.classList.add('anim')));
   }
   function swapSub(el,text,anim){
    if(!el)return;
@@ -228,8 +226,8 @@ if(ty)tick();
    tmp.innerHTML=html;
    const next=tmp.firstElementChild;
    if(!anim||still||!prev.length){el.innerHTML='';el.appendChild(next);return;}
-   prev.forEach(s=>{s.classList.remove('entering','anim-in');s.classList.add('leaving');setTimeout(()=>s.remove(),440);});
-   next.classList.add('entering','anim-in');
+   prev.forEach(s=>{s.classList.remove('entering');s.classList.add('leaving');setTimeout(()=>s.remove(),380);});
+   next.classList.add('entering');
    el.appendChild(next);
    void next.getBoundingClientRect();
    requestAnimationFrame(()=>next.classList.remove('entering'));
@@ -310,13 +308,70 @@ if(ty)tick();
 
 
 const nav=document.getElementById('nav'),top=document.getElementById('top');
-addEventListener('scroll',()=>{const y=scrollY>40;nav.classList.toggle('on',y);top.classList.toggle('on',scrollY>600)},{passive:true});
+const navLinks=[...document.querySelectorAll('#navLinks a[data-sec]')],navLine=document.getElementById('navLine');
+let navActive='home',navLock='',navLockTimer=0;
+function moveNavLine(immediate){
+ const a=navLinks.find(x=>x.dataset.sec==navActive);
+ if(!navLine||!a||!a.offsetWidth)return;
+ if(immediate)navLine.classList.remove('anim');
+ else navLine.classList.add('anim');
+ navLine.style.width=a.offsetWidth+'px';
+ navLine.style.transform=`translate3d(${a.offsetLeft}px,0,0)`;
+ navLine.classList.add('ready');
+ if(immediate)requestAnimationFrame(()=>requestAnimationFrame(()=>navLine.classList.add('anim')));
+}
+function setNav(id,immediate=false){
+ const a=navLinks.find(x=>x.dataset.sec==id);
+ if(!a)return;
+ const changed=navActive!==id;
+ navActive=id;
+ navLinks.forEach(x=>{const on=x===a;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ if(changed||immediate||!navLine.classList.contains('ready'))moveNavLine(immediate);
+}
+function navScroll(immediate=false){
+ const y=scrollY,docH=document.documentElement.scrollHeight-innerHeight;
+ nav.classList.toggle('on',y>40);
+ top.classList.toggle('on',y>600);
+ if(!main||main.hidden){
+  const ct=document.getElementById('contact');
+  const atCt=(ct&&ct.getBoundingClientRect().top<=Math.max(110,innerHeight*.5))||(docH>0&&y>=docH-24);
+  setNav(atCt?'contact':'work',immediate);
+  return;
+ }
+ if(navLock){
+  const target=document.getElementById(navLock);
+  if(target&&Math.abs(target.getBoundingClientRect().top-72)<64){navLock='';clearTimeout(navLockTimer)}
+  else return;
+ }
+ let id='home';
+ if(y<40){id='home'}
+ else if(docH>0&&y>=docH-24){id=navLinks.at(-1).dataset.sec}
+ else{
+  const cut=Math.max(110,innerHeight*.34);
+  for(const a of navLinks){
+   const sec=document.getElementById(a.dataset.sec);
+   if(sec&&sec.getBoundingClientRect().top<=cut)id=a.dataset.sec;
+  }
+ }
+ setNav(id,immediate);
+}
+navLinks.forEach(a=>a.addEventListener('click',()=>{
+ const id=a.dataset.sec;
+ navLock=id;clearTimeout(navLockTimer);
+ navLockTimer=setTimeout(()=>{navLock='';navScroll()},850);
+ setNav(id,false);
+}));
+addEventListener('scroll',()=>navScroll(false),{passive:true});
+addEventListener('resize',()=>{moveNavLine(true);navScroll(true)});
+addEventListener('hashchange',()=>{if(main&&main.hidden)setNav('work',false);else setTimeout(()=>navScroll(false),60)});
+document.fonts?.ready?.then(()=>moveNavLine(true));
+if(main&&main.hidden)setNav('work',true);else navScroll(true);
 top.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
 
-/* ---------- Ask about Ban Ban (DeepSeek via /api/chat) ---------- */
+/* ---------- Ask about Ban Bann (DeepSeek via /api/chat) ---------- */
 const askBtn=document.getElementById('askBtn'),ask=document.getElementById('ask'),msgs=document.getElementById('msgs'),sugs=document.getElementById('sugs'),form=document.getElementById('askForm'),inp=document.getElementById('askIn'),demo=document.getElementById('demo');
 const SUG=["Is he open to work?","What's his tech stack?","Tell me about SISTIC","Has he used AWS?","How do I contact him?"];
-const HELLO="Hi! I'm an AI that knows Ban Ban's work. Ask me about his experience, projects or skills.";
+const HELLO="Hi! I'm an AI that knows Ban Bann's work. Ask me about his experience, projects or skills.";
 let hist=[],busy=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function add(role,text,link){const d=document.createElement('div');d.className='m '+(role=='user'?'u':'a');
@@ -334,8 +389,8 @@ form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
 
 /* offline answers from the CV, used when /api/chat is not reachable (e.g. this preview) */
 function local(q){const my=/[က-႟]/.test(q),t=q.toLowerCase(),has=(...k)=>k.some(x=>t.includes(x));
- if(my)return["ကျွန်တော်က Ban Ban ရဲ့ အလုပ်အကြောင်းကို ဖြေပေးတဲ့ AI ပါ။ သူက Bangkok မှာနေတဲ့ Senior Java Backend Engineer ဖြစ်ပြီး အတွေ့အကြုံ ၈ နှစ်ကျော် ရှိပါတယ်။ အသေးစိတ် သိချင်ရင် heinko9416@gmail.com ကို ဆက်သွယ်နိုင်ပါတယ်။"];
- if(has("open","hire","hiring","available","job","role","freelance"))return["Yes. Ban Ban is open to senior backend roles. He's based in Bangkok and already works remotely with teams in Singapore. Email: heinko9416@gmail.com",["Contact","#contact"]];
+ if(my)return["ကျွန်တော်က Ban Bann ရဲ့ အလုပ်အကြောင်းကို ဖြေပေးတဲ့ AI ပါ။ သူက Bangkok မှာနေတဲ့ Senior Java Backend Engineer ဖြစ်ပြီး အတွေ့အကြုံ ၈ နှစ်ကျော် ရှိပါတယ်။ အသေးစိတ် သိချင်ရင် heinko9416@gmail.com ကို ဆက်သွယ်နိုင်ပါတယ်။"];
+ if(has("open","hire","hiring","available","job","role","freelance"))return["Yes. Ban Bann is open to senior backend roles. He's based in Bangkok and already works remotely with teams in Singapore. Email: heinko9416@gmail.com",["Contact","#contact"]];
  if(has("aws","cloud","lambda","fargate","serverless"))return["Yes. He's an AWS Certified Developer – Associate. At Jurong Port he runs services on ECS Fargate and builds serverless flows with Lambda, API Gateway, SNS and SQS.",["See the port project","#work-port"]];
  if(has("sistic","ticket","90%"))return["At SISTIC (Feb 2022 – Aug 2025) he built e-ticketing, events, sales and fee modules for clients like Marina Bay Sands and Jewel. He cut query response time by 90% and kept the platform stable for 1,000+ concurrent users.",["Open case study","#work-ticket"]];
  if(has("kafka","rabbit","redis","message","event"))return["He uses Kafka for event streaming (Jurong Port, his Booking API), RabbitMQ for integrations at SISTIC, and Redis for caching and distributed locks (Redisson)."];
@@ -345,7 +400,7 @@ function local(q){const my=/[က-႟]/.test(q),t=q.toLowerCase(),has=(...k)=>k.s
  if(has("contact","email","reach","phone","linkedin"))return["Email heinko9416@gmail.com, or find him on LinkedIn (linkedin.com/in/heinkolatt).",["Contact","#contact"]];
  if(has("where","location","based","live","bangkok","remote","relocat"))return["He's based in Bangkok, Thailand, and works remotely with teams in Singapore."];
  if(has("study","education","degree","university"))return["B.C.Sc. from the University of Computer Studies, Yangon, plus a Professional Diploma in Software Engineering from ICTTI."];
- return["I only know about Ban Ban's work, so I can't answer that one. You can ask him directly at heinko9416@gmail.com."]}
+ return["I only know about Ban Bann's work, so I can't answer that one. You can ask him directly at heinko9416@gmail.com."]}
 
 async function send(q){q=q.trim();if(!q||busy)return;busy=true;inp.value='';sugs.hidden=true;form.querySelector('button').disabled=true;
  add('user',q);hist.push({role:'user',content:q});
