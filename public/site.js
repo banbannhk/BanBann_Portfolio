@@ -1,13 +1,21 @@
 {
 const P=[
  {id:"port",t:"Jurong Port · Berth & Boat Booking",c:"Microservices",w:1,brand:"#0b3b8c",acc:"#f5b700",app:"Port Booking",
-  client:"Jurong Port Pte Ltd (via Codigo)",role:"Senior Backend Developer",period:"Sep 2025 – Present",
-  sum:"A web application for boat booking and berth management at Singapore's leading multipurpose port.",
-  ch:"Berth availability, bookings and partner systems all change in real time. The backend has to keep many services in sync, stay secure, and scale on the cloud.",
+  company:"Codigo – The Mobile App Company",client:"Jurong Port Pte Ltd",role:"Senior Backend Developer",period:"Sep 2025 – Present",
+  sum:"Boat booking and berth management backend for Singapore's next-generation multipurpose port (Transportation & Logistics), delivered at Codigo for client Jurong Port Pte Ltd.",
+  ch:"Coordinating real-time berth availability, vessel bookings, and partner integrations for Singapore's leading multipurpose port requires a secure, event-driven, cloud-native backend built across cross-functional teams.",
+  resp:[
+   ["Port & Berth Booking Platform","Developing the web application backend for boat booking and berth management serving Singapore's leading multipurpose port."],
+   ["Event-Driven Microservices","Built Core Java and Spring Boot microservices using Apache Kafka for event streaming and REST APIs / GraphQL for seamless frontend integration."],
+   ["AWS ECS Fargate & Serverless","Deployed containerized microservices on AWS ECS Fargate and built serverless integrations using AWS Lambda, API Gateway, and SNS/SQS for asynchronous event-driven workflows."],
+   ["BFF, DSL & Spring Security","Implemented the Backend-for-Frontend (BFF) service pattern and Domain Service Layer (DSL) services with Spring Security for secure authentication and authorization."],
+   ["Database Design & Caching","Designed Oracle and PostgreSQL schemas for berth availability and booking management with Redis caching optimization."],
+   ["Cross-Functional Delivery (Remote)","Collaborated remotely from Bangkok with UI/UX designers, QA engineers, engineering managers, and product managers to deliver end-to-end booking solutions."]
+  ],
   built:["Microservices with Spring Boot, using Apache Kafka for event streaming","REST and GraphQL APIs for smooth integration with the web app","Containerised services on AWS ECS Fargate","Serverless integrations with AWS Lambda, API Gateway and SNS/SQS for async workflows","BFF and DSL services secured with Spring Security","Oracle schemas for berth availability and bookings, with Redis caching"],
   arch:[["Web app"],["API Gateway","BFF service"],["Booking service","Berth service","DSL services"],["Kafka","SNS / SQS","Lambda"],["Oracle","PostgreSQL","Redis"]],hl:2,
-  hls:["Event-driven with Kafka and SNS/SQS","Containerised on AWS ECS Fargate","Secure BFF layer with Spring Security"],
-  tags:["Java","Spring Boot","Kafka","GraphQL","ECS Fargate","Lambda","API Gateway","SNS","SQS","Spring Security","Oracle","PostgreSQL","Redis"]},
+  hls:["Company: Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Remote from Bangkok)","Cloud-native on AWS ECS Fargate with serverless Lambda, API Gateway, and SNS/SQS async workflows","Secure BFF & DSL architecture with Spring Security, Apache Kafka streaming, Oracle/PostgreSQL, and Redis"],
+  tags:["Core Java","Spring Boot","AWS ECS Fargate","AWS Lambda","API Gateway","SNS","SQS","Apache Kafka","REST APIs","GraphQL","Spring Security","BFF Services","DSL Services","Oracle","PostgreSQL","Redis"]},
  {id:"api",t:"Booking System API",c:"Open source",brand:"#1f2937",acc:"#5fd3f3",app:"ClassBook",
   client:"Personal project",role:"Backend Engineer",period:"Open source",link:"https://github.com/banbannhk/booking",
   sum:"A backend API for a mobile class booking app, with user management, credits and automated workflows.",
@@ -100,44 +108,157 @@ const cats=["All",...new Set(P.map(p=>p.c))];
 const filt=document.getElementById('filter'),grid=document.getElementById('grid');
 filt.innerHTML='<span>Filter by</span>'+cats.map((c,i)=>{const n=c=="All"?P.length:P.filter(p=>p.c==c).length;return(i?'<span>/</span>':'')+`<button aria-pressed="${!i}" data-c="${c}">${c}<sup>${String(n).padStart(2,'0')}</sup></button>`}).join('');
 const BG={port:"JP",api:"BB",ticket:"S",cart:"AS",shield:"TA",flow:"S"};
-grid.innerHTML=P.map(p=>`<a class="card" data-c="${p.c}" href="#work-${p.id}"><div class="th">${mock(p)}<span class="cbadge" aria-hidden="true">${BG[p.id]||''}</span></div><div class="body"><h4>${p.t} <span aria-hidden="true">↗</span></h4><p class="cdesc">${p.sum}</p><ul>${p.tags.slice(0,3).map(t=>`<li>${t}</li>`).join('')}<li class="cat">${p.c}</li></ul></div></a>`).join('');
+grid.innerHTML=P.map(p=>`<a class="card" data-c="${p.c}" href="#work-${p.id}"><div class="th">${mock(p)}<span class="cbadge" aria-hidden="true">${BG[p.id]||''}</span></div><div class="body"><h4>${p.t} <span aria-hidden="true">↗</span></h4>${p.company?`<p class="cmeta">Company: ${p.company.split(' – ')[0]} · Client: ${p.client}</p>`:''}<p class="cdesc">${p.sum}</p><ul>${p.tags.slice(0,3).map(t=>`<li>${t}</li>`).join('')}<li class="cat">${p.c}</li></ul></div></a>`).join('');
 
 function pairGrid(){const vis=[...grid.querySelectorAll('.card:not(.hide)')];grid.querySelectorAll('.card').forEach(c=>c.classList.remove('has-r'));for(let i=0;i+1<vis.length;i+=2)vis[i].classList.add('has-r')}
 pairGrid();
 filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!="All"&&c.dataset.c!=b.dataset.c));pairGrid()});
 
+/* ---------- Jurong Port recruiter architecture & ownership showcase ---------- */
+const JP_FLOWS={
+ booking:{label:'Berth Booking Flow',path:'Web App (GraphQL / REST) → API Gateway → BFF (Spring Security) → Booking & DSL (ECS Fargate) → Oracle / PostgreSQL + Redis → Kafka',
+  note:'End-to-end reservation flow: BFF enforces Spring Security authentication before Spring Boot microservices on AWS ECS Fargate persist berth records to Oracle/PostgreSQL, refresh Redis, and publish booking events to Apache Kafka.',
+  nodes:['web','apigw','bff','booking','dsl','kafka','oracle','pg','redis'],
+  edges:['e-web-gw','e-gw-bff','e-bff-book','e-bff-dsl','e-book-kafka','e-dsl-ora','e-ora-pg','e-dsl-redis']},
+ serverless:{label:'AWS Serverless (SNS · SQS · Lambda)',path:'Booking Service (ECS Fargate) → AWS SNS → SQS → AWS Lambda Workers + Apache Kafka',
+  note:'Asynchronous event-driven workflows on AWS: Booking Service fans out notifications and downstream tasks through SNS/SQS to AWS Lambda workers so partner workflows scale independently without slowing down core bookings.',
+  nodes:['booking','kafka','sns','lambda'],
+  edges:['e-book-kafka','e-book-sns','e-sns-lam']},
+ cache:{label:'Berth Availability Read',path:'Web App (GraphQL) → API Gateway → BFF (Spring Security) → Berth Service (ECS Fargate) → Redis Cache (Oracle fallback)',
+  note:'High-frequency berth schedule queries resolve through Redis caching first with clean fallback to tuned Oracle berth schemas — built alongside UI/UX, QA, and Product teams for responsive port operations.',
+  nodes:['web','apigw','bff','berth','redis','oracle'],
+  edges:['e-web-gw','e-gw-bff','e-bff-berth','e-berth-redis','e-berth-ora']}
+};
+const JP_NODES={
+ web:['Web App · REST & GraphQL','Boat booking and berth management interface delivered with UI/UX designers and integrated via GraphQL and REST APIs.'],
+ apigw:['AWS API Gateway','Managed AWS edge entrypoint routing REST and GraphQL requests into the secured BFF boundary.'],
+ bff:['BFF Service · Spring Security','Backend-for-Frontend pattern isolating authentication, authorization (Spring Security), and client-tailored aggregation.'],
+ booking:['Booking Service · AWS ECS Fargate','Containerized Core Java / Spring Boot microservice handling vessel booking transactions and event publishing.'],
+ berth:['Berth Service · AWS ECS Fargate','Containerized Spring Boot microservice managing real-time berth availability, schedules, and Redis-backed reads.'],
+ dsl:['DSL Services · Domain Service Layer','Domain Service Layer encapsulating core port business rules, Spring Security authorization, and data orchestration.'],
+ kafka:['Apache Kafka · Event Streaming','Distributed event backbone keeping booking, berth, and port services synchronized in real time.'],
+ sns:['AWS SNS · SQS','Managed pub/sub fan-out (SNS) and durable queues (SQS) powering reliable asynchronous workflows.'],
+ lambda:['AWS Lambda · Serverless Integrations','Serverless workers triggered by SNS/SQS for decoupled async event processing with zero server overhead.'],
+ oracle:['Oracle DB · Berth & Booking Schemas','Designed relational schemas for berth availability and booking lifecycles with performance optimization.'],
+ pg:['PostgreSQL · Domain Persistence','Relational database supporting microservices storage alongside Oracle.'],
+ redis:['Redis Cache · Availability Optimization','In-memory caching layer accelerating berth availability lookups and reducing load on Oracle.']
+};
+function portShowcase(){
+ const z=(x,y,w,h,t)=>`<g class="jp-zone"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text x="${x+12}" y="${y+18}">${t}</text></g>`;
+ const nd=(id,x,y,w,h,t,s,hl)=>`<g class="jp-node${hl?' core':''}" data-node="${id}" tabindex="0" role="button" aria-label="${t} ${s}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="nt" x="${x+w/2}" y="${y+h/2-(s?4:-4)}" text-anchor="middle">${t}</text>${s?`<text class="ns" x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle">${s}</text>`:''}</g>`;
+ const ed=(id,d)=>`<path class="jp-e" id="${id}" data-edge="${id}" d="${d}"/>`;
+ const edges=[
+  ['e-web-gw','M86 138 V194'],['e-gw-bff','M150 220 C177 220 177 166 204 166'],
+  ['e-bff-book','M332 166 C360 166 360 79 388 79'],['e-bff-berth','M332 166 H388'],['e-bff-dsl','M332 166 C360 166 360 253 388 253'],
+  ['e-book-kafka','M544 79 C583 79 583 62 622 62'],['e-book-sns','M544 79 C583 79 583 121 622 121'],['e-sns-lam','M746 121 H772'],
+  ['e-berth-ora','M544 166 C583 166 583 218 622 218'],['e-berth-redis','M544 166 C583 166 583 276 622 276'],
+  ['e-dsl-ora','M544 253 C583 253 583 230 622 230'],['e-dsl-redis','M544 253 C583 253 583 288 622 288'],['e-ora-pg','M752 225 H766']
+ ];
+ const svg=`<svg class="jp-svg" viewBox="0 0 920 330" role="img" aria-label="Interactive Jurong Port backend architecture at Codigo showing Web App, AWS API Gateway, BFF with Spring Security, Spring Boot microservices on ECS Fargate, Kafka, AWS SNS SQS Lambda, Oracle, PostgreSQL, and Redis">
+  <defs><marker id="jp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8fe"/></marker></defs>
+  ${z(10,10,152,310,'CLIENT & EDGE')}
+  ${z(192,10,152,310,'SECURITY & BFF')}
+  ${z(374,10,184,310,'AWS ECS FARGATE')}
+  ${z(608,10,302,148,'ASYNC EVENTS & SERVERLESS')}
+  ${z(608,172,302,148,'DATABASE & CACHING')}
+  ${edges.map(([id,d])=>ed(id,d)).join('')}
+  <g class="jp-pkts">${edges.map(([id],k)=>`<circle class="jp-pkt" data-edge="${id}" r="2.6"><animateMotion dur="${1.9+(k%4)*.28}s" begin="-${k*.35}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`).join('')}</g>
+  ${nd('web',22,86,128,52,'Web App','REST · GraphQL')}
+  ${nd('apigw',22,194,128,52,'API Gateway','AWS Edge')}
+  ${nd('bff',204,136,128,60,'BFF Service','Spring Security',1)}
+  ${nd('booking',388,52,156,54,'Booking Service','Spring Boot',1)}
+  ${nd('berth',388,139,156,54,'Berth Service','Spring Boot',1)}
+  ${nd('dsl',388,226,156,54,'DSL Services','Domain Layer',1)}
+  ${nd('kafka',622,40,274,44,'Apache Kafka','Event Streaming')}
+  ${nd('sns',622,98,124,46,'AWS SNS · SQS','Async Fan-out')}
+  ${nd('lambda',772,98,124,46,'AWS Lambda','Serverless Jobs')}
+  ${nd('oracle',622,202,130,46,'Oracle DB','Berth Schemas')}
+  ${nd('pg',766,202,130,46,'PostgreSQL','Service Store')}
+  ${nd('redis',622,260,274,46,'Redis Cache','Berth Availability Cache')}
+ </svg>`;
+ return `<div class="jp-show" id="jpShow">
+  <div class="jp-head">
+   <div class="jp-tabs" role="tablist" aria-label="Architecture flows">
+    ${Object.entries(JP_FLOWS).map(([k,v],idx)=>`<button type="button" role="tab" data-flow="${k}" aria-selected="${!idx}">${v.label}</button>`).join('')}
+   </div>
+   <span class="jp-badge">Click any service to inspect</span>
+  </div>
+  <div class="jp-canvas">${svg}</div>
+  <div class="jp-foot">
+   <p class="jp-path" id="jpPath"></p>
+   <p class="jp-note" id="jpNote"></p>
+  </div>
+ </div>
+ <div class="jp-own" aria-label="End-to-end engineering ownership">
+  <div class="jp-oc"><span>01 · APIs &amp; Microservices</span><b>Core Java · Spring Boot</b><p>Booking, Berth, BFF &amp; DSL services exposed via REST APIs and GraphQL.</p></div>
+  <div class="jp-oc"><span>02 · AWS Cloud &amp; Serverless</span><b>ECS Fargate · Lambda · SNS/SQS</b><p>Containerized services on Fargate with API Gateway and SNS/SQS async flows.</p></div>
+  <div class="jp-oc"><span>03 · Streaming &amp; Data</span><b>Kafka · Oracle · PostgreSQL · Redis</b><p>Event streaming with Kafka, berth/booking schemas in Oracle, caching in Redis.</p></div>
+  <div class="jp-oc"><span>04 · Security &amp; Delivery</span><b>Spring Security · Cross-Team</b><p>Remote from Bangkok collaborating with UI/UX, QA, Engineering &amp; Product Managers.</p></div>
+ </div>`;
+}
+function initPortShowcase(){
+ const box=document.getElementById('jpShow');if(!box)return;
+ const tabs=[...box.querySelectorAll('.jp-tabs button')],nodes=[...box.querySelectorAll('.jp-node')],edges=[...box.querySelectorAll('.jp-e')],pkts=[...box.querySelectorAll('.jp-pkt')],pathEl=document.getElementById('jpPath'),noteEl=document.getElementById('jpNote');
+ function setFlow(key){
+  const f=JP_FLOWS[key];if(!f)return;
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.flow==key));
+  nodes.forEach(n=>{const on=f.nodes.includes(n.dataset.node);n.classList.toggle('on',on);n.classList.toggle('dim',!on);n.classList.remove('pick')});
+  edges.forEach(e=>{const on=f.edges.includes(e.dataset.edge);e.classList.toggle('on',on);if(on)e.setAttribute('marker-end','url(#jp-arr)');else e.removeAttribute('marker-end')});
+  pkts.forEach(p=>p.classList.toggle('on',f.edges.includes(p.dataset.edge)));
+  pathEl.textContent=f.path;noteEl.textContent=f.note;
+ }
+ function inspectNode(id){
+  const info=JP_NODES[id];if(!info)return;
+  nodes.forEach(n=>{const hit=n.dataset.node==id;n.classList.toggle('pick',hit);n.classList.toggle('on',hit);n.classList.toggle('dim',!hit)});
+  edges.forEach(e=>{e.classList.remove('on');e.removeAttribute('marker-end')});
+  pkts.forEach(p=>p.classList.remove('on'));
+  tabs.forEach(b=>b.setAttribute('aria-selected','false'));
+  pathEl.textContent=info[0];noteEl.textContent=info[1];
+ }
+ tabs.forEach(b=>b.addEventListener('click',()=>setFlow(b.dataset.flow)));
+ nodes.forEach(n=>{
+  n.addEventListener('click',()=>inspectNode(n.dataset.node));
+  n.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();inspectNode(n.dataset.node)}});
+ });
+ setFlow('booking');
+}
+
 /* ---------- work detail pages (#work-<id>) ---------- */
 const det=document.getElementById('detail'),main=document.getElementById('main');
 function detail(p){
  const i=P.indexOf(p),pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
- const arch=p.arch.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==p.hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('');
+ const arch=p.id=='port'?portShowcase():`<div class="arch">${p.arch.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==p.hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('')}</div>`;
  const row=(label,body,w)=>`<section class="pd-row${w?' pd-wide':''}"><h2 class="pd-l">${label}</h2><div class="pd-r">${body}</div></section>`;
  const rules=a=>`<ul class="pd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- const card=(q,dir)=>`<a class="pd-card" href="#work-${q.id}"><div class="pd-th">${mock(q)}</div><div class="pd-cb"><h3>${q.t} <span aria-hidden="true">↗</span></h3><p>${q.client}</p></div><span class="sr-only">${dir} project</span></a>`;
+ const resps=a=>`<ul class="pd-list pd-resp">${a.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>`;
+ const meta=p.company
+  ?`<div><dt>Company</dt><dd>${p.company}</dd></div><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div>`
+  :`<div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div><div><dt>Type</dt><dd>${p.c}</dd></div>`;
+ const card=(q,dir)=>`<a class="pd-card" href="#work-${q.id}"><div class="pd-th">${mock(q)}</div><div class="pd-cb"><h3>${q.t} <span aria-hidden="true">↗</span></h3><p>${q.company?`${q.company.split(' – ')[0]} · Client: ${q.client}`:q.client}</p></div><span class="sr-only">${dir} project</span></a>`;
  return `<div class="pd">
  <div class="pd-top"><a class="back" href="#work">← All work</a><span class="pd-l">${p.c}</span></div>
  <header class="pd-hero"><h1>${p.t}</h1><p>${p.sum}</p>
   ${p.link?`<p><a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a></p>`:''}</header>
- <dl class="pd-meta"><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div><div><dt>Type</dt><dd>${p.c}</dd></div></dl>
+ <dl class="pd-meta">${meta}</dl>
  <div class="pd-img">${mock(p).replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"')}<p class="note">Sample mockup image.</p></div>
  ${row('Challenge',`<p class="pd-lead">${p.ch}</p>`)}
- ${row('What I built',rules(p.built))}
- ${row('Architecture',`<div class="arch">${arch}</div>`,1)}
+ ${p.resp?row('Key responsibilities',resps(p.resp)):row('What I built',rules(p.built))}
+ ${row(p.id=='port'?'System architecture & ownership':'Architecture',arch,1)}
  ${row('Highlights',rules(p.hls))}
- ${row('Tools',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
+ ${row('Technical environment',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
  <div class="pd-pn" role="navigation" aria-label="More projects"><div class="pd-pnh"><a href="#work-${pv.id}">← Previous project</a><a href="#work-${nx.id}">Next project →</a></div>
   <div class="pd-cards">${card(pv,'Previous')}${card(nx,'Next')}</div></div>
  </div>`;
 }
 function route(){
  const h=location.hash.slice(1),p=P.find(x=>"work-"+x.id==h);
- if(p){det.innerHTML=detail(p);det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Bann"}
+ if(p){det.innerHTML=detail(p);if(p.id=='port')initPortShowcase();det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Bann"}
  else{const was=main.hidden;det.hidden=true;main.hidden=false;document.title="Ban Bann · Backend Engineer";if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 }
 addEventListener('hashchange',route);route();
 
 const E=[
- {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Now",m:"Client: Jurong Port, Singapore · Remote from Bangkok",b:["Building boat booking and berth management for Singapore's leading multipurpose port","Spring Boot microservices with Kafka event streaming, REST and GraphQL","Deployed on AWS ECS Fargate; serverless flows with Lambda, API Gateway, SNS/SQS","BFF and DSL services secured with Spring Security; Oracle schemas with Redis caching"],t:["Java","Spring Boot","Kafka","GraphQL","ECS Fargate","Lambda","API Gateway","SNS / SQS","Spring Security","Oracle","PostgreSQL","Redis","Splunk"]},
+ {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Now",m:"Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Singapore) · Remote from Bangkok",b:["Developing boat booking and berth management backend for Singapore's leading multipurpose port","Built Core Java & Spring Boot microservices with Apache Kafka event streaming, REST APIs and GraphQL","Deployed containerized services on AWS ECS Fargate; serverless async flows with Lambda, API Gateway and SNS/SQS","Implemented BFF and DSL services with Spring Security; designed Oracle schemas with Redis caching","Collaborated with UI/UX designers, QA engineers, engineering managers and product managers on end-to-end delivery"],t:["Core Java","Spring Boot","Kafka","REST","GraphQL","ECS Fargate","Lambda","API Gateway","SNS / SQS","Spring Security","BFF / DSL","Oracle","PostgreSQL","Redis"]},
  {r:"Product Engineer @ SISTIC.com",y:"Feb 2022 – Aug 2025",m:"Enterprise ticketing platform, Singapore · Remote",b:["Built e-ticketing, events, sales, venues and fee modules for clients like MBS and Jewel","Microservices and REST APIs with RabbitMQ for third-party integrations","Cut query response time by 90%, handling 1,000+ concurrent users with Redis and native SQL","Production support and stability during high-traffic events; JasperReports reporting"],t:["Spring MVC","Spring Boot","Hibernate","REST","RabbitMQ","Redis","Oracle","GCP Graylog","JasperReports","Jenkins","Docker"]},
  {r:"Software Engineer @ Advent-Soft",y:"Feb 2020 – Jan 2022",m:"E-commerce for Southeast Asian markets",b:["API solutions connecting mobile and web e-commerce","Cart, purchase, membership and reporting features","Bug fixing, optimisation, and mentoring junior developers"],t:["Java","Spring Boot","Hibernate","REST","MySQL","JasperReports","jQuery"]},
  {r:"Junior Software Engineer @ Thuriya ACE",y:"Jan 2018 – Jan 2020",m:"Insurance systems for Myanmar's financial sector",b:["Customised GGI and FNI insurance projects to client needs","Production support, bug fixing and client training","Performance and business reports with JasperReports"],t:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports"]}
@@ -367,6 +488,13 @@ addEventListener('hashchange',()=>{if(main&&main.hidden)setNav('work',false);els
 document.fonts?.ready?.then(()=>moveNavLine(true));
 if(main&&main.hidden)setNav('work',true);else navScroll(true);
 top.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
+const copyBtn=document.getElementById('copyMail');
+if(copyBtn)copyBtn.addEventListener('click',async()=>{
+ const mail=copyBtn.dataset.mail||'heinko9416@gmail.com',lbl=copyBtn.querySelector('.ct-lbl')||copyBtn;
+ try{await navigator.clipboard.writeText(mail)}catch(_){const ta=document.createElement('textarea');ta.value=mail;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+ copyBtn.classList.add('copied');lbl.textContent='Copied ✓';
+ setTimeout(()=>{copyBtn.classList.remove('copied');lbl.textContent='Copy email'},1800);
+});
 
 /* ---------- Ask about Ban Bann (DeepSeek via /api/chat) ---------- */
 const askBtn=document.getElementById('askBtn'),ask=document.getElementById('ask'),msgs=document.getElementById('msgs'),sugs=document.getElementById('sugs'),form=document.getElementById('askForm'),inp=document.getElementById('askIn'),demo=document.getElementById('demo');
