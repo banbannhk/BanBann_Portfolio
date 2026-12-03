@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: body }} suppressHydrationWarning />
-      <Script src="/site.js" strategy="afterInteractive" />
+      <Script src="/site.js?v=35" strategy="afterInteractive" />
     </>
   );
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
+  <rect width="360" height="240" fill="#ffffff"/>
+  <g transform="translate(-81,-60)">
+    <path d="M130 170 L196 84 Q198 81 201 84 L230 122 L192 170 Z" fill="#00458c"/>
+    <path d="M196 84 Q198 81 203 81 L258 81 Q262 81 264 84 L296 125 L267 163 Z" fill="#0078c9"/>
+    <path d="M230 140 L273 173 L239 216 L205 171 Z" fill="#f16522"/>
+    <path d="M308 128 L392 128 L366 163 L281 163 Z" fill="#f16522"/>
+    <path d="M281 163 L338 163 L303 216 L239 216 Z" fill="#fdb913"/>
+  </g>
+  <text x="180" y="208" text-anchor="middle" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="2.2" fill="#18181f">AdventSoft</text>
+</svg>

@@ -1,249 +1,936 @@
 {
+const LOGOS={
+ jp:{src:'/img/logos/jurong-port-mark.png',alt:'Jurong Port',bg:'#ffffff',fit:'contain'},
+ codigo:{src:'/img/logos/codigo-tile.png',alt:'Codigo',bg:'#ee2a26',fit:'contain'},
+ sistic:{src:'/img/logos/sistic-badge.png',alt:'SISTIC',bg:'#003497',fit:'contain'},
+ mbs:{src:'/img/logos/mbs-crop.png',alt:'Marina Bay Sands',bg:'#e0e2d5',fit:'contain'},
+ advent:{src:'/img/logos/adventsoft-tile.svg',alt:'AdventSoft',bg:'#ffffff',fit:'contain'},
+ pro1:{src:'/img/logos/pro1-logo.png',alt:'PRO 1 Global Home Center',bg:'#ffffff',fit:'contain'},
+ linn:{src:'/img/logos/linn-logo.png',alt:'Linn IT Mart',bg:'#ffffff',fit:'contain'},
+ ggi:{src:'/img/logos/ggi-logo.png',alt:'GGI Insurance',bg:'#ffffff',fit:'contain'},
+ fni:{src:'/img/logos/fni-logo.svg',alt:'FNI General',bg:'#00aab4',fit:'contain'},
+ thuriya:{src:'/img/logos/thuriya-ace-tile.svg',alt:'Thuriya ACE',bg:'#eab738',fit:'contain'},
+ gh:{src:'/img/logos/github-tile.svg',alt:'GitHub',bg:'#1f2328',fit:'contain'}
+};
+const logoImg=(k,cls='')=>{const l=LOGOS[k];return l?`<span class="lgt${l.fit==='contain'?' pad':''}${cls?' '+cls:''}" style="background:${l.bg}" aria-hidden="true"><img src="${l.src}" alt="" style="object-fit:${l.fit}${l.pos?`;object-position:${l.pos}`:''}"></span>`:''};
 const P=[
- {id:"port",t:"Jurong Port · Berth & Boat Booking",c:"Microservices",w:1,brand:"#0b3b8c",acc:"#f5b700",app:"Port Booking",
-  company:"Codigo – The Mobile App Company",client:"Jurong Port Pte Ltd",role:"Senior Backend Developer",period:"Sep 2025 – Present",
-  sum:"Boat booking and berth management backend for Singapore's next-generation multipurpose port (Transportation & Logistics), delivered at Codigo for client Jurong Port Pte Ltd.",
-  ch:"Coordinating real-time berth availability, vessel bookings, and partner integrations for Singapore's leading multipurpose port requires a secure, event-driven, cloud-native backend built across cross-functional teams.",
+ {id:"port",t:"Berth & Boat Booking System",c:"Microservices",w:1,brand:"#24bdb6",acc:"#0f5f5b",app:"Port Booking",
+  company:"Codigo – The Mobile App Company",coKey:"codigo",client:"Jurong Port Pte Ltd",clKey:"jp",role:"Senior Backend Developer",period:"Sep 2025 – Present",
+  sum:"Event-driven Spring Boot microservices unifying web check-in, mobile gate-in, and berth–crane booking across AWS ECS Fargate, Kafka & Oracle.",
+  ch:"Jurong Port's vessel and cargo lifecycle spans three client systems — Web Portal check-in, Mobile App gate-in, and the Boat Booking Portal for assigning boats to berths and cranes. Keeping high-concurrency bookings, strict cargo validation, and async partner events consistent across ECS Fargate, Kafka, AWS serverless, and Oracle requires tight synchronization without hurting throughput.",
   resp:[
-   ["Port & Berth Booking Platform","Developing the web application backend for boat booking and berth management serving Singapore's leading multipurpose port."],
-   ["Event-Driven Microservices","Built Core Java and Spring Boot microservices using Apache Kafka for event streaming and REST APIs / GraphQL for seamless frontend integration."],
-   ["AWS ECS Fargate & Serverless","Deployed containerized microservices on AWS ECS Fargate and built serverless integrations using AWS Lambda, API Gateway, and SNS/SQS for asynchronous event-driven workflows."],
-   ["BFF, DSL & Spring Security","Implemented the Backend-for-Frontend (BFF) service pattern and Domain Service Layer (DSL) services with Spring Security for secure authentication and authorization."],
-   ["Database Design & Caching","Designed Oracle and PostgreSQL schemas for berth availability and booking management with Redis caching optimization."],
-   ["Cross-Functional Delivery (Remote)","Collaborated remotely from Bangkok with UI/UX designers, QA engineers, engineering managers, and product managers to deliver end-to-end booking solutions."]
+   ["3-System Port Workflow","Built backend services connecting Check-In (Web Portal), Gate-In (Mobile App), and Boat Booking with Berth & Crane assignment (Boat Booking Portal) for Singapore's leading multipurpose port."],
+   ["GraphQL BFF & Sync Pre-Validation","Implemented Backend-for-Frontend (BFF) and Domain Service Layer (DSL) services with Spring Security and Keycloak JWT; added synchronous REST pre-validation before async Kafka submission so invalid declarations fail fast without partial writes or audit drift."],
+   ["Berth–Crane & Query Optimization","Built set-based berth-to-crane mappings for boat and water-bunker bookings, and replaced per-vessel external API calls with batched Oracle queries for faster job enrichment."],
+   ["Event-Driven Kafka & Lifecycle Sync","Streamed vessel, lighter berthing-time, and dockage events via Apache Kafka; traced consumer logs to fix guard conditions so loading-in-progress and berth-assigned events publish reliably."],
+   ["AWS ECS Fargate & Serverless","Deployed containerized Core Java and Spring Boot microservices on AWS ECS Fargate and built serverless integrations with API Gateway, SNS/SQS queues, and AWS Lambda workers."],
+   ["Oracle, PostgreSQL & Redis Caching","Designed Oracle and PostgreSQL schemas for berth availability, bookings, and cargo state with Redis caching optimization and UAT-to-DEV test data verification via Toad."],
+   ["Agile Delivery & Local Dev Stack","Delivered Jira stories, bugs, and improvements across sprints with JUnit, Mockito, and Postman collections, GitLab merge requests, and a Docker local stack (Keycloak, Redis, LocalStack) documented for the team."]
   ],
-  built:["Microservices with Spring Boot, using Apache Kafka for event streaming","REST and GraphQL APIs for smooth integration with the web app","Containerised services on AWS ECS Fargate","Serverless integrations with AWS Lambda, API Gateway and SNS/SQS for async workflows","BFF and DSL services secured with Spring Security","Oracle schemas for berth availability and bookings, with Redis caching"],
-  arch:[["Web app"],["API Gateway","BFF service"],["Booking service","Berth service","DSL services"],["Kafka","SNS / SQS","Lambda"],["Oracle","PostgreSQL","Redis"]],hl:2,
-  hls:["Company: Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Remote from Bangkok)","Cloud-native on AWS ECS Fargate with serverless Lambda, API Gateway, and SNS/SQS async workflows","Secure BFF & DSL architecture with Spring Security, Apache Kafka streaming, Oracle/PostgreSQL, and Redis"],
-  tags:["Core Java","Spring Boot","AWS ECS Fargate","AWS Lambda","API Gateway","SNS","SQS","Apache Kafka","REST APIs","GraphQL","Spring Security","BFF Services","DSL Services","Oracle","PostgreSQL","Redis"]},
- {id:"api",t:"Booking System API",c:"Open source",brand:"#1f2937",acc:"#5fd3f3",app:"ClassBook",
-  client:"Personal project",role:"Backend Engineer",period:"Open source",link:"https://github.com/banbannhk/booking",
-  sum:"A backend API for a mobile class booking app, with user management, credits and automated workflows.",
-  ch:"When many users book the same class at once, a simple system can overbook. Refunds and time-based jobs also need to run without anyone pressing a button.",
-  built:["Secure JWT authentication with email verification","Credit-based booking system","Redis distributed locks (Redisson) to stop overbooking at high volume","Quartz scheduler jobs for refunds and time-sensitive tasks","Kafka for real-time booking notifications and async processing","Docker and Docker Compose for easy deployment","Swagger UI for API docs"],
-  arch:[["Mobile app"],["Spring Boot API","JWT auth"],["Redisson lock","Quartz jobs"],["MySQL","Kafka"]],hl:2,
-  hls:["No overbooking with distributed locks","Refunds run automatically","Runs with one Docker Compose command"],
-  tags:["Java 17","Spring Boot 3","Redisson","Kafka","Quartz","Docker"]},
- {id:"ticket",t:"SISTIC Ticketing Platform",c:"Enterprise",brand:"#334155",acc:"#f43f5e",app:"SISTIC",
-  client:"SISTIC.com Pte Ltd",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
-  sum:"Singapore's enterprise ticketing platform, serving premium venues like Marina Bay Sands and Jewel Changi.",
-  ch:"Big ticket launches bring sudden traffic. Slow queries and downtime during a sale mean lost revenue for high-profile clients.",
-  built:["Core modules: e-ticketing, events, sales, venues, fee management and e-ticket generation","Microservices and REST APIs, with RabbitMQ for third-party integrations","Query tuning with native SQL and Redis caching","Monitoring with GCP Graylog","Reporting modules with JasperReports","Production support with fast workarounds to keep sales running"],
-  arch:[["Web / box office"],["Spring MVC app"],["E-ticket","Events","Sales","Venues"],["RabbitMQ","Redis"],["Oracle","JasperReports"]],hl:3,
-  hls:["90% faster query response","1,000+ concurrent users handled","Stable through high-traffic events"],
-  tags:["Spring MVC","Spring Boot","Hibernate","RabbitMQ","Redis","Oracle","GCP Graylog","JasperReports","Docker","Jenkins"]},
- {id:"cart",t:"E-commerce APIs · Southeast Asia",c:"Enterprise",brand:"#0f766e",acc:"#f2552c",app:"ShopSEA",
-  client:"Advent-Soft Co., Ltd",role:"Software Engineer",period:"Feb 2020 – Jan 2022",
-  sum:"API and platform work for e-commerce products in Southeast Asian markets, used by both web and mobile apps.",
-  ch:"Web and mobile shops needed the same reliable cart, purchase and membership logic, while the team kept the platform healthy.",
-  built:["API solutions connecting mobile and web e-commerce","Add-to-cart, purchase, membership and reporting features","Issue tracking, bug fixing and system optimisation","Mentoring and technical guidance for junior developers"],
-  arch:[["Web shop","Mobile app"],["REST APIs"],["Cart","Purchase","Membership"],["MySQL","JasperReports"]],hl:2,
-  hls:["One API for web and mobile","Cart to purchase flow","Mentored junior developers"],
-  tags:["Java","Spring Boot","Hibernate","MySQL","jQuery"]},
- {id:"shield",t:"GGI & FNI Insurance Systems",c:"Enterprise",brand:"#1e40af",acc:"#22c55e",app:"InsureCore",
-  client:"Thuriya ACE Technology",role:"Junior Software Engineer",period:"Jan 2018 – Jan 2020",
-  sum:"Insurance management software for Grand Guardian Insurance and First National Insurance in Myanmar.",
-  ch:"Each insurer had its own business rules. The system had to fit both, stay stable in production, and be easy for staff to adopt.",
-  built:["Customised GGI and FNI projects to client business requirements","Production support and bug fixing","Client training for smooth onboarding","Detailed reports with JasperReports"],
-  arch:[["Insurance staff"],["JSF web app"],["Spring MVC","Hibernate"],["MSSQL","JasperReports"]],hl:1,
-  hls:["Two insurers, one product","Client training and onboarding","Reports for better decisions"],
-  tags:["Java","JSF","Spring MVC","Hibernate","MSSQL"]},
- {id:"flow",t:"SISTIC Third-party Integrations",c:"Microservices",brand:"#9a3412",acc:"#3b82f6",app:"Integrations",
-  client:"SISTIC.com Pte Ltd",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
-  sum:"Service-to-service and partner integrations for the SISTIC ticketing platform.",
+  built:["Backend connecting Web Portal (Check-In), Mobile App (Gate-In), and Boat Booking Portal (Berth & Crane)","Spring Boot microservices on AWS ECS Fargate with Kafka event streaming and AWS SNS/SQS + Lambda","BFF and DSL services secured with Spring Security and Keycloak JWT","Sync REST pre-validation before async Kafka submission for atomic gate-in persistence","Batched Oracle SQL queries and set-based berth–crane mapping with Redis caching"],
+  arch:[["Web Portal · Check-In","Mobile App · Gate-In","Boat Booking Portal"],["API Gateway","BFF · Spring Security"],["Gate-In & Cargo","Booking & Berth DSL","Vessel Sync"],["Kafka · SNS/SQS","AWS Lambda"],["Oracle · PostgreSQL","Redis Cache"]],hl:2,
+  hls:["Company: Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Remote from Bangkok)","Connected 3-system flow: Web Portal (Check-In) → Mobile App (Gate-In) → Boat Booking Portal (Berth & Crane)","Cloud-native Java / Spring Boot on AWS ECS Fargate with GraphQL BFF, Kafka, AWS SNS/SQS/Lambda, Oracle/PostgreSQL, and Redis"],
+  tags:["Core Java","Spring Boot","AWS ECS Fargate","AWS Lambda","API Gateway","SNS","SQS","Apache Kafka","REST APIs","GraphQL","Spring Security","Keycloak","Spring Data JPA","BFF Services","DSL Services","Oracle","PostgreSQL","Redis","Docker","LocalStack","JUnit","Mockito","Postman","Toad","Jira","GitLab"]},
+ {id:"cart",t:"Retail & Electronics Mobile Apps",c:"Enterprise",brand:"#0f766e",acc:"#f2552c",app:"AdventSoft",
+  company:"Advent-Soft Co., Ltd",coKey:"advent",client:"PRO 1 Global",clKey:"pro1",partner:"Linn IT Mart",ptKey:"linn",role:"Software Engineer",period:"Feb 2020 – Jan 2022",
+  sum:"Mobile REST APIs integrating VIP points & voucher sync with core enterprise retail, plus online electronics checkout and JasperReports analytics.",
+  ch:"PRO 1 Global Home Center ('One Place, Get All') runs web and mobile storefronts organized by division and township that needed mobile REST APIs, reporting, and a unified VIP Membership System integrated directly with PRO 1's core enterprise platform — while Linn IT Mart required tailored catalog, cart, and order workflows for IT and electronics online shopping.",
+  resp:[
+   ["PRO 1 Membership Integration","Integrated the mobile & web membership system with PRO 1 Global's core enterprise system, syncing VIP member IDs, points collection, coupon redemptions, and purchase history."],
+   ["PRO 1 Mobile & Storefront APIs","Built REST APIs powering division/township catalog browsing, product comparison, cart, checkout, and promotions for PRO 1's mobile app and web portal."],
+   ["Linn IT Mart Electronics Store","Developed e-commerce backend workflows for Linn IT Mart (shop.linn.com.mm), supporting laptops, mobile phones, printers, CCTV & solar catalog, cart, and online orders."],
+   ["Enterprise Reporting & Mentoring","Built sales, SKU, and membership activity reports with JasperReports and MySQL, resolved production defects, and mentored junior developers."]
+  ],
+  built:["Mobile REST APIs connecting Android/iOS shopping apps to PRO 1 & Linn storefronts","Membership system integration synced with PRO 1 Global's core enterprise system","Division/township catalog, promotions, cart & purchase flows across PRO 1 and Linn IT Mart","Operational sales & membership reporting with JasperReports and MySQL"],
+  arch:[["PRO 1 Mobile App","Linn IT Mart Web"],["Spring Boot REST APIs"],["PRO 1 Membership Sync","Cart & Orders","JasperReports"],["PRO 1 Core System","MySQL DB"]],hl:2,
+  hls:["PRO 1 Global membership system integrated with PRO 1 core enterprise system","Mobile REST APIs & JasperReports sales reporting","Linn IT Mart IT, mobile & electronics online shopping platform"],
+  tags:["Java","Spring Boot","Hibernate","REST APIs","MySQL","JasperReports","jQuery"]},
+ {id:"ticket",t:"Enterprise Ticketing Platform",c:"Enterprise",brand:"#0a3e9d",acc:"#f43f5e",app:"SISTIC",
+  client:"SISTIC.com Pte Ltd",clKey:"sistic",venue:"Marina Bay Sands",vnKey:"mbs",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
+  sum:"High-concurrency web & box-office orchestration handling 1,000+ concurrent users (+90% perf) across HTML5 seat maps and a shared Oracle DB.",
+  ch:"Major launches at Marina Bay Sands spike concurrent demand across Web buyers and SISTIC Admin Panel box-office teams. The Main Ticketing Service orchestrates Event/Venue/Product rules, HTML5 seat selection, payment, and E-Ticket or Physical ticket issuance on a single shared Oracle DB without latency bottlenecks.",
+  resp:[
+   ["Web &amp; Admin Main Service","Engineered the Main Ticketing Service receiving ticket purchases by event and venue from both Web buyers and the SISTIC Admin Panel."],
+   ["HTML5 / Seat Map &amp; Product APIs","Connected Main Service calls to the Seat Map / HTML5 service for interactive venue seat selection alongside Event, Venue, and Product services."],
+   ["Payment, E-Ticket &amp; Physical Issuance","Orchestrated Payment processing followed by E-Ticket Service (digital PDF/QR) or Physical Ticket Service issuance based on purchase delivery type."],
+   ["Shared Oracle DB (+90% Perf)","Persisted all ticketing services to one shared Oracle DB; improved system performance by 90% and sustained 1,000+ concurrent users via Native SQL &amp; Redis."],
+   ["Splunk, Graylog &amp; Reporting","Integrated REST partner flows with RabbitMQ, traced live telemetry in Splunk and GCP Graylog, and generated sales reports via JasperReports."]
+  ],
+  built:["Main Ticketing Service serving Web & SISTIC Admin Panel","Seat Map / HTML5, Event-Venue-Product, Payment & E-Ticket / Physical services","Shared Oracle DB with Redis caching & native SQL optimization","REST & RabbitMQ partner integrations","Splunk, GCP Graylog monitoring & JasperReports reporting"],
+  arch:[["Web / Admin Panel"],["Main Ticketing Service"],["HTML5 Seat Map","Event · Venue · Prod","Payment Service","E-Ticket · Physical"],["Shared Oracle DB","Redis Cache"],["Splunk · Graylog"]],hl:1,
+  hls:["Web + SISTIC Admin Panel → Main Ticketing Service","HTML5 Seat Map, Event/Venue/Product, Payment & E-Ticket / Physical","Shared Oracle DB · +90% system performance · 1,000+ concurrent users · Splunk"],
+  tags:["Spring MVC","Spring Boot","Hibernate","HTML5 Seat Map","REST APIs","RabbitMQ","Redis","Oracle","Splunk","GCP Graylog","JasperReports","Docker","Jenkins"]},
+ {id:"shield",t:"Insurance Reporting & Core Systems",c:"Enterprise",brand:"#00aab4",acc:"#eab738",app:"InsureCore",
+  company:"Thuriya ACE Technology",coKey:"thuriya",client:"GGI Insurance",clKey:"ggi",partner:"FNI General",ptKey:"fni",
+  clLbl:"Client · GGI",ptLbl:"Client · FNI",role:"Junior Software Engineer",period:"Jan 2018 – Jan 2020",roleShort:"Jr. Eng · 2018–20",
+  sum:"Customised core underwriting workflows for two insurers alongside MSSQL-backed JasperReports PDF/Excel reporting, support, and client staff training.",
+  ch:"Two major Myanmar insurers — Grand Guardian Insurance (GGI) and First National Insurance (FNI General) — ran shared core insurance software but required distinct underwriting rules across Fire, Motor, Marine Cargo, Health, and Travel lines alongside clear JasperReports outputs and hands-on staff training.",
+  resp:[
+   ["Insurance Reporting (JasperReports & MSSQL)","Built, customized, and tuned JasperReports templates (.jrxml → PDF/Excel) backed by MSSQL queries for policy schedules, premium summaries, and claims reconciliation."],
+   ["Customer Training & Staff Onboarding","Delivered hands-on customer training sessions and user walkthroughs for GGI and FNI operations, underwriting, and finance teams to support smooth daily adoption."],
+   ["GGI & FNI Project Customisation","Tailored core Java, JSF, Spring MVC, and Hibernate modules to match client-specific underwriting, endorsement, and policy workflows across GGI Insurance and FNI General."],
+   ["Production Support & Bug Resolution","Investigated live production incidents, fixed JSF/Spring MVC defects and MSSQL query issues, and supported operational continuity across both insurers."]
+  ],
+  built:["JasperReports PDF/Excel reporting backed by MSSQL queries","Hands-on customer training & onboarding for GGI and FNI staff","Customised GGI Insurance and FNI General modules to client rules","Production support and JSF / Spring MVC bug resolution"],
+  arch:[["GGI · FNI Staff","Training & Onboarding"],["JSF Web Portal","Policy & Claims"],["Spring MVC","Hibernate ORM"],["MSSQL Server","JasperReports PDF"]],hl:2,
+  hls:["Two insurers — GGI Insurance and FNI General — customized to client business rules","JasperReports reporting backed by MSSQL for operations and finance teams","Customer training and live production support ensuring smooth staff onboarding"],
+  tags:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports","Client Training"]},
+ {id:"flow",hide:1,t:"Partner & Event API Integrations",c:"Microservices",brand:"#003497",acc:"#34d399",app:"Integrations",
+  client:"SISTIC.com Pte Ltd",clKey:"sistic",sub:"Partner APIs · RabbitMQ",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
+  sum:"Resilient partner REST APIs and RabbitMQ asynchronous messaging connecting external event & fee services with GCP Graylog and Jenkins CI/CD.",
   ch:"Partner systems and internal services had to talk reliably without slowing down ticket sales.",
   built:["REST APIs for third-party integrations","RabbitMQ messaging between services","Fee and event services as microservices","Log monitoring with GCP Graylog","CI/CD with Jenkins and Docker"],
   arch:[["Partner systems"],["REST APIs"],["RabbitMQ"],["Fee service","Event service"],["Graylog"]],hl:2,
   hls:["Async messaging with RabbitMQ","Monitored with Graylog","Shipped with Jenkins CI/CD"],
-  tags:["REST","RabbitMQ","Docker","Jenkins","GCP Graylog"]}
+  tags:["REST","RabbitMQ","Docker","Jenkins","GCP Graylog"]},
+ {id:"api",hide:1,t:"Booking System API",c:"Open source",brand:"#2f6bf0",acc:"#4ade80",app:"ClassBook",
+  client:"Open source · GitHub",clKey:"gh",role:"Backend Engineer",period:"Open source",link:"https://github.com/banbannhk/booking",
+  sum:"Production-grade Spring Boot 3 booking API using Redisson distributed locks to prevent overbooking, Quartz auto-refund jobs, and Kafka events.",
+  ch:"When many users book the same class at once, a simple system can overbook. Refunds and time-based jobs also need to run without anyone pressing a button.",
+  built:["Secure JWT authentication with email verification","Credit-based booking system","Redis distributed locks (Redisson) to stop overbooking at high volume","Quartz scheduler jobs for refunds and time-sensitive tasks","Kafka for real-time booking notifications and async processing","Docker and Docker Compose for easy deployment","Swagger UI for API docs"],
+  arch:[["Mobile app"],["Spring Boot API","JWT auth"],["Redisson lock","Quartz jobs"],["MySQL","Kafka"]],hl:2,
+  hls:["No overbooking with distributed locks","Refunds run automatically","Runs with one Docker Compose command"],
+  tags:["Java 17","Spring Boot 3","Redisson","Kafka","Quartz","Docker"]}
 ];
 
-/* ---------- sample mockup images ---------- */
-const R=(x,y,w,h,f,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
-const T=(x,y,s,z=8,f="#1c1c28",w=600,a="start")=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" fill="${f}" font-family="Geist,sans-serif" text-anchor="${a}">${s}</text>`;
-const L=(x,y,w,f="#d7dae3")=>R(x,y,w,4,f,2);
-const DESK={
- port:p=>{let s=T(70,44,"Berth schedule",10)+[["Booked","128"],["Berths free","6"],["Arrivals today","14"]].map((k,i)=>R(70+i*106,52,98,34,"#f3f5fa",4)+T(78,66,k[0],6.5,"#7a7f8f",400).replace('x="78"',`x="${78+i*106}"`)+T(78+i*106,80,k[1],11)).join('');
-  for(let i=0;i<6;i++){s+=T(70,108+i*21,"B"+(i+1),7,"#7a7f8f",500)+R(88,100+i*21,300,12,"#f3f5fa",3);[[20,80],[130,60],[220,90]].forEach((b,j)=>{if((i+j)%3!=1)s+=R(88+b[0]+(i*7%30),100+i*21,b[1],12,j==1?p.acc:p.brand,3)})}return s},
- api:p=>{const m=[["GET","#2f9e6b","/api/classes"],["POST","#2f6bf0","/api/bookings"],["POST","#2f6bf0","/api/auth/login"],["PUT","#e0a21b","/api/users/{id}"],["GET","#2f9e6b","/api/credits"],["DELETE","#e0413c","/api/bookings/{id}"],["GET","#2f9e6b","/api/schedule"]];
-  return T(70,44,"Booking API · Swagger UI",10)+m.map((e,i)=>R(70,54+i*25,318,20,"#f6f7fb",3)+R(76,58+i*25,34,12,e[1],2)+T(93,67+i*25,e[0],6.5,"#fff",700,"middle")+T(118,67.5+i*25,e[2],7.5,"#333",500)).join('')},
- ticket:p=>{let s=T(70,44,"Les Misérables · Seat map",10)+R(150,52,160,10,"#2a2a36",2)+T(230,60,"STAGE",6,"#fff",700,"middle");
-  for(let r=0;r<8;r++)for(let c=0;c<16;c++){const sold=(r*5+c*3)%7<3;s+=`<circle cx="${92+c*18.5}" cy="${80+r*17}" r="5.5" fill="${sold?p.brand:(r<2?p.acc:"#d7dae3")}"/>`}
-  return s+R(70,222,10,8,p.brand)+T(84,229,"Sold",7,"#555",400)+R(120,222,10,8,p.acc)+T(134,229,"VIP",7,"#555",400)},
- cart:p=>{let s=T(70,44,"New arrivals",10);const cols=["#f8c9a8","#b8e0d2","#c9cff8","#f5e3a3","#f7b5c4","#c5e8f5","#d9c8f5","#cde8b5"];
-  cols.forEach((c,i)=>{const x=70+(i%4)*80,y=52+Math.floor(i/4)*92;s+=R(x,y,72,84,"#f6f7fb",4)+R(x+6,y+6,60,44,c,3)+L(x+6,y+56,48)+T(x+6,y+76,"฿"+(390+i*120),8,p.brand,700)});return s},
- shield:p=>{let s=T(70,44,"New policy · Motor",10);["Policy holder","NRC no.","Vehicle no.","Sum insured","Start date"].forEach((k,i)=>{s+=T(70,64+i*30,k,7,"#7a7f8f",400)+R(70,68+i*30,170,16,"#fff",3).replace('fill="#fff"','fill="#fff" stroke="#d7dae3"')});
-  s+=R(70,222,80,18,p.brand,3)+T(110,234,"Save policy",7.5,"#fff",600,"middle")+R(256,56,132,184,"#f3f5fa",4)+T(266,72,"Premium",7,"#7a7f8f",400)+T(266,90,"Ks 245,000",12,p.brand,700);
-  for(let i=0;i<6;i++)s+=L(266,104+i*20,100-i*8);return s},
- flow:p=>{let s=T(70,44,"Integration health",10)+[["Messages / min","3.2k"],["Partners","12"],["Errors","0.1%"]].map((k,i)=>R(70+i*106,52,98,34,"#f3f5fa",4)+T(78+i*106,66,k[0],6.5,"#7a7f8f",400)+T(78+i*106,80,k[1],11)).join('');
-  s+=R(70,96,200,140,"#f3f5fa",4);[50,80,62,100,74,110,90,120].forEach((h,i)=>s+=R(82+i*23,226-h,14,h,i%2?p.acc:p.brand,2));
-  return s+R(278,96,110,140,"#f3f5fa",4)+`<polyline points="286,210 304,190 322,198 340,160 358,170 380,130" fill="none" stroke="${p.brand}" stroke-width="2.5"/>`}
+/* ---------- dark-studio vector UI covers for work cards ---------- */
+const R=(x,y,w,h,f,r=4,st='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${st?` stroke="${st}"`:''}/>`;
+const T=(x,y,s,z=11,f="#e2e8f0",w=600,a="start",mono=0)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" fill="${f}" font-family="${mono?'Space Mono,monospace':'Geist,sans-serif'}" text-anchor="${a}">${s}</text>`;
+const COVERS={
+ api:()=>{
+  const eps=[['POST','#2f6bf0','/api/v1/bookings','201 Created'],['GET','#16a34a','/api/v1/classes','200 OK'],['POST','#2f6bf0','/api/v1/auth/login','JWT Issued'],['DELETE','#e11d48','/api/v1/bookings/{id}','Refund Queued']];
+  return [
+   R(52,82,368,292,'#141925',8,'rgba(255,255,255,.08)'),
+   T(68,104,'Swagger UI · REST Endpoints',11.5,'#f8fafc',700),
+   ...eps.map(([m,c,u,st],i)=>[
+    R(68,118+i*58,336,46,'#0d111a',6,'rgba(255,255,255,.07)'),
+    R(78,130+i*58,54,22,c,4),T(105,144+i*58,m,10,'#fff',700,'middle',1),
+    T(142,144+i*58,u,11,'#cbd5e1',600,'start',1),T(392,144+i*58,st,9.5,'#64748b',500,'end',1)
+   ]).flat(),
+   R(438,82,310,292,'#141925',8,'rgba(255,255,255,.08)'),
+   T(454,104,'Lock &amp; Async Workers',11.5,'#f8fafc',700),
+   [['RLock slot:42','Acquired · 0 overbooked','#4ade80'],['Quartz Job','Auto-refunds scheduled','#60a5fa'],['Apache Kafka','booking.created → Real-time','#c084fc']].map(([k,v,c],i)=>
+    R(454,118+i*76,278,62,'#0d111a',6,'rgba(255,255,255,.07)')+
+    `<circle cx="472" cy="${141+i*76}" r="5" fill="${c}"/>`+
+    T(486,145+i*76,k,12,'#f1f5f9',700)+T(472,165+i*76,v,10.5,'#94a3b8',400, 'start', 1)
+   ).join('')
+  ].join('');
+ },
+ shield:()=>[
+  R(52,82,346,292,'#141925',8,'rgba(255,255,255,.08)'),
+  T(68,104,'Policy Underwriting · GGI &amp; FNI',11.5,'#f8fafc',700),
+  [['Policy No.','GGI-MTR-20441'],['Coverage','Comprehensive Motor'],['Insured Value','Ks 18,500,000']].map(([k,v],i)=>
+   R(68,120+i*62,314,50,'#0d111a',6,'rgba(255,255,255,.07)')+
+   T(82,138+i*62,k,9.5,'#94a3b8',500, 'start', 1)+T(82,158+i*62,v,12,'#f1f5f9',600)
+  ).join(''),
+  R(68,314,136,36,'#eab738',6),T(136,336,'Policy Active',11.5,'#0f172a',700,'middle'),
+  R(416,82,332,292,'#141925',8,'rgba(255,255,255,.08)'),
+  T(432,104,'Premium &amp; Reporting',11.5,'#f8fafc',700),
+  R(432,120,300,92,'#0d111a',6,'rgba(255,255,255,.07)'),
+  T(448,142,'Annual Premium',10,'#94a3b8',500),
+  T(448,174,'Ks 245,000',22,'#eab738',700),
+  T(448,196,'Validated via Spring MVC + MSSQL',10,'#64748b',400),
+  [['JasperReports','Motor & fire schedules','#38bdf8'],['Two Insurers','Custom rules on 1 core','#4ade80']].map(([k,v,c],i)=>
+   R(432,226+i*68,300,56,'#0d111a',6,'rgba(255,255,255,.07)')+
+   `<circle cx="450" cy="${246+i*68}" r="4.5" fill="${c}"/>`+
+   T(464,250+i*68,k,11.5,'#f1f5f9',700)+T(450,268+i*68,v,10,'#94a3b8',400)
+  ).join('')
+ ].join(''),
+ flow:()=>{
+  const lanes=[['Partner REST','#60a5fa'],['Fee &amp; Event MS','#818cf8'],['RabbitMQ','#f97316'],['GCP Graylog','#34d399']];
+  const msgs=[['partner.venue.sync','ACK · 14ms','#34d399'],['fee.rule.updated','Routed → Event MS','#60a5fa'],['ticket.pdf.issued','Logged in Graylog','#c084fc']];
+  return [
+   R(52,82,696,92,'#141925',8,'rgba(255,255,255,.08)'),
+   T(68,103,'Service-to-Service Pipeline',11,'#f8fafc',700),
+   ...lanes.map(([lb,c],i)=>{const x=68+i*170;
+    return (i<3?`<line x1="${x+140}" y1="138" x2="${x+170}" y2="138" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 3"/>`:'')+
+    R(x,116,140,44,'#0d111a',6,'rgba(255,255,255,.1)')+`<circle cx="${x+16}" cy="138" r="5" fill="${c}"/>`+T(x+28,142,lb,11.5,'#f1f5f9',600)}).join(''),
+   R(52,188,696,186,'#141925',8,'rgba(255,255,255,.08)'),
+   T(68,210,'Integration Bus · 3.2k msgs/min · 0.1% err',11,'#5eead4',600,'start',1),
+   ...msgs.map(([q,st,c],i)=>
+    R(68,224+i*46,664,36,'#0d111a',6,'rgba(255,255,255,.07)')+
+    `<circle cx="86" cy="${242+i*46}" r="4.5" fill="${c}"/>`+
+    T(102,246+i*46,q,11.5,'#f1f5f9',600,'start',1)+
+    T(716,246+i*46,st,10.5,'#94a3b8',500,'end',1)
+   ).join('')
+  ].join('');
+ }
 };
-const PHONE={
- port:p=>[0,1,2].map(i=>R(10,58+i*62,110,54,"#fff",6)+T(18,74+i*62,"Berth B"+(i+2),8)+T(18,86+i*62,"08:00 – 14:30",6.5,"#7a7f8f",400)+R(18,93+i*62,40,11,i?"#e8eefc":p.acc,5)+T(38,101+i*62,i?"Pending":"Confirmed",5.5,i?p.brand:"#1c1c28",700,"middle")).join('')+R(10,250,110,18,p.brand,6)+T(65,262,"New booking",7,"#fff",600,"middle"),
- api:p=>["Yoga Flow","HIIT 45","Pilates","Spin"].map((n,i)=>R(10,58+i*50,110,42,"#fff",6)+T(18,74+i*50,n,8)+T(18,86+i*50,(7+i*2)+":00 · 2 credits",6,"#7a7f8f",400)+R(82,68+i*50,30,14,i==1?"#d7dae3":p.brand,7)+T(97,78+i*50,i==1?"Full":"Book",6,i==1?"#555":"#fff",700,"middle")).join(''),
- ticket:p=>R(10,58,110,170,"#fff",8)+R(10,58,110,52,p.brand,8)+T(18,78,"Les Misérables",8,"#fff")+T(18,92,"Sands Theatre · 8 PM",6,"#e5e7eb",400)+T(18,122,"Seat",6,"#7a7f8f",400)+T(18,134,"Stalls C14",8)+R(35,146,60,60,"#1c1c28",2)+R(42,153,18,18,"#fff")+R(70,153,18,18,"#fff")+R(42,181,18,18,"#fff")+R(72,183,8,8,"#fff")+T(65,220,"Scan at gate",6,"#7a7f8f",400,"middle"),
- cart:p=>R(10,58,110,96,"#f8c9a8",8)+T(14,172,"Linen Shirt",9)+T(14,186,"฿ 890",9,p.brand,700)+L(14,196,90)+L(14,206,70)+R(10,236,110,22,p.brand,6)+T(65,250,"Add to cart",7.5,"#fff",600,"middle"),
- shield:p=>R(10,58,110,74,p.brand,8)+T(18,76,"Motor policy",8,"#fff")+T(18,90,"No. GGI-20441",6,"#dbe4ff",400)+T(18,118,"Active",9,p.acc,700)+["Claims","Payments","Documents"].map((n,i)=>R(10,142+i*34,110,28,"#fff",6)+T(18,160+i*34,n,7.5)).join(''),
- flow:p=>["Partner A synced","Fee rule updated","Event published","Queue healthy"].map((n,i)=>R(10,58+i*44,110,36,"#fff",6)+`<circle cx="22" cy="${76+i*44}" r="5" fill="${i==1?p.acc:p.brand}"/>`+T(32,74+i*44,n,7)+T(32,84+i*44,(i+2)+" min ago",5.5,"#7a7f8f",400)).join('')
-};
+const MOCK_HDR={api:'booking-api · java 17 · spring boot 3',shield:'insurecore · jsf · spring mvc · mssql',flow:'partner apis · rabbitmq · graylog'};
 function mock(p){
- return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <rect width="800" height="500" fill="url(#mbg)"/>
- <ellipse cx="470" cy="408" rx="300" ry="16" fill="#000" opacity=".1"/>
- <rect x="250" y="80" width="440" height="290" rx="14" fill="#1c1c22"/>
- <svg x="262" y="92" width="416" height="266" viewBox="0 0 400 256"><rect width="400" height="256" fill="#fff"/>
-  ${R(0,0,400,24,p.brand,0)}${T(10,16,p.app,9,"#fff",700)}${R(330,7,60,10,"rgba(255,255,255,.25)",5)}
-  ${R(0,24,60,232,"#f3f4f8",0)}${[0,1,2,3,4].map(i=>L(10,40+i*18,i?36:42,i?"#d7dae3":p.brand)).join('')}
-  ${DESK[p.id](p)}</svg>
- <path d="M210 370h520l-28 22H238z" fill="#c9ccd5"/><rect x="210" y="368" width="520" height="6" rx="3" fill="#dfe2e9"/>
- <rect x="110" y="150" width="150" height="300" rx="24" fill="#1c1c22"/>
- <svg x="120" y="160" width="130" height="280" viewBox="0 0 130 280"><rect width="130" height="280" rx="16" fill="#eef1f6"/>
-  ${R(0,0,130,48,p.brand,0)}${R(45,4,40,8,"#1c1c22",4)}${T(10,36,p.app,10,"#fff",700)}${PHONE[p.id](p)}</svg>
-
+ if(p.id=='port')return portPageMock();
+ if(p.id=='ticket')return ticketPageMock();
+ if(p.id=='cart')return cartPageMock();
+ if(p.id=='shield')return shieldPageMock();
+ return `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="800" height="420" fill="#0b0e14"/>
+ <g fill="rgba(148,163,184,.16)">${Array.from({length:12},(_,i)=>Array.from({length:7},(__,j)=>`<circle cx="${32+i*68}" cy="${24+j*62}" r="1"/>`).join('')).join('')}</g>
+ <rect x="34" y="24" width="732" height="372" rx="12" fill="#0f131c" stroke="rgba(255,255,255,.12)"/>
+ <rect x="34" y="24" width="732" height="40" rx="12" fill="#171d2b"/>
+ <rect x="34" y="48" width="732" height="16" fill="#171d2b"/>
+ <circle cx="56" cy="44" r="5" fill="#f87171"/><circle cx="74" cy="44" r="5" fill="#fbbf24"/><circle cx="92" cy="44" r="5" fill="#4ade80"/>
+ <rect x="200" y="33" width="380" height="22" rx="11" fill="#0b0f17" stroke="rgba(255,255,255,.08)"/>
+ ${T(390,48,MOCK_HDR[p.id]||p.app,10.5,'#cbd5e1',500,'middle',1)}
+ ${COVERS[p.id](p)}
  </svg>`;
 }
+let jpMockUid=0;
+const JP_STEPS=[
+ {st:0,bar:'b1a',q:0,play:22,time:'08:30',chk:'142',chkD:'Checked in',gateD:'DSAs valid',berth:'128',berthD:'Assigning',crnD:'3 active',q0t:'Check-In · 08:30',q0s:'Checked In',q2t:'Berth B5 · 14:30',q2s:'Pending',msg:'Web Portal → Check-in completed — Harbour Star ready for mobile gate-in'},
+ {st:1,bar:'b3b',q:1,play:42,time:'10:15',chk:'142',chkD:'Cleared',gateD:'Gate-In OK',berth:'128',berthD:'Queued',crnD:'3 active',q0t:'Check-In · 08:30',q0s:'Checked In',q2t:'Berth B5 · 14:30',q2s:'Gate-In OK',msg:'Mobile App → Gate-in passed — cargo declarations validated before submit'},
+ {st:2,bar:'b5a',q:2,play:61,time:'12:30',chk:'142',chkD:'Cleared',gateD:'DSAs valid',berth:'128',berthD:'B5 mapped',crnD:'CR-1 ready',q0t:'Check-In · 08:30',q0s:'Checked In',q2t:'Berth B5 · 12:30',q2s:'Assigned B5',msg:'Boat Booking Portal → Lighter L-22 assigned to Berth B5 (Crane CR-1)'},
+ {st:3,bar:'b2a',q:0,play:79,time:'14:45',chk:'143',chkD:'+1 cleared',gateD:'All valid',berth:'129',berthD:'Confirmed',crnD:'CR-2 active',q0t:'Berth B2 · 14:45',q0s:'Berth + CR-2',q2t:'Berth B5 · 12:30',q2s:'Assigned B5',msg:'Boat Booking Portal → Berth B2 & Crane CR-2 active — loading in progress'}
+];
+function portPageMock(){
+ const u=++jpMockUid;
+ const rows=[
+  ['B1',[['b1a',3,34,'teal','MV Pacific · CR-1',1],['b1b',42,30,'deep','Lighter L-14',2]]],
+  ['B2',[['b2a',10,36,'gold','Harbour Star · CR-2',3],['b2b',53,27,'teal','Supply B-08 · CR-2',4]]],
+  ['B3',[['b3a',4,29,'teal','Coastal Run',5],['b3b',39,34,'gold','Bunker V-04 · Gate-In',6]]],
+  ['B4',[['b4a',15,28,'deep','Tug Alpha-2',7],['b4b',48,33,'teal','MV Horizon · CR-3',8]]],
+  ['B5',[['b5a',26,33,'gold','Lighter L-22 → B5 · CR-1',9],['b5b',64,29,'teal','Cargo B-19',10]]]
+ ];
+ const queue=[
+  ['Check-In · 08:30','Harbour Star','Checked In','ok','Web Portal','CR-2'],
+  ['Gate-In · 10:15','Bunker V-04','Gate-In OK','warn','Mobile App','CR-1'],
+  ['Berth B5 · 14:30','Lighter L-22','Pending','info','Boat Booking Portal','CR-1']
+ ];
+ return `<div class="jp-cov" data-cov="port" data-jpc="${u}" data-step="0" aria-hidden="true">
+  <div class="jp-fit"><div class="jp-sc">
+   <div class="jp-win">
+    <div class="jp-chr">
+     <div class="jp-dots"><i></i><i></i><i></i></div>
+     <div class="jp-url">port-ops.internal · check-in → gate-in → berth</div>
+     <div class="jp-live"><i class="jp-ldot"></i><span>Live</span><b class="jp-tm">08:30</b></div>
+    </div>
+    <div class="jp-hdr">
+     <div class="jp-brand"><span class="jp-logo"><img src="/img/logos/jurong-port-mark.png" alt=""></span><b>Jurong Port</b><span>Operations</span></div>
+    </div>
+    <div class="jp-main">
+     <div class="jp-stages">
+      <div class="jp-st on" data-st="0"><div class="jp-sttop"><span>01 · Check-In</span><em>Web Portal</em></div><div class="jp-stval"><b class="jp-cv">142</b><i class="jp-kt ok">Checked in</i></div></div>
+      <span class="jp-starr" data-sa="1">→</span>
+      <div class="jp-st" data-st="1"><div class="jp-sttop"><span>02 · Gate-In</span><em>Mobile App</em></div><div class="jp-stval"><b>99.4%</b><i class="jp-kt info">DSAs valid</i></div></div>
+      <span class="jp-starr" data-sa="2">→</span>
+      <div class="jp-grp">
+       <div class="jp-grph"><span>Boat Booking Portal</span><i>One System</i></div>
+       <div class="jp-grpin">
+        <div class="jp-st" data-st="2"><div class="jp-sttop"><span>03 · Boat Booking</span></div><div class="jp-stval"><b class="jp-kv">128</b><i class="jp-kt warn">Assigning</i></div></div>
+        <span class="jp-starr" data-sa="3">→</span>
+        <div class="jp-st" data-st="3"><div class="jp-sttop"><span>04 · Berth &amp; Crane</span></div><div class="jp-stval"><b>CR-1–3</b><i class="jp-kt ok">3 active</i></div></div>
+       </div>
+      </div>
+     </div>
+     <div class="jp-cols">
+      <div class="jp-sched">
+       <div class="jp-sh"><b>Berth &amp; Crane Assignment</b><div class="jp-sleg"><span><i style="background:#24bdb6"></i>Assigned</span><span><i style="background:#f5b700"></i>In Queue</span></div></div>
+       <div class="jp-grid">
+        <div class="jp-times"><span>08:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>20:00</span></div>
+        <div class="jp-tracks">
+         <div class="jp-now" style="--p:.22"><i></i></div>
+         ${rows.map(([b,items])=>`<div class="jp-row"><b>${b}</b><div class="jp-lane">${items.map(([id,l,w,cl,lb,d])=>`<div class="jp-bar ${cl}" data-b="${id}" style="left:${l}%;width:${w}%;--d:${d}"><span>${lb}</span></div>`).join('')}</div></div>`).join('')}
+        </div>
+       </div>
+      </div>
+      <div class="jp-q">
+       <div class="jp-qh"><b>Cross-System Feed</b><span>3 Systems</span></div>
+       ${queue.map(([tm,nm,st,cl,src,cr],i)=>`<div class="jp-qi${i?'':' on'}" data-q="${i}"><div class="jp-qtop"><span class="jp-qtm">${tm}</span><em>${cr}</em></div><div class="jp-qnm">${nm} · <b>${src}</b></div><span class="jp-qst ${cl}">${st}</span></div>`).join('')}
+      </div>
+     </div>
+     <div class="jp-toast"><i class="jp-ldot"></i><span class="jp-tmsg">Web Portal → Check-in completed — Harbour Star ready for mobile gate-in</span></div>
+    </div>
+   </div>
+  </div></div>
+ </div>`;
+}
+const SK_STEPS=[
+ {ch:'web',ful:'eticket',ms:['evp','seat'],chTag:'WEB BUYER',evName:'Sands Theatre',pickLbl:'Hold B4 · B5',curTxt:'Web HTML5 Select',evp:'2 × VIP',seat:'Lock B4–5',pay:'$240 wait',fulNm:'E-Ticket / Physical MS',fulSt:'Queued',modeLbl:'E-TICKET HOLD',stubCh:'WEB PORTAL',tSeat:'B4, B5',tDel:'E-Ticket QR',tAmt:'$240',fulTitle:'HTML5 Seat Lock',fulSub:'Event & Venue MS synced',txId:'TX #8F41 · HOLD',spSt:'Splunk · Trace',spEv:'seatmap.lock'},
+ {ch:'web',ful:'eticket',ms:['pay','ful'],chTag:'WEB CHECKOUT',evName:'Sands Theatre',pickLbl:'Sold B4 · B5',curTxt:'Web Checkout OK',evp:'Synced',seat:'Committed',pay:'Paid $240',fulNm:'E-Ticket Service',fulSt:'QR + PDF',modeLbl:'E-TICKET PASS',stubCh:'WEB PORTAL',tSeat:'B4, B5',tDel:'PDF + QR',tAmt:'$240',fulTitle:'E-Ticket Issued',fulSub:'Digital PDF & QR sent',txId:'TX #8F42 · OK',spSt:'Splunk · Logged',spEv:'eticket.issued'},
+ {ch:'admin',ful:'phys',ms:['evp','seat'],chTag:'ADMIN PANEL',evName:'Main Box Office',pickLbl:'Hold C6 · C7',curTxt:'Admin HTML5 Map',evp:'2 × Std',seat:'Lock C6–7',pay:'$180 wait',fulNm:'Physical Ticket MS',fulSt:'Counter',modeLbl:'PHYSICAL HOLD',stubCh:'BOX OFFICE',tSeat:'C6, C7',tDel:'Thermal Stub',tAmt:'$180',fulTitle:'Counter Box-Office',fulSub:'Admin HTML5 seat map',txId:'TX #9C16 · HOLD',spSt:'Splunk · Trace',spEv:'admin.seat.hold'},
+ {ch:'admin',ful:'phys',ms:['pay','ful'],chTag:'ADMIN ISSUE',evName:'Main Box Office',pickLbl:'Sold C6 · C7',curTxt:'Counter Print OK',evp:'Synced',seat:'Committed',pay:'Paid $180',fulNm:'Physical Ticket MS',fulSt:'Print #04',modeLbl:'PHYSICAL TICKET',stubCh:'BOX OFFICE',tSeat:'C6, C7',tDel:'Print #04',tAmt:'$180',fulTitle:'Physical Printed',fulSub:'Counter #04 ticket stub',txId:'TX #9C17 · OK',spSt:'Splunk · Logged',spEv:'physical.printed'}
+];
+function ticketPageMock(){
+ const u=++jpMockUid;
+ const rNames=['A','B','C','D','E'];
+ const rows=rNames.map((rn,r)=>{
+  const cells=[];
+  for(let c=0;c<8;c++){
+   const w1=r===1&&(c===3||c===4);
+   const a1=r===2&&(c===5||c===6);
+   const sold=!w1&&!a1&&(r*5+c*3)%7<3;
+   const vip=!w1&&!a1&&!sold&&r===0;
+   cells.push(`<i class="sk-seat${w1?' w1':a1?' a1':sold?' sold':vip?' vip':''}"></i>`);
+  }
+  return `<div class="sk-row"><em>${rn}</em><div class="sk-rseats">${cells.join('')}</div></div>`;
+ }).join('');
+ const qr=[1,1,1,0,1,1,0,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1].map(v=>`<i${v?'':' class="w"'}></i>`).join('');
+ const barc=['','t','g','','','','t','g','','t','','g','',''].map(c=>`<i${c?` class="${c}"`:''}></i>`).join('');
+ return `<div class="sk-cov" data-cov="ticket" data-jpc="${u}" data-step="0" aria-hidden="true">
+  <div class="sk-fit"><div class="sk-sc"><div class="sk-anim">
+   <div class="sk-top">
+    <div class="sk-evtag"><span class="sk-brand"><img src="/img/logos/sistic-badge.png" alt=""></span><b class="sk-evname">Sands Theatre</b></div>
+    <div class="sk-chans"><span data-ch="web" class="on"><i></i>Web Portal</span><span data-ch="admin"><i></i>Admin Panel</span></div>
+    <div class="sk-splk"><i></i><b>Splunk</b><em class="sk-txid">TX #8F41 · HOLD</em></div>
+   </div>
+   <div class="sk-grid">
+    <div class="sk-pane sk-map">
+     <div class="sk-ph"><span>HTML5 · Seat Map</span><b class="sk-picklbl">Hold B4 · B5</b></div>
+     <div class="sk-arc">STAGE · SANDS THEATRE</div>
+     <div class="sk-rows">${rows}</div>
+     <div class="sk-mfoot"><div class="sk-mleg"><span><i style="background:#1d4ed8"></i>Sold</span><span><i style="background:#9f1239"></i>VIP</span><span><i style="background:#f59e0b"></i>Hold</span></div><b class="sk-curtxt">Web HTML5 Select</b></div>
+    </div>
+    <div class="sk-pane sk-orch">
+     <div class="sk-mainhub"><div class="sk-mh-top"><b>Main Ticketing Service</b><span class="sk-chtag">WEB BUYER</span></div><div class="sk-mh-sub">Core Orchestrator · 4 Microservices</div></div>
+     <div class="sk-mslist">
+      <div class="sk-ms on" data-ms="evp"><i></i><b>Event · Venue · Product MS</b><em class="sk-ms-evp">2 × VIP</em></div>
+      <div class="sk-ms on" data-ms="seat"><i></i><b>HTML5 / Seat Map MS</b><em class="sk-ms-seat">Lock B4–5</em></div>
+      <div class="sk-ms" data-ms="pay"><i></i><b>Payment Service</b><em class="sk-ms-pay">$240 wait</em></div>
+      <div class="sk-ms" data-ms="ful"><i></i><b class="sk-ful-nm">E-Ticket / Physical MS</b><em class="sk-ms-ful">Queued</em></div>
+     </div>
+     <div class="sk-dbtrunk">
+      <div class="sk-db"><i></i><div><b>Shared Oracle DB</b><span>Single Core DB</span></div></div>
+      <div class="sk-sp"><div><b class="sk-sp-st">Splunk · Trace</b><span class="sk-sp-ev">seatmap.lock</span></div></div>
+     </div>
+    </div>
+    <div class="sk-stub" data-ful="eticket">
+     <div class="sk-stub-top">
+      <div class="sk-stub-hd"><span class="sk-stub-mode">E-TICKET HOLD</span><b class="sk-stub-ch">WEB PORTAL</b></div>
+      <div class="sk-stub-ev"><b>Phantom · Live Show</b><span>Theatre Hall · Unified API</span></div>
+      <div class="sk-stub-kv"><div><em>SEATS</em><b class="sk-tseat">B4, B5</b></div><div><em>TYPE</em><b class="sk-tdel">E-Ticket QR</b></div><div><em>TOTAL</em><b class="sk-tamt">$240</b></div></div>
+     </div>
+     <div class="sk-tear"></div>
+     <div class="sk-stub-bot">
+      <div class="sk-code"><div class="sk-qr">${qr}</div><div class="sk-barc">${barc}</div></div>
+      <div class="sk-codetxt"><b class="sk-fultitle">HTML5 Seat Lock</b><span class="sk-fulsub">Event &amp; Venue MS synced</span><em class="sk-dbbadge">Shared Oracle DB ✓</em></div>
+     </div>
+    </div>
+   </div>
+  </div></div></div>
+ </div>`;
+}
+function paintPortStep(el,i){
+ const s=JP_STEPS[i];
+ el.dataset.step=i;
+ el.querySelectorAll('.jp-st').forEach(x=>x.classList.toggle('on',+x.dataset.st===s.st));
+ el.querySelector('.jp-grp')?.classList.toggle('on',s.st>=2);
+ el.querySelectorAll('.jp-starr').forEach(x=>x.classList.toggle('on',+x.dataset.sa===s.st));
+ el.querySelectorAll('.jp-bar').forEach(x=>x.classList.toggle('on',x.dataset.b===s.bar));
+ el.querySelectorAll('.jp-qi').forEach(x=>x.classList.toggle('on',+x.dataset.q===s.q));
+ const nw=el.querySelector('.jp-now');if(nw)nw.style.setProperty('--p',(s.play/100).toFixed(2));
+ const btm=el.querySelector('.jp-tm');if(btm)btm.textContent=s.time;
+ const cv=el.querySelector('.jp-cv');if(cv)cv.textContent=s.chk;
+ const kd=el.querySelector('[data-st="0"] .jp-kt');if(kd)kd.textContent=s.chkD;
+ const gd=el.querySelector('[data-st="1"] .jp-kt');if(gd)gd.textContent=s.gateD;
+ const kv=el.querySelector('.jp-kv');if(kv)kv.textContent=s.berth;
+ const bd=el.querySelector('[data-st="2"] .jp-kt');if(bd)bd.textContent=s.berthD;
+ const cd=el.querySelector('[data-st="3"] .jp-kt');if(cd)cd.textContent=s.crnD;
+ const q0t=el.querySelector('[data-q="0"] .jp-qtm');if(q0t)q0t.textContent=s.q0t;
+ const q0s=el.querySelector('[data-q="0"] .jp-qst');if(q0s)q0s.textContent=s.q0s;
+ const q2t=el.querySelector('[data-q="2"] .jp-qtm');if(q2t)q2t.textContent=s.q2t;
+ const q2s=el.querySelector('[data-q="2"] .jp-qst');if(q2s)q2s.textContent=s.q2s;
+ const msg=el.querySelector('.jp-tmsg');if(msg&&msg.textContent!==s.msg){msg.textContent=s.msg;const ts=el.querySelector('.jp-toast');if(ts){ts.classList.remove('pop');void ts.offsetWidth;ts.classList.add('pop')}}
+}
+function paintTicketStep(el,i){
+ const s=SK_STEPS[i];
+ el.dataset.step=i;
+ el.querySelectorAll('.sk-chans span').forEach(x=>x.classList.toggle('on',x.dataset.ch===s.ch));
+ el.querySelectorAll('.sk-ms').forEach(x=>x.classList.toggle('on',s.ms.includes(x.dataset.ms)));
+ const stub=el.querySelector('.sk-stub');if(stub)stub.dataset.ful=s.ful;
+ const set=(sel,v)=>{const n=el.querySelector(sel);if(n)n.textContent=v};
+ set('.sk-evname',s.evName);set('.sk-txid',s.txId);set('.sk-picklbl',s.pickLbl);set('.sk-curtxt',s.curTxt);
+ set('.sk-chtag',s.chTag);set('.sk-ms-evp',s.evp);set('.sk-ms-seat',s.seat);set('.sk-ms-pay',s.pay);
+ set('.sk-ful-nm',s.fulNm);set('.sk-ms-ful',s.fulSt);set('.sk-sp-st',s.spSt);set('.sk-sp-ev',s.spEv);
+ set('.sk-stub-mode',s.modeLbl);set('.sk-stub-ch',s.stubCh);set('.sk-tseat',s.tSeat);
+ set('.sk-tdel',s.tDel);set('.sk-tamt',s.tAmt);set('.sk-fultitle',s.fulTitle);set('.sk-fulsub',s.fulSub);
+}
+const EC_STEPS=[
+ {on:['pro1'],time:'9:41',vipSt:'Core Synced',pts:'2,450 pts',pDelta:'Member Tier · Gold',pBtn:'Sync Points',lStat:'Catalog Ready',lTime:'MySQL OK',lBtn:'Order Now',lOrder:'Linn IT Mart · Online'},
+ {on:['vip'],time:'9:42',vipSt:'+185 pts Earned',pts:'2,635 pts',pDelta:'PRO 1 Core Sync ✓',pBtn:'Redeemed ✓',lStat:'Catalog Ready',lTime:'API Sync',lBtn:'Order Now',lOrder:'Mobile REST Sync'},
+ {on:['linn'],time:'9:43',vipSt:'Core Synced',pts:'2,635 pts',pDelta:'Synced · P1-8842',pBtn:'Member OK',lStat:'Order #LN-4082',lTime:'Paid ✓',lBtn:'Ordered ✓',lOrder:'Order #LN-4082 ✓'},
+ {on:['pro1','vip','linn'],time:'9:44',vipSt:'Report Ready',pts:'2,635 pts',pDelta:'JasperReports PDF',pBtn:'Synced ✓',lStat:'Fulfilled · NPT',lTime:'Reported',lBtn:'Synced ✓',lOrder:'JasperReports Ready ✓'}
+];
+function cartPageMock(){
+ const u=++jpMockUid;
+ return `<div class="ec-cov" data-cov="cart" data-jpc="${u}" data-step="0" aria-hidden="true">
+  <div class="ec-fit"><div class="ec-sc"><div class="ec-anim">
+   <div class="ec-phones">
+    <div class="ec-phone ec-pro1 on">
+     <div class="ec-screen ec-scr-light">
+      <div class="ec-phtop"><span class="ec-tm">9:41</span><div class="ec-island"></div><div class="ec-sig"><i></i><i></i><i></i><u class="ec-bat"></u></div></div>
+      <div class="ec-pbar"><img src="/img/logos/pro1-logo.png" alt=""><em>Home App</em></div>
+      <div class="ec-search"><span>Search tools, paint, LED…</span><i></i></div>
+      <div class="ec-pbanner">
+       <span>PRO 1 HOME CENTER</span>
+       <b>Tools &amp; Building Deals</b>
+       <small>Division &amp; Township Delivery</small>
+       <em>Shop Now</em>
+      </div>
+      <div class="ec-pcats"><span>Hardware</span><span>Paint</span><span>Tools</span><span>Lighting</span></div>
+      <div class="ec-pgrid">
+       <div class="ec-ptile"><i class="ec-pico p1"></i><b>Bosch 18V</b><em>Ks 185,000</em></div>
+       <div class="ec-ptile"><i class="ec-pico p2"></i><b>Dulux 5L</b><em>Ks 64,000</em></div>
+       <div class="ec-ptile"><i class="ec-pico p3"></i><b>Makita Set</b><em>Ks 240,000</em></div>
+       <div class="ec-ptile"><i class="ec-pico p4"></i><b>LED Flood</b><em>Ks 38,000</em></div>
+      </div>
+     </div>
+    </div>
+    <div class="ec-phone ec-vipphone">
+     <div class="ec-screen ec-scr-light">
+      <div class="ec-phtop"><span class="ec-tm">9:41</span><div class="ec-island"></div><div class="ec-sig"><i></i><i></i><i></i><u class="ec-bat"></u></div></div>
+      <div class="ec-vbar"><span>‹</span><b>PRO 1 Membership</b><em class="ec-syncpill">Core Synced</em></div>
+      <div class="ec-vip">
+       <div class="ec-vip-hd"><span>PRO 1 VIP PASS</span><small class="ec-pdelta">Member Tier · Gold</small></div>
+       <div class="ec-vip-row"><small>ID P1-8842</small><b class="ec-pts">2,450 pts</b></div>
+       <div class="ec-vip-bar"><i></i></div>
+      </div>
+      <div class="ec-mcard">
+       <div class="ec-mtop"><b>Bosch Drill 18V</b><span>VIP Price</span></div>
+       <div class="ec-msub">Integrated w/ PRO 1 Core System</div>
+       <div class="ec-mfoot"><em>Ks 185,000</em><span class="ec-pbtn">Sync Points</span></div>
+      </div>
+      <div class="ec-voucher"><span>Coupon Voucher</span><b>Ks 15,000 Off</b></div>
+      <div class="ec-vlog"><span>PRO 1 Core REST API</span><b>Synced ✓</b></div>
+     </div>
+    </div>
+    <div class="ec-phone ec-linn">
+     <div class="ec-screen ec-scr-dark">
+      <div class="ec-phtop"><span class="ec-tm">9:41</span><div class="ec-island"></div><div class="ec-sig"><i></i><i></i><i></i><u class="ec-bat"></u></div></div>
+      <div class="ec-pbar"><span class="ec-llogo"><img src="/img/logos/linn-logo.png" alt=""></span><em>IT Mart</em></div>
+      <div class="ec-cats"><span class="on">Laptops</span><span>Phones</span><span>CCTV</span><span>Solar</span></div>
+      <div class="ec-prod">
+       <div class="ec-dev"><span class="ec-dev-scr"><i>ASUS</i><b>VivoBook 15</b></span></div>
+       <div class="ec-ptop"><b>ASUS VivoBook 15</b><span>16GB</span></div>
+       <div class="ec-lsub ec-lorder">Linn IT Mart · Online</div>
+       <div class="ec-pfoot"><em>Ks 1,420,000</em><span class="ec-lbtn">Order Now</span></div>
+      </div>
+      <div class="ec-lstat"><span class="ec-lbadge">Catalog Ready</span><em class="ec-ltime">MySQL OK</em></div>
+      <div class="ec-lminis"><span><b>iPhone 15</b><em>In Stock</em></span><span><b>Hikvision</b><em>4-Cam Kit</em></span></div>
+     </div>
+    </div>
+   </div>
+  </div></div></div>
+ </div>`;
+}
+function paintCartStep(el,i){
+ const s=EC_STEPS[i];
+ el.dataset.step=i;
+ el.querySelector('.ec-pro1')?.classList.toggle('on',s.on.includes('pro1'));
+ el.querySelector('.ec-vipphone')?.classList.toggle('on',s.on.includes('vip'));
+ el.querySelector('.ec-linn')?.classList.toggle('on',s.on.includes('linn'));
+ el.querySelectorAll('.ec-tm').forEach(x=>x.textContent=s.time);
+ const set=(sel,v)=>{const n=el.querySelector(sel);if(n)n.textContent=v};
+ set('.ec-syncpill',s.vipSt);set('.ec-pts',s.pts);set('.ec-pdelta',s.pDelta);
+ set('.ec-pbtn',s.pBtn);set('.ec-lbadge',s.lStat);set('.ec-ltime',s.lTime);
+ set('.ec-lbtn',s.lBtn);set('.ec-lorder',s.lOrder);
+}
+const IN_STEPS=[
+ {ins:'ggi',badge:'JASPERREPORTS · PDF',code:'RPT-GGI-204',exp:'PDF Exported ✓',title:'GGI Policy & Premium Report (.jrxml)',sub:'MSSQL Aggregated · General & Life Lines',bars:[82,64,92,54],r1:['Fire & Allied Perils','Ks 32.4M','Active'],r2:['Motor Commercial','Ks 19.8M','Verified'],trn:1,msg:'JasperReports PDF generated for GGI Insurance underwriting & finance teams'},
+ {ins:'ggi',badge:'CLIENT TRAINING · GGI',code:'TRN-GGI-01',exp:'Session Done ✓',title:'GGI Staff Onboarding · Report & Filter Guide',sub:'Live Walkthrough · JSF Portal + Exports',bars:[68,86,76,94],r1:['Underwriting Portal','12 Staff','Trained'],r2:['Monthly PDF / Excel','Auto-Run','Adopted'],trn:0,msg:'Customer training delivered for GGI Tokio Marine / Nippon Life staff'},
+ {ins:'fni',badge:'JASPERREPORTS · FNI',code:'RPT-FNI-118',exp:'PDF Exported ✓',title:'FNI General Underwriting & Cargo Schedule',sub:'MSSQL Native Query · Multi-Branch Totals',bars:[74,92,66,88],r1:['Motor & EV Policies','Ks 41.0M','Synced'],r2:['Marine Cargo Schedule','Ks 22.6M','Verified'],trn:1,msg:'Custom JasperReports policy & cargo schedules generated for FNI General'},
+ {ins:'fni',badge:'SUPPORT & TRAINING',code:'SUP-FNI-09',exp:'Verified ✓',title:'FNI Finance Reconciliation & Claim Summary',sub:'Spring MVC · Hibernate · MSSQL Fix Deployed',bars:[90,72,84,96],r1:['Claim Settlement Rpt','100% Match','Balanced'],r2:['Finance Staff Guide','Handover','Completed'],trn:2,msg:'Production support & staff training verified with FNI General teams'}
+];
+function shieldPageMock(){
+ const u=++jpMockUid;
+ return `<div class="in-cov" data-cov="shield" data-jpc="${u}" data-step="0" data-ins="ggi" aria-hidden="true">
+  <div class="in-fit"><div class="in-sc"><div class="in-anim">
+   <div class="in-top">
+    <div class="in-co">
+     <span class="in-cob" style="background:#1e3a8a;color:#93c5fd;font:700 10px/1 'Space Mono',monospace">IC</span>
+     <div><b>InsureCore Portal</b><em>Java · JSF · Spring MVC · MSSQL</em></div>
+    </div>
+    <div class="in-pill"><i></i><span class="in-badge">JASPERREPORTS · PDF</span></div>
+   </div>
+   <div class="in-grid">
+    <div class="in-left">
+     <div class="in-card in-ggi on" data-ins="ggi">
+      <div class="in-ch ggi-h"><img src="/img/logos/ggi-logo.png" alt=""><span>General &amp; Life</span></div>
+      <div class="in-cb">
+       <div class="in-tags"><span>Fire</span><span>Motor</span><span>Marine</span><span>Health &amp; Life</span></div>
+      </div>
+     </div>
+     <div class="in-card in-fni" data-ins="fni">
+      <div class="in-ch fni-h"><img src="/img/logos/fni-logo.svg" alt=""><span>General Lines</span></div>
+      <div class="in-cb">
+       <div class="in-tags"><span>Motor / EV</span><span>Fire &amp; Cash</span><span>Cargo</span><span>Travel</span></div>
+      </div>
+     </div>
+    </div>
+    <div class="in-right">
+     <div class="in-rep">
+      <div class="in-rhd"><b>JasperReports Studio</b><em class="in-rsub">MSSQL → .jrxml → PDF / Excel</em></div>
+      <div class="in-doc">
+       <div class="in-dtop"><span class="in-dcode">RPT-GGI-204</span><b class="in-dexp">PDF Exported ✓</b></div>
+       <div class="in-dtit">GGI Policy &amp; Premium Report (.jrxml)</div>
+       <div class="in-dsub">MSSQL Aggregated · General &amp; Life Lines</div>
+       <div class="in-dbody">
+        <div class="in-bars">${[82,64,92,54].map((h,i)=>`<span style="height:${h}%" data-b="${i}"></span>`).join('')}</div>
+        <div class="in-rows">
+         <div class="in-drow"><span class="in-r1k">Fire &amp; Allied Perils</span><b class="in-r1v">Ks 32.4M</b><em class="in-r1s">Active</em></div>
+         <div class="in-drow"><span class="in-r2k">Motor Commercial</span><b class="in-r2v">Ks 19.8M</b><em class="in-r2s">Verified</em></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="in-trn">
+      <div class="in-rhd"><b>Customer Training &amp; Support</b><em>Client Onboarding</em></div>
+      <div class="in-tlist">
+       <div class="in-ti" data-trn="0"><i></i><b>01 · Staff Onboarding &amp; Portal Walkthrough</b><em>GGI · FNI Teams</em></div>
+       <div class="in-ti on" data-trn="1"><i></i><b>02 · JasperReports Filter &amp; PDF Export Training</b><em>Finance &amp; Ops</em></div>
+       <div class="in-ti" data-trn="2"><i></i><b>03 · Live Production Support &amp; Bug Resolution</b><em>JSF · MSSQL</em></div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="in-foot"><i class="in-fdot"></i><span class="in-fmsg">JasperReports PDF generated for GGI Insurance underwriting &amp; finance teams</span><b>2 Insurers · 1 Core</b></div>
+  </div></div></div>
+ </div>`;
+}
+function paintShieldStep(el,i){
+ const s=IN_STEPS[i];
+ el.dataset.step=i;el.dataset.ins=s.ins;
+ el.querySelectorAll('.in-swp,.in-card').forEach(x=>x.classList.toggle('on',x.dataset.ins===s.ins));
+ el.querySelectorAll('.in-ti').forEach(x=>x.classList.toggle('on',+x.dataset.trn===s.trn));
+ el.querySelectorAll('.in-bars span').forEach((b,k)=>{if(s.bars[k]!=null)b.style.height=s.bars[k]+'%'});
+ const set=(sel,v)=>{const n=el.querySelector(sel);if(n)n.textContent=v};
+ set('.in-badge',s.badge);set('.in-dcode',s.code);set('.in-dexp',s.exp);
+ set('.in-dtit',s.title);set('.in-dsub',s.sub);set('.in-fmsg',s.msg);
+ set('.in-r1k',s.r1[0]);set('.in-r1v',s.r1[1]);set('.in-r1s',s.r1[2]);
+ set('.in-r2k',s.r2[0]);set('.in-r2v',s.r2[1]);set('.in-r2s',s.r2[2]);
+}
+const COVER_ANIM={port:{steps:JP_STEPS,paint:paintPortStep},ticket:{steps:SK_STEPS,paint:paintTicketStep},cart:{steps:EC_STEPS,paint:paintCartStep},shield:{steps:IN_STEPS,paint:paintShieldStep}};
+let jpCovStop=()=>{};
+function initPortCovers(){
+ jpCovStop();
+ const els=[...document.querySelectorAll('[data-cov]')];if(!els.length)return;
+ const clean=[];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ els.forEach(el=>{
+  const fit=el.querySelector('.jp-fit,.sk-fit,.ec-fit,.in-fit'),sc=el.querySelector('.jp-sc,.sk-sc,.ec-sc,.in-sc');if(!fit||!sc)return;
+  const anim=COVER_ANIM[el.dataset.cov];if(!anim)return;
+  const isBox=!el.classList.contains('jp-cov')&&!el.classList.contains('ec-cov');
+  const size=()=>{
+   const cs=getComputedStyle(el);
+   const avW=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   const bw=sc.offsetWidth||(isBox?788:820);
+   if(avW<=0)return;
+   let s=Math.min(1,avW/bw);
+   if(isBox&&el.closest('.th,.pd-th')&&el.clientHeight>60){
+    const avH=el.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    s=Math.min(s,avH/(sc.offsetHeight||315));
+   }
+   const tx=Math.max(0,(avW-bw*s)/2);
+   sc.style.transform=`translateX(${tx}px) scale(${s})`;
+   fit.style.height=(sc.offsetHeight*s)+'px';
+  };
+  size();
+  requestAnimationFrame(size);
+  const ro=new ResizeObserver(size);ro.observe(el);ro.observe(sc);
+  addEventListener('resize',size);
+  clean.push(()=>removeEventListener('resize',size));
+  let step=0,vis=false,tm=0;
+  anim.paint(el,0);
+  const io=new IntersectionObserver(es=>{
+   vis=es[0].isIntersecting;
+   if(vis)el.classList.add('in');
+  },{threshold:.2});
+  io.observe(el);
+  if(!reduce){
+   tm=setInterval(()=>{if(!vis||document.hidden)return;step=(step+1)%anim.steps.length;anim.paint(el,step)},2600);
+   clean.push(()=>clearInterval(tm));
+  }else{el.classList.add('in')}
+  clean.push(()=>{ro.disconnect();io.disconnect()});
+ });
+ jpCovStop=()=>clean.forEach(fn=>fn());
+}
+function portArchMock(){
+ const u=++jpMockUid,p=`jpm-${u}`;
+ const zn=(x,y,w,h,t,c='#8d8d9a',bg='rgba(255,255,255,.02)',st='rgba(255,255,255,.12)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
+ const bx=(x,y,w,h,t,s1,s2,bg='#12151f',st='rgba(255,255,255,.16)',tc='#ededf0',sc='#8d8d9a',sc2='#9fb6d8',sw=1)=>{
+  const sm=h<=48,y1=s2?y+24:s1?(sm?y+17.5:y+25):y+h/2+4,y2=s2?y+41:(sm?y+31.5:y+42);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${bg}" stroke="${st}" stroke-width="${sw}"/><text x="${x+w/2}" y="${y1}" text-anchor="middle" font-family="Geist,sans-serif" font-size="${s2?12:sm?11:11.5}" font-weight="600" fill="${tc}">${t}</text>${s1?`<text x="${x+w/2}" y="${y2}" text-anchor="middle" font-family="Space Mono,monospace" font-size="${sm?8.5:9}" fill="${sc}">${s1}</text>`:''}${s2?`<text x="${x+w/2}" y="${y+56}" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" fill="${sc2}">${s2}</text>`:''}`;
+ };
+ const edges=[
+  ['e0','M174 219 C188 219 188 281 174 281','#24bdb6',1.9,.1],
+  ['e1','M174 345 C192 345 192 147 210 147','#24bdb6',2.2,0],
+  ['e2','M174 345 C192 345 192 235 210 235','#6ea8fe',2.0,.4],
+  ['e3','M174 345 C192 345 192 323 210 323','#24bdb6',2.4,.8],
+  ['e4','M380 147 C409 147 409 134 438 134','#fb923c',2.1,.2],
+  ['e5','M380 230 C409 230 409 140 438 140','#fb923c',2.5,.7],
+  ['e6','M380 240 C409 240 409 192 438 192','#c4b5fd',2.2,1.0],
+  ['e7','M588 192 H612','#c4b5fd',1.5,.3],
+  ['e8','M380 250 C409 250 409 288 438 288','#4ade80',2.4,.5],
+  ['e9','M380 318 C409 318 409 298 438 298','#4ade80',2.1,.9],
+  ['e10','M380 330 C409 330 409 350 438 350','#f87171',2.3,.6]
+ ];
+ const pills=[[88,118,'Java · Spring Boot'],[213,98,'GraphQL · REST'],[318,102,'Kafka · SNS/SQS'],[427,94,'Oracle · Redis'],[528,116,'Docker · LocalStack'],[651,110,'Jira · JUnit · GitLab']];
+ return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <defs>
+  <linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f151f"/><stop offset="1" stop-color="#0b0c12"/></linearGradient>
+  <radialGradient id="${p}-gl" cx="38%" cy="48%" r="50%"><stop offset="0" stop-color="#24bdb6" stop-opacity=".16"/><stop offset="1" stop-color="#24bdb6" stop-opacity="0"/></radialGradient>
+  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#24bdb6" fill-opacity=".14"/></pattern>
+ </defs>
+ <rect width="800" height="500" fill="url(#${p}-bg)"/>
+ <rect width="800" height="500" fill="url(#${p}-dot)"/>
+ <rect width="800" height="500" fill="url(#${p}-gl)"/>
+ <rect x="18" y="24" width="764" height="452" rx="10" fill="rgba(12,14,22,.76)" stroke="rgba(255,255,255,.11)"/>
+ <line x1="18" y1="62" x2="782" y2="62" stroke="rgba(255,255,255,.09)"/>
+ <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".8"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".8"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".8"/>
+ <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="#ededf0">CODIGO · JURONG PORT</text>
+ <text x="234" y="47" font-family="Geist,sans-serif" font-size="11" fill="#8d8d9a">3-System Backend Architecture &amp; Event Flow</text>
+ <rect x="578" y="33" width="188" height="20" rx="10" fill="rgba(36,189,182,.12)" stroke="rgba(36,189,182,.42)"/>
+ <circle cx="591" cy="43" r="3" fill="#24bdb6"/>
+ <text x="601" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="#5eead4">AWS ECS · KAFKA · ORACLE</text>
+ ${zn(28,78,156,310,'3 SYSTEMS & EDGE')}
+ ${zn(198,78,194,310,'AWS ECS FARGATE · JAVA','#5eead4','rgba(36,189,182,.05)','rgba(36,189,182,.4)')}
+ ${zn(426,78,346,148,'ASYNC EVENTS & AWS SERVERLESS','#fdba74')}
+ ${zn(426,240,346,148,'DATABASE & CACHING','#86efac')}
+ <g fill="none" stroke-width="1.35">
+  <path d="M106 144 V150 M106 190 V196 M106 242 V258 M106 304 V316" stroke="rgba(36,189,182,.42)"/><path d="M592 293 H606" stroke="rgba(74,222,128,.45)"/>
+  ${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="4 4"/>`).join('')}
+ </g>
+ <g>${edges.map(([id,,c,dur,bg])=>`<circle class="pkt" r="2.7" fill="${c}"><animateMotion dur="${dur}s" begin="-${bg}s" repeatCount="indefinite"><mpath href="#${p}-${id}"/></animateMotion></circle>`).join('')}</g>
+ ${bx(38,104,136,40,'Web Portal','01 · Check-In','','','#24bdb6','#f0fdfa','#5eead4')}
+ ${bx(38,150,136,40,'Mobile App','02 · Gate-In','','','#6ea8fe','#eff6ff','#93c5fd')}
+ ${bx(38,196,136,46,'Boat Booking Portal','03–04 · Berth & Crane','','#102426','rgba(36,189,182,.68)','#ccfbf1','#5eead4','',1.25)}
+ ${bx(38,258,136,46,'API Gateway','AWS Edge Routing')}
+ ${bx(38,316,136,58,'BFF Service','Spring Security · JWT','Keycloak Auth','#122026','rgba(36,189,182,.5)','#ccfbf1','#5eead4','#94a3b8',1.15)}
+ ${bx(210,110,170,74,'Berth & Crane Service','DSL · Berth–Crane Map','Core Java · Spring Boot','#112428','#24bdb6','#ffffff','#5eead4','#a7d8d5',1.35)}
+ ${bx(210,198,170,74,'Cargo & Gate-In API','Sync Pre-Check → Async','GraphQL · REST Validation','#152440','#6ea8fe','#ffffff','#93c5fd','#a9c3e8',1.35)}
+ ${bx(210,286,170,74,'Vessel & Dockage Sync','Batched SQL · Lifecycle','Event Consumer & Status','#112428','#24bdb6','#ffffff','#5eead4','#a7d8d5',1.35)}
+ <rect x="438" y="112" width="322" height="44" rx="6" fill="#1d1714" stroke="rgba(251,146,60,.58)" stroke-width="1.2"/>
+ <circle cx="454" cy="134" r="3.5" fill="#fb923c"/>
+ <text x="466" y="138" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#ffedd5">Apache Kafka</text>
+ <text x="748" y="138" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="#fdba74">Check-In · Gate-In · Visit Topics</text>
+ <rect x="438" y="170" width="150" height="44" rx="6" fill="#191624" stroke="rgba(196,181,253,.48)"/>
+ <text x="513" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#f3e8ff">AWS SNS · SQS</text>
+ <text x="513" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#c4b5fd">Async Fan-Out</text>
+ <rect x="612" y="170" width="148" height="44" rx="6" fill="#191624" stroke="rgba(196,181,253,.48)"/>
+ <text x="686" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#f3e8ff">AWS Lambda</text>
+ <text x="686" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#c4b5fd">Partner Workers</text>
+ <rect x="438" y="270" width="154" height="46" rx="6" fill="#121e19" stroke="rgba(74,222,128,.48)"/>
+ <text x="515" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#dcfce7">Oracle DB</text>
+ <text x="515" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#86efac">Berth · Crane · Cargo</text>
+ <rect x="606" y="270" width="154" height="46" rx="6" fill="#121e19" stroke="rgba(74,222,128,.48)"/>
+ <text x="683" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#dcfce7">PostgreSQL</text>
+ <text x="683" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#86efac">Domain Store</text>
+ <rect x="438" y="328" width="322" height="44" rx="6" fill="#201419" stroke="rgba(248,113,113,.5)" stroke-width="1.15"/>
+ <circle cx="454" cy="350" r="3.5" fill="#f87171"/>
+ <text x="466" y="354" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#fee2e2">Redis Cache</text>
+ <text x="748" y="354" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="#fca5a5">Fast Berth Availability Reads</text>
+ <rect x="28" y="408" width="744" height="46" rx="7" fill="#10131c" stroke="rgba(255,255,255,.1)"/>
+ <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="#24bdb6">STACK</text>
+ ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#d6d6de">${t}</text>`).join('')}
+ </svg>`;
+}
+function ticketArchMock(){
+ const u=++jpMockUid,p=`tkm-${u}`;
+ const zn=(x,y,w,h,t,c='#8d8d9a',bg='rgba(255,255,255,.02)',st='rgba(255,255,255,.12)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
+ const bx=(x,y,w,h,t,s1,bg='#12151f',st='rgba(255,255,255,.16)',tc='#ededf0',sc='#94a3b8',sw=1)=>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${bg}" stroke="${st}" stroke-width="${sw}"/><text x="${x+w/2}" y="${y+(s1?19:h/2+4)}" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="${tc}">${t}</text>${s1?`<text x="${x+w/2}" y="${y+34}" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="${sc}">${s1}</text>`:''}`;
+ const edges=[
+  ['e1','M162 152 C180 152 180 218 198 218','#60a5fa',2.0,0],
+  ['e2','M162 286 C180 286 180 238 198 238','#60a5fa',2.0,.4],
+  ['e3','M344 218 C362 218 362 126 380 126','#38bdf8',2.1,.2],
+  ['e4','M344 224 C362 224 362 180 380 180','#60a5fa',2.2,.5],
+  ['e5','M344 230 C362 230 362 234 380 234','#4ade80',2.0,.8],
+  ['e6','M344 236 C362 236 362 288 380 288','#c084fc',2.3,1.1],
+  ['e7','M344 242 C362 242 362 342 380 342','#fb923c',2.4,.3],
+  ['e8','M550 126 C570 126 570 144 590 144','#4ade80',2.2,.6],
+  ['e9','M550 180 C570 180 570 148 590 148','#4ade80',2.5,.9],
+  ['e10','M550 234 C570 234 570 152 590 152','#4ade80',2.1,.1],
+  ['e11','M550 288 C570 288 570 156 590 156','#4ade80',2.3,.7],
+  ['e12','M550 342 C570 342 570 160 590 160','#4ade80',2.4,1.0],
+  ['e13','M550 132 C570 132 570 218 590 218','#f87171',1.9,.4],
+  ['e14','M550 238 C570 238 570 294 590 294','#fbbf24',2.2,.8]
+ ];
+ const pills=[[88,118,'Spring MVC · Boot'],[213,110,'HTML5 Seat Map'],[330,116,'Main Service MS'],[453,116,'Shared Oracle DB'],[576,94,'Redis · 90%'],[677,94,'Splunk · Log']];
+ return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <defs>
+  <linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1525"/><stop offset="1" stop-color="#0b0c12"/></linearGradient>
+  <radialGradient id="${p}-gl" cx="42%" cy="48%" r="50%"><stop offset="0" stop-color="#60a5fa" stop-opacity=".16"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#60a5fa" fill-opacity=".14"/></pattern>
+ </defs>
+ <rect width="800" height="500" fill="url(#${p}-bg)"/><rect width="800" height="500" fill="url(#${p}-dot)"/><rect width="800" height="500" fill="url(#${p}-gl)"/>
+ <rect x="18" y="24" width="764" height="452" rx="10" fill="rgba(12,14,22,.76)" stroke="rgba(255,255,255,.11)"/>
+ <line x1="18" y1="62" x2="782" y2="62" stroke="rgba(255,255,255,.09)"/>
+ <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".8"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".8"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".8"/>
+ <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="#ededf0">SISTIC · TICKETING</text>
+ <text x="218" y="47" font-family="Geist,sans-serif" font-size="11" fill="#8d8d9a">Web &amp; Admin → Main Service → Shared Oracle DB</text>
+ <rect x="572" y="33" width="194" height="20" rx="10" fill="rgba(96,165,250,.12)" stroke="rgba(96,165,250,.42)"/>
+ <circle cx="585" cy="43" r="3" fill="#60a5fa"/>
+ <text x="595" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="#93c5fd">SHARED DB · SPLUNK · REDIS</text>
+ ${zn(28,78,144,310,'CHANNELS')}
+ ${zn(186,78,170,310,'MAIN SERVICE','#93c5fd','rgba(96,165,250,.05)','rgba(96,165,250,.4)')}
+ ${zn(370,78,192,310,'DOWNSTREAM SERVICES')}
+ ${zn(576,78,196,176,'SAME SHARED DB &amp; CACHE','#86efac')}
+ ${zn(576,266,196,122,'OBSERVABILITY &amp; SYNC','#fde68a')}
+ <g fill="none" stroke-width="1.3">${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="4 4"/>`).join('')}</g>
+ <g>${edges.map(([id,,c,dur,bg])=>`<circle class="pkt" r="2.6" fill="${c}"><animateMotion dur="${dur}s" begin="-${bg}s" repeatCount="indefinite"><mpath href="#${p}-${id}"/></animateMotion></circle>`).join('')}</g>
+ ${bx(38,128,124,48,'Web Portal','Event · Venue Buy','#111d36','#60a5fa','#eff6ff','#93c5fd',1.2)}
+ ${bx(38,262,124,48,'Admin Panel','Box-Office Ticket','#111d36','#60a5fa','#eff6ff','#93c5fd',1.2)}
+ ${bx(198,176,146,104,'Main Ticketing','Orchestrator Service','#14223d','#60a5fa','#ffffff','#93c5fd',1.4)}
+ ${bx(380,104,170,44,'HTML5 / Seat Map','Venue Seat Select','#121b2b','rgba(56,189,248,.55)','#e0f2fe','#7dd3fc')}
+ ${bx(380,158,170,44,'Event · Venue · Prod','Catalog &amp; Fee APIs')}
+ ${bx(380,212,170,44,'Payment Service','Checkout Confirm','#12201b','rgba(74,222,128,.55)','#dcfce7','#86efac')}
+ ${bx(380,266,170,44,'E-Ticket Service','Digital PDF · QR')}
+ ${bx(380,320,170,44,'Physical Ticket','Counter Fulfillment')}
+ ${bx(590,114,170,64,'Shared Oracle DB','1 DB for All Services','#112219','#4ade80','#dcfce7','#86efac',1.3)}
+ ${bx(590,192,170,48,'Redis Cache','+90% Perf · 1ms','#22141a','rgba(248,113,113,.5)','#fee2e2','#fca5a5')}
+ ${bx(590,290,170,42,'Splunk · Graylog','Telemetry &amp; Traces','#1e1a12','rgba(251,191,36,.45)','#fef3c7','#fde68a')}
+ ${bx(590,338,170,40,'RabbitMQ · Jasper','Async · PDF Reports')}
+ <rect x="28" y="408" width="744" height="46" rx="7" fill="#10131c" stroke="rgba(255,255,255,.1)"/>
+ <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="#60a5fa">STACK</text>
+ ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#d6d6de">${t}</text>`).join('')}
+ </svg>`;
+}
+/* mock() moved cleanly above */
 
-const cats=["All",...new Set(P.map(p=>p.c))];
+const VP=P.filter(p=>!p.hide);
+const cats=["All",...new Set(VP.map(p=>p.c))];
 const filt=document.getElementById('filter'),grid=document.getElementById('grid');
-filt.innerHTML='<span>Filter by</span>'+cats.map((c,i)=>{const n=c=="All"?P.length:P.filter(p=>p.c==c).length;return(i?'<span>/</span>':'')+`<button aria-pressed="${!i}" data-c="${c}">${c}<sup>${String(n).padStart(2,'0')}</sup></button>`}).join('');
-const BG={port:"JP",api:"BB",ticket:"S",cart:"AS",shield:"TA",flow:"S"};
-grid.innerHTML=P.map(p=>`<a class="card" data-c="${p.c}" href="#work-${p.id}"><div class="th">${mock(p)}<span class="cbadge" aria-hidden="true">${BG[p.id]||''}</span></div><div class="body"><h4>${p.t} <span aria-hidden="true">↗</span></h4>${p.company?`<p class="cmeta">Company: ${p.company.split(' – ')[0]} · Client: ${p.client}</p>`:''}<p class="cdesc">${p.sum}</p><ul>${p.tags.slice(0,3).map(t=>`<li>${t}</li>`).join('')}<li class="cat">${p.c}</li></ul></div></a>`).join('');
+filt.innerHTML='<span class="flt-lbl">Filter</span>'+cats.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('');
+const cardArr='<svg class="carr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>';
+const coShort=s=>s.split(' – ')[0].replace(/(?: Co\.,? Ltd\.?| Technology)$/,'');
+const cardMeta=p=>{
+ if(p.ptKey)return `<p class="cmeta">${coShort(p.company)}<i aria-hidden="true">·</i>${p.client} &amp; ${p.partner}</p>`;
+ if(p.coKey&&p.clKey)return `<p class="cmeta">${coShort(p.company)}<i aria-hidden="true">·</i>${p.client}</p>`;
+ if(p.vnKey)return `<p class="cmeta">${p.client}<i aria-hidden="true">·</i>Venue: ${p.venue}</p>`;
+ if(p.clKey)return `<p class="cmeta">${p.client}${p.sub?`<i aria-hidden="true">·</i>${p.sub}`:''}</p>`;
+ return '';
+};
+grid.innerHTML=VP.map(p=>`<a class="card" data-id="${p.id}" data-c="${p.c}" href="#work-${p.id}"><div class="th">${mock(p)}</div><div class="body"><h4><span class="ctitle">${p.t}</span>${cardArr}</h4>${cardMeta(p)}<p class="cdesc">${p.sum}</p><ul>${p.tags.slice(0,3).map(t=>`<li>${t}</li>`).join('')}<li class="cat">${p.c}</li></ul></div></a>`).join('');
+initPortCovers();
 
 function pairGrid(){const vis=[...grid.querySelectorAll('.card:not(.hide)')];grid.querySelectorAll('.card').forEach(c=>c.classList.remove('has-r'));for(let i=0;i+1<vis.length;i+=2)vis[i].classList.add('has-r')}
 pairGrid();
 filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!="All"&&c.dataset.c!=b.dataset.c));pairGrid()});
 
-/* ---------- Jurong Port recruiter architecture & ownership showcase ---------- */
-const JP_FLOWS={
- booking:{label:'Berth Booking Flow',path:'Web App (GraphQL / REST) → API Gateway → BFF (Spring Security) → Booking & DSL (ECS Fargate) → Oracle / PostgreSQL + Redis → Kafka',
-  note:'End-to-end reservation flow: BFF enforces Spring Security authentication before Spring Boot microservices on AWS ECS Fargate persist berth records to Oracle/PostgreSQL, refresh Redis, and publish booking events to Apache Kafka.',
-  nodes:['web','apigw','bff','booking','dsl','kafka','oracle','pg','redis'],
-  edges:['e-web-gw','e-gw-bff','e-bff-book','e-bff-dsl','e-book-kafka','e-dsl-ora','e-ora-pg','e-dsl-redis']},
- serverless:{label:'AWS Serverless (SNS · SQS · Lambda)',path:'Booking Service (ECS Fargate) → AWS SNS → SQS → AWS Lambda Workers + Apache Kafka',
-  note:'Asynchronous event-driven workflows on AWS: Booking Service fans out notifications and downstream tasks through SNS/SQS to AWS Lambda workers so partner workflows scale independently without slowing down core bookings.',
-  nodes:['booking','kafka','sns','lambda'],
-  edges:['e-book-kafka','e-book-sns','e-sns-lam']},
- cache:{label:'Berth Availability Read',path:'Web App (GraphQL) → API Gateway → BFF (Spring Security) → Berth Service (ECS Fargate) → Redis Cache (Oracle fallback)',
-  note:'High-frequency berth schedule queries resolve through Redis caching first with clean fallback to tuned Oracle berth schemas — built alongside UI/UX, QA, and Product teams for responsive port operations.',
-  nodes:['web','apigw','bff','berth','redis','oracle'],
-  edges:['e-web-gw','e-gw-bff','e-bff-berth','e-berth-redis','e-berth-ora']}
+/* ---------- interactive architecture & ownership showcases (#work-port & #work-ticket) ---------- */
+const scZone=(x,y,w,h,t)=>`<g class="jp-zone"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text x="${x+12}" y="${y+18}">${t}</text></g>`;
+const scNode=(id,x,y,w,h,t,s,hl)=>`<g class="jp-node${hl?' core':''}" data-node="${id}" tabindex="0" role="button" aria-label="${t} ${s}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="nt" x="${x+w/2}" y="${y+h/2-(s?4:-4)}" text-anchor="middle">${t}</text>${s?`<text class="ns" x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle">${s}</text>`:''}</g>`;
+const scEdge=(id,d,a,b)=>`<path class="jp-e" id="${id}" data-edge="${id}" data-a="${a}" data-b="${b}" d="${d}"/>`;
+const SHOWCASES={
+ port:{
+  color:'#24bdb6',tx:'#5eead4',hi:'#ccfbf1',init:'checkin',
+  flows:{
+   checkin:{label:'01–02 · Check-In & Gate-In',path:'Web Portal (Check-In) + Mobile App (Gate-In) → API Gateway → BFF (Keycloak JWT) → Gate-In & Cargo API (Sync REST Pre-Check) → Oracle DB + Kafka',
+    note:'Check-In starts on the Web Portal before Mobile App gate-in: BFF calls a synchronous REST status pre-check so invalid declarations fail fast without DB writes or audit drift before publishing the async Kafka submit event.',
+    nodes:['web','mobile','apigw','bff','gatein','oracle','kafka'],
+    edges:['e-web-gw','e-mob-gw','e-gw-bff','e-bff-gate','e-gate-ora','e-gate-kafka']},
+   booking:{label:'03–04 · Boat → Berth & Crane',path:'Boat Booking Portal → API Gateway → BFF (Spring Security) → Booking & DSL + Vessel & Berth (ECS Fargate) → Oracle / PostgreSQL + Redis → Kafka',
+    note:'Inside the Boat Booking Portal, bookings are assigned to berths and mapped cranes (set-based berth–crane lookups and batched vessel SQL) with Redis caching and Kafka lifecycle sync.',
+    nodes:['portal','apigw','bff','booking','berth','oracle','pg','redis','kafka'],
+    edges:['e-por-gw','e-gw-bff','e-bff-book','e-bff-berth','e-book-ora','e-berth-ora','e-ora-pg','e-berth-redis','e-book-kafka']},
+   serverless:{label:'AWS Serverless (SNS · SQS · Lambda)',path:'Booking & DSL (ECS Fargate) → Apache Kafka + AWS SNS → SQS → AWS Lambda Workers',
+    note:'Asynchronous event-driven workflows on AWS: Booking services fan out notifications and dockage updates via Kafka and SNS/SQS to AWS Lambda workers so partner integrations scale independently.',
+    nodes:['booking','kafka','sns','lambda'],
+    edges:['e-book-kafka','e-book-sns','e-sns-lam']},
+   cache:{label:'Berth Availability Read',path:'Boat Booking Portal (GraphQL) → API Gateway → BFF (Spring Security) → Vessel & Berth (ECS Fargate) → Redis Cache (Oracle fallback)',
+    note:'High-frequency berth schedule queries resolve through Redis caching first with clean fallback to tuned Oracle berth and crane schemas.',
+    nodes:['portal','apigw','bff','berth','redis','oracle'],
+    edges:['e-por-gw','e-gw-bff','e-bff-berth','e-berth-redis','e-berth-ora']}
+  },
+  nodes:{
+   web:['Web Portal · 01 Check-In','Web portal where vessel and cargo check-in starts before gate-in submission.'],
+   mobile:['Mobile App · 02 Gate-In','Mobile application handling gate-in submissions with strict declaration validation.'],
+   portal:['Boat Booking Portal · 03–04 Berth & Crane','Unified portal for booking boats and assigning each booking to a berth and mapped crane.'],
+   apigw:['AWS API Gateway','Managed AWS edge entrypoint routing REST and GraphQL traffic from all 3 client systems into the BFF layer.'],
+   bff:['BFF Service · Spring Security & Keycloak','Backend-for-Frontend pattern enforcing Spring Security + Keycloak JWT auth and coordinating sync pre-checks before async events.'],
+   gatein:['Gate-In & Cargo API · ECS Fargate','Validates cargo declaration statuses synchronously via REST before publishing async Kafka submission events.'],
+   booking:['Booking & DSL · AWS ECS Fargate','Domain Service Layer encapsulating boat booking rules, set-based berth–crane mapping, and transactional persistence.'],
+   berth:['Vessel & Berth · AWS ECS Fargate','Manages real-time berth availability, batched vessel MMSI/IMO lookups, dockage syncs, and Redis-backed reads.'],
+   kafka:['Apache Kafka · Event Streaming','Distributed event backbone streaming check-in, gate-in, lighter berthing-time, and vessel loading transitions.'],
+   sns:['AWS SNS · SQS','Managed pub/sub fan-out (SNS) and durable queues (SQS) powering reliable asynchronous workflows.'],
+   lambda:['AWS Lambda · Serverless Integrations','Serverless workers triggered by SNS/SQS for decoupled async event processing with zero server overhead.'],
+   oracle:['Oracle DB · Berth, Crane & Cargo SQL','Tuned relational schemas for berth schedules, crane mappings, vessel enrichment, and cargo declarations.'],
+   pg:['PostgreSQL · Domain Persistence','Relational database supporting domain service storage alongside Oracle.'],
+   redis:['Redis Cache · Availability Optimization','In-memory caching layer accelerating berth availability lookups and reducing load on Oracle.']
+  },
+  own:[
+   ['01 · 3-System Backend','Core Java · Spring Boot','Web Portal check-in, Mobile App gate-in &amp; Boat Booking Portal via GraphQL/REST.'],
+   ['02 · AWS Cloud &amp; Serverless','ECS Fargate · Lambda · SNS/SQS','Containerized services on Fargate with API Gateway and async serverless workers.'],
+   ['03 · Streaming &amp; Data','Kafka · Oracle · PostgreSQL · Redis','Sync pre-validation + Kafka streaming, batched Oracle SQL, and Redis caching.'],
+   ['04 · Quality &amp; Delivery','Jira · JUnit · Keycloak · Docker','LocalStack/Keycloak dev stack, JUnit/Mockito &amp; Postman tests, GitLab MRs to UAT.']
+  ],
+  svg:()=>{
+   const edges=[
+    ['e-web-gw','M164 82 C189 82 189 104 214 104','web','apigw'],['e-mob-gw','M164 170 C189 170 189 104 214 104','mobile','apigw'],
+    ['e-por-gw','M164 260 C189 260 189 104 214 104','portal','apigw'],['e-gw-bff','M276 132 V184','apigw','bff'],
+    ['e-bff-gate','M338 220 C364 220 364 81 390 81','bff','gatein'],['e-bff-book','M338 220 C364 220 364 169 390 169','bff','booking'],
+    ['e-bff-berth','M338 220 C364 220 364 257 390 257','bff','berth'],['e-gate-kafka','M548 81 C578 81 578 65 608 65','gatein','kafka'],
+    ['e-gate-ora','M548 81 C578 81 578 226 608 226','gatein','oracle'],['e-book-kafka','M548 169 C578 169 578 72 608 72','booking','kafka'],
+    ['e-book-sns','M548 169 C578 169 578 125 608 125','booking','sns'],['e-sns-lam','M744 125 H760','sns','lambda'],
+    ['e-book-ora','M548 169 C578 169 578 232 608 232','booking','oracle'],['e-berth-ora','M548 257 C578 257 578 238 608 238','berth','oracle'],
+    ['e-berth-redis','M548 257 C578 257 578 292 608 292','berth','redis'],['e-ora-pg','M746 232 H758','oracle','pg']
+   ];
+   return `<svg class="jp-svg" viewBox="0 0 920 340" role="img" aria-label="Interactive Jurong Port backend architecture">
+    <defs><marker id="sc-arr-port" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#24bdb6"/></marker></defs>
+    ${scZone(10,10,166,320,'3 CLIENT SYSTEMS')}${scZone(202,10,148,320,'EDGE &amp; BFF')}${scZone(376,10,186,320,'AWS ECS FARGATE')}
+    ${scZone(594,10,316,152,'ASYNC EVENTS &amp; SERVERLESS')}${scZone(594,178,316,152,'DATABASE &amp; CACHING')}
+    ${edges.map(([id,d,a,b])=>scEdge(id,d,a,b)).join('')}
+    <g class="jp-pkts">${edges.map(([id],k)=>`<circle class="jp-pkt" data-edge="${id}" r="2.6"><animateMotion dur="${1.9+(k%4)*.28}s" begin="-${k*.35}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`).join('')}</g>
+    ${scNode('web',22,54,142,56,'Web Portal','01 · Check-In')}${scNode('mobile',22,142,142,56,'Mobile App','02 · Gate-In')}
+    ${scNode('portal',22,230,142,60,'Boat Booking','Berth &amp; Crane Portal',1)}${scNode('apigw',214,76,124,56,'API Gateway','REST · GraphQL')}
+    ${scNode('bff',214,184,124,72,'BFF Service','Security · Keycloak',1)}${scNode('gatein',390,52,158,58,'Gate-In &amp; Cargo','Sync Pre-Check API',1)}
+    ${scNode('booking',390,140,158,58,'Booking &amp; DSL','Boat → Berth–Crane',1)}${scNode('berth',390,228,158,58,'Vessel &amp; Berth','Batched SQL · Sync',1)}
+    ${scNode('kafka',608,42,288,46,'Apache Kafka','Event Streaming · Visit Topics')}${scNode('sns',608,102,136,46,'AWS SNS · SQS','Async Fan-Out')}
+    ${scNode('lambda',760,102,136,46,'AWS Lambda','Partner Workers')}${scNode('oracle',608,208,138,48,'Oracle DB','Berth · Crane · Cargo')}
+    ${scNode('pg',758,208,138,48,'PostgreSQL','Service Store')}${scNode('redis',608,268,288,48,'Redis Cache','Berth Availability Cache')}
+   </svg>`;
+  }
+ },
+ ticket:{
+  color:'#60a5fa',tx:'#93c5fd',hi:'#dbeafe',init:'buy',
+  flows:{
+   buy:{label:'01 · Web / Admin → Main Service',path:'Web Portal + SISTIC Admin Panel → Main Ticketing Service → Event / Venue / Product Service → Shared Oracle DB',
+    note:'Both online Web buyers and SISTIC Admin Panel box-office staff initiate purchases by event and venue through the Main Ticketing Service, calling Event/Venue/Product rules on the same shared Oracle DB.',
+    nodes:['web','admin','mainms','eventms','oracle'],
+    edges:['e-web-main','e-adm-main','e-main-ev','e-ev-ora']},
+   seat:{label:'02 · HTML5 / Seat Map & Redis',path:'Web / Admin → Main Ticketing Service → Seat Map / HTML5 Service → Redis Cache + Shared Oracle DB (Native SQL)',
+    note:'Main Service calls Seat Map / HTML5 services so buyers select venue seats on interactive HTML5 maps backed by Redis seat caching and tuned Oracle Native SQL (+90% performance gain at 1,000+ users).',
+    nodes:['web','admin','mainms','seatmap','redis','oracle'],
+    edges:['e-web-main','e-adm-main','e-main-seat','e-seat-red','e-seat-ora']},
+   pay:{label:'03 · Payment → E-Ticket / Physical',path:'Main Ticketing Service → Payment Service → [E-Ticket Service | Physical Ticket Service] → Shared Oracle DB + RabbitMQ',
+    note:'After Payment completes, Main Ticketing Service triggers E-Ticket Service (digital PDF/QR) or Physical Ticket Service (counter fulfillment), persisting orders to the same shared Oracle DB and syncing partners via RabbitMQ.',
+    nodes:['mainms','payment','eticket','physical','oracle','rabbit'],
+    edges:['e-main-pay','e-pay-ora','e-main-etk','e-main-phy','e-etk-ora','e-phy-ora','e-etk-rab']},
+   obs:{label:'04 · Shared DB · Splunk · Graylog',path:'Main Service + Downstream Services → Shared Oracle DB + Splunk + GCP Graylog + JasperReports',
+    note:'All ticketing services read and write to one shared Oracle DB while streaming operational traces to Splunk and GCP Graylog, with sales and fee reports built in JasperReports.',
+    nodes:['mainms','eventms','payment','oracle','splunk','rabbit'],
+    edges:['e-ev-ora','e-pay-ora','e-ev-spl','e-pay-spl','e-etk-rab']}
+  },
+  nodes:{
+   web:['Web Portal · Online Buyers','Public web portal where customers browse events by venue, select seats via HTML5, pay, and choose e-ticket or physical delivery.'],
+   admin:['SISTIC Admin Panel · Box Office','Internal SISTIC admin & box-office console selling tickets across venues using the exact same Main Ticketing Service.'],
+   mainms:['Main Ticketing Service · Core Orchestrator','Primary Spring ticketing service invoked by Web and Admin Panel, coordinating Seat Map, Event/Venue/Product, Payment, and fulfillment services.'],
+   seatmap:['HTML5 / Seat Map Service','Renders interactive venue seat maps in HTML5 and handles real-time seat locks against Redis and the shared Oracle DB.'],
+   eventms:['Event · Venue · Product Service','Manages event schedules, venue layouts, ticket products, fee rules, and stock stored in the shared Oracle DB.'],
+   payment:['Payment Service','Processes checkout authorization for ticket orders before handing off to e-ticket or physical issuance.'],
+   eticket:['E-Ticket Service','Issues digital e-tickets (PDF/QR) upon confirmed payment and stores delivery state in the shared Oracle DB.'],
+   physical:['Physical Ticket Service','Handles physical counter ticket printing and fulfillment tied to the shared Oracle DB.'],
+   oracle:['Shared Oracle DB · Single Shared Schema','Common Oracle database shared across Main, Seat Map, Event/Venue/Product, Payment, E-Ticket, and Physical services (+90% tuned Native SQL).'],
+   redis:['Redis Cache · Fast Seat Availability','In-memory cache cutting DB pressure during peak launches across 1,000+ concurrent buyers.'],
+   splunk:['Splunk · GCP Graylog Observability','Centralized log monitoring and incident tracing via Splunk and GCP Graylog across high-traffic Marina Bay Sands & SISTIC events.'],
+   rabbit:['RabbitMQ · JasperReports','Async partner/third-party integrations via RabbitMQ plus scheduled/executive reporting in JasperReports.']
+  },
+  own:[
+   ['01 · Channels &amp; Core','Web + SISTIC Admin → Main','Single Main Ticketing Service serving online buyers and SISTIC Admin Panel staff by event/venue.'],
+   ['02 · Domain Orchestration','HTML5 Seat Map · Product · Payment','Calls Seat Map / HTML5, Event/Venue/Product, Payment, E-Ticket, and Physical Ticket services.'],
+   ['03 · Single Shared Database','Shared Oracle DB · Redis Cache','All services operate against the same Oracle DB with Native SQL tuning (+90% perf gain).'],
+   ['04 · Monitoring &amp; Integrations','Splunk · Graylog · RabbitMQ · Jasper','Live tracing in Splunk &amp; GCP Graylog, partner REST/RabbitMQ queues, JasperReports outputs.']
+  ],
+  svg:()=>{
+   const edges=[
+    ['e-web-main','M148 111 C172 111 172 158 196 158','web','mainms'],['e-adm-main','M148 219 C172 219 172 180 196 180','admin','mainms'],
+    ['e-main-seat','M336 152 C360 152 360 65 384 65','mainms','seatmap'],['e-main-ev','M336 160 C360 160 360 121 384 121','mainms','eventms'],
+    ['e-main-pay','M336 169 C360 169 360 177 384 177','mainms','payment'],['e-main-etk','M336 178 C360 178 360 233 384 233','mainms','eticket'],
+    ['e-main-phy','M336 186 C360 186 360 289 384 289','mainms','physical'],['e-seat-ora','M590 65 H640','seatmap','oracle'],
+    ['e-ev-ora','M590 121 C615 121 615 68 640 68','eventms','oracle'],['e-pay-ora','M590 177 C615 177 615 74 640 74','payment','oracle'],
+    ['e-etk-ora','M590 233 C615 233 615 80 640 80','eticket','oracle'],['e-phy-ora','M590 289 C615 289 615 86 640 86','physical','oracle'],
+    ['e-seat-red','M590 72 C615 72 615 131 640 131','seatmap','redis'],['e-ev-spl','M590 130 C618 130 618 234 640 234','eventms','splunk'],
+    ['e-pay-spl','M590 185 C612 185 612 242 640 242','payment','splunk'],['e-etk-rab','M590 241 C615 241 615 295 640 295','eticket','rabbit']
+   ];
+   return `<svg class="jp-svg" viewBox="0 0 920 340" role="img" aria-label="Interactive SISTIC ticketing architecture">
+    <defs><marker id="sc-arr-ticket" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker></defs>
+    ${scZone(10,10,150,320,'CHANNELS')}${scZone(184,10,164,320,'MAIN ORCHESTRATOR')}${scZone(372,10,230,320,'TICKETING SERVICES')}
+    ${scZone(626,10,284,162,'SAME SHARED DB &amp; CACHE')}${scZone(626,184,284,146,'OBSERVABILITY &amp; SYNC')}
+    ${edges.map(([id,d,a,b])=>scEdge(id,d,a,b)).join('')}
+    <g class="jp-pkts">${edges.map(([id],k)=>`<circle class="jp-pkt" data-edge="${id}" r="2.6"><animateMotion dur="${1.9+(k%4)*.28}s" begin="-${k*.35}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`).join('')}</g>
+    ${scNode('web',22,76,126,70,'Web Portal','Online Ticket Buy')}${scNode('admin',22,184,126,70,'Admin Panel','Box-Office Console',1)}
+    ${scNode('mainms',196,126,140,86,'Main Service','Ticketing Orchestrator',1)}
+    ${scNode('seatmap',384,42,206,46,'HTML5 / Seat Map','Venue Seat Selection')}
+    ${scNode('eventms',384,98,206,46,'Event · Venue · Prod','Catalog, Fees &amp; Rules')}
+    ${scNode('payment',384,154,206,46,'Payment Service','Checkout Confirm',1)}
+    ${scNode('eticket',384,210,206,46,'E-Ticket Service','Digital PDF · QR')}
+    ${scNode('physical',384,266,206,46,'Physical Ticket','Counter Issuance')}
+    ${scNode('oracle',640,42,256,52,'Shared Oracle DB','1 Shared DB · Native SQL',1)}
+    ${scNode('redis',640,106,256,50,'Redis Cache','+90% Perf · 1ms Reads')}
+    ${scNode('splunk',640,214,256,48,'Splunk · GCP Graylog','Live Logs &amp; Traces')}
+    ${scNode('rabbit',640,272,256,46,'RabbitMQ · Jasper','Async Sync · PDF Reports')}
+   </svg>`;
+  }
+ }
 };
-const JP_NODES={
- web:['Web App · REST & GraphQL','Boat booking and berth management interface delivered with UI/UX designers and integrated via GraphQL and REST APIs.'],
- apigw:['AWS API Gateway','Managed AWS edge entrypoint routing REST and GraphQL requests into the secured BFF boundary.'],
- bff:['BFF Service · Spring Security','Backend-for-Frontend pattern isolating authentication, authorization (Spring Security), and client-tailored aggregation.'],
- booking:['Booking Service · AWS ECS Fargate','Containerized Core Java / Spring Boot microservice handling vessel booking transactions and event publishing.'],
- berth:['Berth Service · AWS ECS Fargate','Containerized Spring Boot microservice managing real-time berth availability, schedules, and Redis-backed reads.'],
- dsl:['DSL Services · Domain Service Layer','Domain Service Layer encapsulating core port business rules, Spring Security authorization, and data orchestration.'],
- kafka:['Apache Kafka · Event Streaming','Distributed event backbone keeping booking, berth, and port services synchronized in real time.'],
- sns:['AWS SNS · SQS','Managed pub/sub fan-out (SNS) and durable queues (SQS) powering reliable asynchronous workflows.'],
- lambda:['AWS Lambda · Serverless Integrations','Serverless workers triggered by SNS/SQS for decoupled async event processing with zero server overhead.'],
- oracle:['Oracle DB · Berth & Booking Schemas','Designed relational schemas for berth availability and booking lifecycles with performance optimization.'],
- pg:['PostgreSQL · Domain Persistence','Relational database supporting microservices storage alongside Oracle.'],
- redis:['Redis Cache · Availability Optimization','In-memory caching layer accelerating berth availability lookups and reducing load on Oracle.']
-};
-function portShowcase(){
- const z=(x,y,w,h,t)=>`<g class="jp-zone"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text x="${x+12}" y="${y+18}">${t}</text></g>`;
- const nd=(id,x,y,w,h,t,s,hl)=>`<g class="jp-node${hl?' core':''}" data-node="${id}" tabindex="0" role="button" aria-label="${t} ${s}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="nt" x="${x+w/2}" y="${y+h/2-(s?4:-4)}" text-anchor="middle">${t}</text>${s?`<text class="ns" x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle">${s}</text>`:''}</g>`;
- const ed=(id,d)=>`<path class="jp-e" id="${id}" data-edge="${id}" d="${d}"/>`;
- const edges=[
-  ['e-web-gw','M86 138 V194'],['e-gw-bff','M150 220 C177 220 177 166 204 166'],
-  ['e-bff-book','M332 166 C360 166 360 79 388 79'],['e-bff-berth','M332 166 H388'],['e-bff-dsl','M332 166 C360 166 360 253 388 253'],
-  ['e-book-kafka','M544 79 C583 79 583 62 622 62'],['e-book-sns','M544 79 C583 79 583 121 622 121'],['e-sns-lam','M746 121 H772'],
-  ['e-berth-ora','M544 166 C583 166 583 218 622 218'],['e-berth-redis','M544 166 C583 166 583 276 622 276'],
-  ['e-dsl-ora','M544 253 C583 253 583 230 622 230'],['e-dsl-redis','M544 253 C583 253 583 288 622 288'],['e-ora-pg','M752 225 H766']
- ];
- const svg=`<svg class="jp-svg" viewBox="0 0 920 330" role="img" aria-label="Interactive Jurong Port backend architecture at Codigo showing Web App, AWS API Gateway, BFF with Spring Security, Spring Boot microservices on ECS Fargate, Kafka, AWS SNS SQS Lambda, Oracle, PostgreSQL, and Redis">
-  <defs><marker id="jp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8fe"/></marker></defs>
-  ${z(10,10,152,310,'CLIENT & EDGE')}
-  ${z(192,10,152,310,'SECURITY & BFF')}
-  ${z(374,10,184,310,'AWS ECS FARGATE')}
-  ${z(608,10,302,148,'ASYNC EVENTS & SERVERLESS')}
-  ${z(608,172,302,148,'DATABASE & CACHING')}
-  ${edges.map(([id,d])=>ed(id,d)).join('')}
-  <g class="jp-pkts">${edges.map(([id],k)=>`<circle class="jp-pkt" data-edge="${id}" r="2.6"><animateMotion dur="${1.9+(k%4)*.28}s" begin="-${k*.35}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`).join('')}</g>
-  ${nd('web',22,86,128,52,'Web App','REST · GraphQL')}
-  ${nd('apigw',22,194,128,52,'API Gateway','AWS Edge')}
-  ${nd('bff',204,136,128,60,'BFF Service','Spring Security',1)}
-  ${nd('booking',388,52,156,54,'Booking Service','Spring Boot',1)}
-  ${nd('berth',388,139,156,54,'Berth Service','Spring Boot',1)}
-  ${nd('dsl',388,226,156,54,'DSL Services','Domain Layer',1)}
-  ${nd('kafka',622,40,274,44,'Apache Kafka','Event Streaming')}
-  ${nd('sns',622,98,124,46,'AWS SNS · SQS','Async Fan-out')}
-  ${nd('lambda',772,98,124,46,'AWS Lambda','Serverless Jobs')}
-  ${nd('oracle',622,202,130,46,'Oracle DB','Berth Schemas')}
-  ${nd('pg',766,202,130,46,'PostgreSQL','Service Store')}
-  ${nd('redis',622,260,274,46,'Redis Cache','Berth Availability Cache')}
- </svg>`;
- return `<div class="jp-show" id="jpShow">
+function archShowcase(key){
+ const c=SHOWCASES[key];if(!c)return '';
+ return `<div class="jp-show" id="sc-${key}" style="--jp-th:${c.color};--jp-tx:${c.tx};--jp-hi:${c.hi}">
   <div class="jp-head">
    <div class="jp-tabs" role="tablist" aria-label="Architecture flows">
-    ${Object.entries(JP_FLOWS).map(([k,v],idx)=>`<button type="button" role="tab" data-flow="${k}" aria-selected="${!idx}">${v.label}</button>`).join('')}
+    ${Object.entries(c.flows).map(([k,v],idx)=>`<button type="button" role="tab" data-flow="${k}" aria-selected="${!idx}">${v.label}</button>`).join('')}
    </div>
-   <span class="jp-badge">Click any service to inspect</span>
+   <span class="jp-badge" id="scHint-${key}">Click any node to inspect connections</span>
   </div>
-  <div class="jp-canvas">${svg}</div>
+  <div class="jp-canvas">${c.svg()}</div>
   <div class="jp-foot">
-   <p class="jp-path" id="jpPath"></p>
-   <p class="jp-note" id="jpNote"></p>
+   <p class="jp-path" id="scPath-${key}"></p>
+   <p class="jp-note" id="scNote-${key}"></p>
   </div>
  </div>
  <div class="jp-own" aria-label="End-to-end engineering ownership">
-  <div class="jp-oc"><span>01 · APIs &amp; Microservices</span><b>Core Java · Spring Boot</b><p>Booking, Berth, BFF &amp; DSL services exposed via REST APIs and GraphQL.</p></div>
-  <div class="jp-oc"><span>02 · AWS Cloud &amp; Serverless</span><b>ECS Fargate · Lambda · SNS/SQS</b><p>Containerized services on Fargate with API Gateway and SNS/SQS async flows.</p></div>
-  <div class="jp-oc"><span>03 · Streaming &amp; Data</span><b>Kafka · Oracle · PostgreSQL · Redis</b><p>Event streaming with Kafka, berth/booking schemas in Oracle, caching in Redis.</p></div>
-  <div class="jp-oc"><span>04 · Security &amp; Delivery</span><b>Spring Security · Cross-Team</b><p>Remote from Bangkok collaborating with UI/UX, QA, Engineering &amp; Product Managers.</p></div>
+  ${c.own.map(([st,hd,tx])=>`<div class="jp-oc"><span>${st}</span><b>${hd}</b><p>${tx}</p></div>`).join('')}
  </div>`;
 }
-function initPortShowcase(){
- const box=document.getElementById('jpShow');if(!box)return;
- const tabs=[...box.querySelectorAll('.jp-tabs button')],nodes=[...box.querySelectorAll('.jp-node')],edges=[...box.querySelectorAll('.jp-e')],pkts=[...box.querySelectorAll('.jp-pkt')],pathEl=document.getElementById('jpPath'),noteEl=document.getElementById('jpNote');
- function setFlow(key){
-  const f=JP_FLOWS[key];if(!f)return;
-  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.flow==key));
+function initArchShowcase(key){
+ const c=SHOWCASES[key],box=document.getElementById(`sc-${key}`);if(!c||!box)return;
+ const tabs=[...box.querySelectorAll('.jp-tabs button')],nodes=[...box.querySelectorAll('.jp-node')],edges=[...box.querySelectorAll('.jp-e')],pkts=[...box.querySelectorAll('.jp-pkt')],pathEl=document.getElementById(`scPath-${key}`),noteEl=document.getElementById(`scNote-${key}`),hintEl=document.getElementById(`scHint-${key}`),mk=`url(#sc-arr-${key})`;
+ let curFlow=c.init,picked='';
+ function setFlow(k){
+  const f=c.flows[k];if(!f)return;curFlow=k;picked='';
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.flow==k));
   nodes.forEach(n=>{const on=f.nodes.includes(n.dataset.node);n.classList.toggle('on',on);n.classList.toggle('dim',!on);n.classList.remove('pick')});
-  edges.forEach(e=>{const on=f.edges.includes(e.dataset.edge);e.classList.toggle('on',on);if(on)e.setAttribute('marker-end','url(#jp-arr)');else e.removeAttribute('marker-end')});
+  edges.forEach(e=>{const on=f.edges.includes(e.dataset.edge);e.classList.toggle('on',on);if(on)e.setAttribute('marker-end',mk);else e.removeAttribute('marker-end')});
   pkts.forEach(p=>p.classList.toggle('on',f.edges.includes(p.dataset.edge)));
   pathEl.textContent=f.path;noteEl.textContent=f.note;
+  if(hintEl)hintEl.textContent='Click any node to inspect connections';
  }
  function inspectNode(id){
-  const info=JP_NODES[id];if(!info)return;
-  nodes.forEach(n=>{const hit=n.dataset.node==id;n.classList.toggle('pick',hit);n.classList.toggle('on',hit);n.classList.toggle('dim',!hit)});
-  edges.forEach(e=>{e.classList.remove('on');e.removeAttribute('marker-end')});
-  pkts.forEach(p=>p.classList.remove('on'));
+  if(picked===id){setFlow(curFlow);return;}
+  const info=c.nodes[id];if(!info)return;picked=id;
+  const relEdges=[],relNodes=new Set([id]);
+  edges.forEach(e=>{
+   const hit=e.dataset.a===id||e.dataset.b===id;
+   e.classList.toggle('on',hit);
+   if(hit){e.setAttribute('marker-end',mk);relEdges.push(e.dataset.edge);relNodes.add(e.dataset.a);relNodes.add(e.dataset.b);}
+   else e.removeAttribute('marker-end');
+  });
+  nodes.forEach(n=>{const k=n.dataset.node;n.classList.toggle('pick',k===id);n.classList.toggle('on',relNodes.has(k));n.classList.toggle('dim',!relNodes.has(k))});
+  pkts.forEach(p=>p.classList.toggle('on',relEdges.includes(p.dataset.edge)));
   tabs.forEach(b=>b.setAttribute('aria-selected','false'));
   pathEl.textContent=info[0];noteEl.textContent=info[1];
+  if(hintEl)hintEl.textContent='Click again or pick a flow tab to reset';
  }
  tabs.forEach(b=>b.addEventListener('click',()=>setFlow(b.dataset.flow)));
  nodes.forEach(n=>{
   n.addEventListener('click',()=>inspectNode(n.dataset.node));
   n.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();inspectNode(n.dataset.node)}});
  });
- setFlow('booking');
+ setFlow(c.init);
 }
 
 /* ---------- work detail pages (#work-<id>) ---------- */
 const det=document.getElementById('detail'),main=document.getElementById('main');
 function detail(p){
- const i=P.indexOf(p),pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
- const arch=p.id=='port'?portShowcase():`<div class="arch">${p.arch.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==p.hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('')}</div>`;
+ const i=VP.indexOf(p),pv=VP[(i+VP.length-1)%VP.length],nx=VP[(i+1)%VP.length];
+ const arch=SHOWCASES[p.id]?archShowcase(p.id):`<div class="arch">${p.arch.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==p.hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('')}</div>`;
  const row=(label,body,w)=>`<section class="pd-row${w?' pd-wide':''}"><h2 class="pd-l">${label}</h2><div class="pd-r">${body}</div></section>`;
  const rules=a=>`<ul class="pd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  const resps=a=>`<ul class="pd-list pd-resp">${a.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>`;
- const meta=p.company
-  ?`<div><dt>Company</dt><dd>${p.company}</dd></div><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div>`
-  :`<div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div><div><dt>Type</dt><dd>${p.c}</dd></div>`;
- const card=(q,dir)=>`<a class="pd-card" href="#work-${q.id}"><div class="pd-th">${mock(q)}</div><div class="pd-cb"><h3>${q.t} <span aria-hidden="true">↗</span></h3><p>${q.company?`${q.company.split(' – ')[0]} · Client: ${q.client}`:q.client}</p></div><span class="sr-only">${dir} project</span></a>`;
+ const metaVal=(t,k)=>k?`<span class="pd-mv"><span>${t}</span>${logoImg(k,'md')}</span>`:t;
+ const meta=p.ptKey
+  ?`<div><dt>Company</dt><dd>${metaVal(p.company.split(' – ')[0],p.coKey)}</dd></div><div><dt>${p.clLbl||'Enterprise'}</dt><dd>${metaVal(p.client,p.clKey)}</dd></div><div><dt>${p.ptLbl||'Electronics'}</dt><dd>${metaVal(p.partner,p.ptKey)}</dd></div><div><dt>Role · Period</dt><dd>${p.roleShort||'Engineer · 2020–22'}</dd></div>`
+  :p.company
+  ?`<div><dt>Company</dt><dd>${metaVal(p.company.split(' – ')[0],p.coKey)}</dd></div><div><dt>Client</dt><dd>${metaVal(p.client,p.clKey)}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div>`
+  :`<div><dt>Client</dt><dd>${metaVal(p.client,p.clKey)}</dd></div><div><dt>${p.venue?'Key venue':'Role'}</dt><dd>${p.venue?metaVal(p.venue,p.vnKey):p.role}</dd></div><div><dt>${p.venue?'Role':'Period'}</dt><dd>${p.venue?p.role:p.period}</dd></div><div><dt>${p.venue?'Period':'Type'}</dt><dd>${p.venue?p.period:p.c}</dd></div>`;
+ const card=(q,dir)=>`<a class="pd-card" href="#work-${q.id}"><div class="pd-th">${mock(q)}</div><div class="pd-cb"><h3><span class="ctitle">${q.t}</span>${cardArr}</h3>${cardMeta(q)}</div><span class="sr-only">${dir} project</span></a>`;
  return `<div class="pd">
  <div class="pd-top"><a class="back" href="#work">← All work</a><span class="pd-l">${p.c}</span></div>
  <header class="pd-hero"><h1>${p.t}</h1><p>${p.sum}</p>
   ${p.link?`<p><a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a></p>`:''}</header>
  <dl class="pd-meta">${meta}</dl>
- <div class="pd-img">${mock(p).replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"')}<p class="note">Sample mockup image.</p></div>
+ <div class="pd-img${(p.id=='port'||p.id=='ticket'||p.id=='cart'||p.id=='shield')?' pd-dark':''}">${p.id=='port'?portArchMock():p.id=='ticket'?ticketArchMock():p.id=='cart'?cartPageMock():p.id=='shield'?shieldPageMock():mock(p).replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"')}<p class="note">${p.id=='port'?'3-system backend architecture &amp; event flow — Codigo for Jurong Port.':p.id=='ticket'?'Web &amp; Admin → Main Service → HTML5 Seat Map, Event/Venue, Payment &amp; Issuance on Shared Oracle DB.':p.id=='cart'?'PRO 1 Global &amp; Linn IT Mart dual mobile e-commerce apps synced with backend REST APIs, PRO 1 core membership &amp; JasperReports.':p.id=='shield'?'GGI Insurance &amp; FNI General insurance systems — custom rules, JasperReports PDF reporting &amp; customer training.':'Sample mockup image.'}</p></div>
  ${row('Challenge',`<p class="pd-lead">${p.ch}</p>`)}
  ${p.resp?row('Key responsibilities',resps(p.resp)):row('What I built',rules(p.built))}
- ${row(p.id=='port'?'System architecture & ownership':'Architecture',arch,1)}
+ ${row(SHOWCASES[p.id]?'System architecture & ownership':'Architecture',arch,1)}
  ${row('Highlights',rules(p.hls))}
  ${row('Technical environment',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
  <div class="pd-pn" role="navigation" aria-label="More projects"><div class="pd-pnh"><a href="#work-${pv.id}">← Previous project</a><a href="#work-${nx.id}">Next project →</a></div>
@@ -251,24 +938,24 @@ function detail(p){
  </div>`;
 }
 function route(){
- const h=location.hash.slice(1),p=P.find(x=>"work-"+x.id==h);
- if(p){det.innerHTML=detail(p);if(p.id=='port')initPortShowcase();det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Bann"}
- else{const was=main.hidden;det.hidden=true;main.hidden=false;document.title="Ban Bann · Backend Engineer";if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+ const h=location.hash.slice(1),p=VP.find(x=>"work-"+x.id==h);
+ if(p){det.innerHTML=detail(p);initPortCovers();if(SHOWCASES[p.id])initArchShowcase(p.id);det.hidden=false;main.hidden=true;scrollTo(0,0);document.title=p.t+" · Ban Bann"}
+ else{const was=main.hidden;det.hidden=true;main.hidden=false;document.title="Ban Bann · Backend Engineer";if(was){initPortCovers();requestAnimationFrame(()=>tlUpdate())}if(was&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
 }
 addEventListener('hashchange',route);route();
 
 const E=[
- {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Now",m:"Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Singapore) · Remote from Bangkok",b:["Developing boat booking and berth management backend for Singapore's leading multipurpose port","Built Core Java & Spring Boot microservices with Apache Kafka event streaming, REST APIs and GraphQL","Deployed containerized services on AWS ECS Fargate; serverless async flows with Lambda, API Gateway and SNS/SQS","Implemented BFF and DSL services with Spring Security; designed Oracle schemas with Redis caching","Collaborated with UI/UX designers, QA engineers, engineering managers and product managers on end-to-end delivery"],t:["Core Java","Spring Boot","Kafka","REST","GraphQL","ECS Fargate","Lambda","API Gateway","SNS / SQS","Spring Security","BFF / DSL","Oracle","PostgreSQL","Redis"]},
- {r:"Product Engineer @ SISTIC.com",y:"Feb 2022 – Aug 2025",m:"Enterprise ticketing platform, Singapore · Remote",b:["Built e-ticketing, events, sales, venues and fee modules for clients like MBS and Jewel","Microservices and REST APIs with RabbitMQ for third-party integrations","Cut query response time by 90%, handling 1,000+ concurrent users with Redis and native SQL","Production support and stability during high-traffic events; JasperReports reporting"],t:["Spring MVC","Spring Boot","Hibernate","REST","RabbitMQ","Redis","Oracle","GCP Graylog","JasperReports","Jenkins","Docker"]},
- {r:"Software Engineer @ Advent-Soft",y:"Feb 2020 – Jan 2022",m:"E-commerce for Southeast Asian markets",b:["API solutions connecting mobile and web e-commerce","Cart, purchase, membership and reporting features","Bug fixing, optimisation, and mentoring junior developers"],t:["Java","Spring Boot","Hibernate","REST","MySQL","JasperReports","jQuery"]},
- {r:"Junior Software Engineer @ Thuriya ACE",y:"Jan 2018 – Jan 2020",m:"Insurance systems for Myanmar's financial sector",b:["Customised GGI and FNI insurance projects to client needs","Production support, bug fixing and client training","Performance and business reports with JasperReports"],t:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports"]}
+ {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Now",m:"Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Singapore) · Remote from Bangkok",b:["Building backend services powering Check-In (Web Portal), Gate-In (Mobile App), and Boat Booking / Berth & Crane assignment (Boat Booking Portal)","Built Core Java & Spring Boot microservices with Apache Kafka event streaming, REST pre-validation, and GraphQL BFF / DSL layers","Deployed containerized services on AWS ECS Fargate; serverless async flows with Lambda, API Gateway and SNS/SQS","Secured BFF and domain APIs with Spring Security & Keycloak JWT; optimized Oracle/PostgreSQL schemas and Redis caching","Shipped Jira sprint stories and fixes with JUnit/Mockito, Postman, Docker/LocalStack, GitLab MRs, and DEV/UAT verification"],t:["Core Java","Spring Boot","Kafka","REST","GraphQL","ECS Fargate","Lambda","API Gateway","SNS / SQS","Spring Security","Keycloak","BFF / DSL","Oracle","PostgreSQL","Redis","Docker","JUnit / Mockito","Jira","GitLab"]},
+ {r:"Product Engineer @ SISTIC.com",y:"Feb 2022 – Aug 2025",m:"Enterprise ticketing platform, Singapore · Remote",b:["Built Main Ticketing Service for Web & Admin Panel ticket sales by event venue, orchestrating HTML5 / Seat Map, Event-Venue-Product, Payment, E-Ticket, and Physical Ticket services","Unified ticketing services against a single shared Oracle DB; improved system performance by 90%, handling 1,000+ concurrent users via Native SQL & Redis","Integrated partner systems with REST APIs & RabbitMQ; monitored production telemetry via Splunk & GCP Graylog with JasperReports reporting"],t:["Spring MVC","Spring Boot","Hibernate","HTML5 Seat Map","REST","RabbitMQ","Redis","Oracle","Splunk","GCP Graylog","JasperReports","Docker","Jenkins"]},
+ {r:"Software Engineer @ Advent-Soft",y:"Feb 2020 – Jan 2022",m:"E-commerce enterprise & electronics platforms (Myanmar)",b:["Built Mobile REST APIs and operational JasperReports reporting for PRO 1 Global Home Center's e-commerce enterprise","Integrated the e-commerce Membership System with PRO 1's core enterprise system for VIP points, vouchers, and customer sync","Developed IT & electronics online shopping workflows for Linn IT Mart (linncomputer.com), plus bug fixing and mentoring juniors"],t:["Java","Spring Boot","Hibernate","REST APIs","MySQL","JasperReports","jQuery"]},
+ {r:"Junior Software Engineer @ Thuriya ACE",y:"Jan 2018 – Jan 2020",m:"Insurance systems for GGI Insurance & FNI General (Myanmar)",b:["Built and customized JasperReports operational & financial reports (PDF/Excel) backed by MSSQL for policy and claims workflows","Conducted customer training and hands-on onboarding for GGI Insurance and FNI General operations & finance teams","Customised Java, JSF, Spring MVC, and Hibernate insurance modules to client rules with live production support and bug fixing"],t:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports","Client Training"]}
 ];
 const ex=document.getElementById('exp');ex.className='tl';
-const LG={"Codigo":["Co","#7c3aed"],"SISTIC.com":["S","#e11d48"],"Advent-Soft":["AS","#0d9488"],"Thuriya ACE":["TA","#2563eb"]};
-ex.innerHTML=E.map((e,i)=>{const [role,co]=e.r.split(" @ ");const [y1,y2]=e.y.split(" – ");return `<article class="tl-i${i?'':' now'}"><div class="tl-d"><b>${y2}</b><span>${y1}</span></div><div class="tl-r" aria-hidden="true"><i></i></div><div class="tl-c"><div class="tl-h">${LG[co]?`<span class="lg lg-lg" style="--c:${LG[co][1]}" aria-hidden="true">${LG[co][0]}</span>`:''}<h3>${role} <span>@ ${co}</span></h3></div><p class="tl-m">${e.m}</p><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${e.t.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`}).join('');
+const LG={"Codigo":"codigo","SISTIC.com":"sistic","Advent-Soft":"advent","Thuriya ACE":"thuriya"};
+ex.innerHTML=E.map((e,i)=>{const [role,co]=e.r.split(" @ ");const [y1,y2]=e.y.split(" – ");return `<article class="tl-i${i?'':' now'}"><div class="tl-d"><b>${y2}</b><span>${y1}</span></div><div class="tl-r" aria-hidden="true"><i></i></div><div class="tl-c"><div class="tl-h">${LG[co]?logoImg(LG[co],'lg-lg'):''}<h3>${role} <span>@ ${co}</span></h3></div><p class="tl-m">${e.m}</p><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${e.t.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`}).join('');
 ex.insertAdjacentHTML('beforeend','<div class="tl-fill" aria-hidden="true"></div>');
 const tlFill=ex.querySelector('.tl-fill'),tlItems=[...ex.querySelectorAll('.tl-i')];
-function tlUpdate(){const r=ex.getBoundingClientRect(),dots=tlItems.map(i=>i.querySelector('.tl-r i').getBoundingClientRect());
+function tlUpdate(){if(!main||main.hidden)return;const r=ex.getBoundingClientRect(),dots=tlItems.map(i=>i.querySelector('.tl-r i').getBoundingClientRect());
  const x=dots[0].left+dots[0].width/2-r.left,top=dots[0].top+dots[0].height/2-r.top,end=dots[dots.length-1].top+dots[dots.length-1].height/2-r.top;
  const y=Math.min(Math.max(innerHeight*.55-r.top,top),end);
  tlFill.style.cssText=`left:${x-1}px;top:${top}px;height:${y-top}px`;
@@ -276,10 +963,10 @@ function tlUpdate(){const r=ex.getBoundingClientRect(),dots=tlItems.map(i=>i.que
 addEventListener('scroll',tlUpdate,{passive:true});addEventListener('resize',tlUpdate);tlUpdate();
 
 const S=[
- ["Backend","8+ years","Core Java, Spring Boot, Spring MVC, Hibernate, REST, GraphQL, Spring Security, JWT"],
+ ["Backend","8+ years","Core Java, Spring Boot, Spring MVC, Hibernate, REST, GraphQL, Spring Security, JWT, JUnit, Mockito"],
  ["Cloud","AWS certified","ECS Fargate, Lambda, API Gateway, SNS, SQS, GCP"],
  ["Data & messaging","4+ years","Oracle, PostgreSQL, MySQL, MSSQL, Redis, Redisson, Kafka, RabbitMQ"],
- ["DevOps & tools","4+ years","Docker, Jenkins CI/CD, Git, Graylog, Splunk, Jira, JasperReports, Quartz"]
+ ["DevOps & tools","4+ years","Jira, Docker, Jenkins CI/CD, Git, GitLab, Keycloak, LocalStack, Postman, Graylog, Splunk, JasperReports, Quartz"]
 ];
 const SI=[["#60a5fa","<path d=\"M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12\"/>"],["#fb923c","<path d=\"M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z\"/>"],["#4ade80","<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"2.5\"/><path d=\"M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5\"/>"],["#f472b6","<path d=\"M4 17l5-5-5-5M12 19h8\"/>"]];
 document.getElementById('stack').innerHTML='<div class="st-head"><h3>Tech stack</h3><span>What I ship with, day to day</span></div>'+S.map((s,i)=>`<div class="st-c" style="--c:${SI[i][0]}"><div class="st-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[i][1]}</svg>${s[1]=="AWS certified"?'<a class="st-b" href="https://www.credly.com/badges/b981a1e2-3853-4f90-9cab-2c3f3ca2c62f" target="_blank" rel="noopener">AWS certified ↗</a>':`<span class="st-b">${s[1]}</span>`}</div><h4>${s[0]}</h4><ul>${s[2].split(", ").map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
@@ -298,31 +985,31 @@ if(ty)tick();
   /* nodes: [id, wideLabel, midLabel, narrowLabel] */
   const CO={
    codigo:{name:'Codigo',tag:'Berth booking',color:'#6ea8fe',
-    hubSub:'ECS Fargate · Kafka · SNS/SQS',seqSub:'GraphQL → SNS / SQS',total:31,
+    hubSub:'ECS Fargate · Kafka · SNS/SQS',seqSub:'REST & GraphQL → SNS / SQS',total:31,
     hub:['Spring Boot','ECS Fargate · DSL','ECS Fargate'],
-    L:[['web','Web · GraphQL','Web · GraphQL','GraphQL'],['apigw','API Gateway','API Gateway','API GW'],['bff','BFF · Spring Security','BFF · Security','BFF · Auth']],
+    L:[['web','REST · GraphQL APIs','REST · GraphQL','REST · GQL'],['apigw','API GW · Keycloak','API GW · Auth','API GW'],['bff','BFF · Spring Security','BFF · Security','BFF · Auth']],
     R:[['kafka','Kafka','Kafka','Kafka'],['sns','AWS SNS · SQS','AWS SNS · SQS','SNS · SQS'],['lambda','AWS Lambda','AWS Lambda','Lambda'],['db','Oracle · PostgreSQL','Oracle · PG','Oracle · PG'],['redis','Redis','Redis','Redis']],
     lanes:[['API Gateway','API GW'],['BFF · Auth','BFF'],['Spring Boot','Booking'],['Kafka','Kafka'],['SNS · SQS','SNS/SQS']],
     steps:[
-     {f:0,t:1,l:'bookBerth (GQL)',log:'api-gw: POST /graphql → mutation bookBerth("B3")',e:['web','apigw']},
-     {f:1,t:2,l:'JWT + BFF',log:'bff: Spring Security verified JWT → ECS Fargate DSL',e:['bff']},
-     {f:2,t:3,l:'berth.booked',log:'kafka: berth.booked → Oracle, PostgreSQL & Redis updated',e:['kafka','db','redis']},
+     {f:0,t:1,l:'REST · GraphQL',log:'api-gw: REST pre-check + POST /graphql → bookBerth("B3")',e:['web','apigw']},
+     {f:1,t:2,l:'Keycloak · BFF',log:'bff: Spring Security + Keycloak JWT → ECS Fargate DSL',e:['bff']},
+     {f:2,t:3,l:'berth.booked',log:'kafka: gate-in & berth.booked → Oracle, PostgreSQL & Redis',e:['kafka','db','redis']},
      {f:2,t:4,l:'SNS → SQS',log:'aws: SNS fan-out → SQS queue → Lambda async workflow',e:['sns','lambda']},
-     {f:2,t:1,l:'201 Created',r:1,log:'oracle: berth B3 reserved · redis cache refreshed',e:['db','redis']},
-     {f:1,t:0,l:'OK · confirmed',r:1,log:'200 OK  berth B3 confirmed · ECS Fargate',e:['web','apigw']}]},
-   sistic:{name:'SISTIC',tag:'Ticket checkout',color:'#f07186',
-    hubSub:'Spring Boot · RabbitMQ · Redis',seqSub:'REST → Redis → Oracle',total:18,
-    hub:['Spring Boot · MVC','Hibernate · Docker','Hibernate'],
-    L:[['web','Web · Box office','Box office','Box office'],['rest','REST APIs','REST APIs','REST APIs'],['partner','Partner systems','Partner systems','Partners']],
-    R:[['redis','Redis cache','Redis cache','Redis'],['oracle','Oracle · Native SQL','Oracle · SQL','Oracle SQL'],['rabbit','RabbitMQ','RabbitMQ','RabbitMQ'],['jasper','JasperReports','JasperReports','Jasper'],['gray','GCP Graylog','GCP Graylog','Graylog']],
-    lanes:[['Box office','Web'],['Spring API','API'],['Redis','Redis'],['Oracle SQL','Oracle'],['RabbitMQ','RabbitMQ']],
+     {f:2,t:1,l:'201 Created',r:1,log:'oracle: berth B3 & crane mapped · redis cache refreshed',e:['db','redis']},
+     {f:1,t:0,l:'200 OK · synced',r:1,log:'200 OK  check-in, gate-in & berth B3 synced · ECS Fargate',e:['web','apigw']}]},
+   sistic:{name:'SISTIC',tag:'Ticket checkout',color:'#6ea8fe',
+    hubSub:'Main Service · RabbitMQ · Splunk',seqSub:'HTML5 SeatMap → Shared Oracle DB',total:18,
+    hub:['Main Service','Ticketing · Core','Ticketing'],
+    L:[['web','Web · Admin Panel','Web · Admin','Web/Admin'],['seatmap','HTML5 · Seat Map','HTML5 SeatMap','Seat Map'],['venue','Event · Venue · Prod','Event · Venue','Product']],
+    R:[['etick','E-Ticket · Physical','E-Ticket · Print','Issuance'],['pay','Payment Service','Payment','Payment'],['oracle','Shared Oracle DB','Shared Oracle','Oracle DB'],['redis','Redis Cache','Redis Cache','Redis'],['splunk','Splunk · Graylog','Splunk · Gray','Splunk']],
+    lanes:[['Web / Admin','Web/Admin'],['Seat Map','SeatMap'],['Main Service','Main MS'],['Payment','Payment'],['Shared DB','Oracle DB']],
     steps:[
-     {f:0,t:1,l:'POST /orders',log:'rest: POST /api/orders · MBS & Jewel (1,000+ users)',e:['web','rest']},
-     {f:1,t:2,l:'GET seatmap',log:'redis: seat map cache hit 1ms · zero DB bottleneck',e:['redis']},
-     {f:1,t:3,l:'native SQL',log:'oracle: native SQL + Hibernate commit (90% faster)',e:['oracle']},
-     {f:1,t:4,l:'order.paid',log:'rabbitmq: order.paid → partner sync & JasperReports',e:['rabbit','partner','jasper']},
-     {f:3,t:1,l:'Graylog · PDF',r:1,log:'graylog: GCP Graylog logged · Jenkins & Docker CI/CD',e:['gray']},
-     {f:1,t:0,l:'200 e-ticket',r:1,log:'200 OK  e-ticket PDF issued · 1,000+ concurrent stable',e:['web','rest']}]}
+     {f:0,t:2,l:'buyTicket()',log:'web/admin: event-venue buy → Main Ticketing Service',e:['web']},
+     {f:2,t:1,l:'HTML5 seatmap',log:'seatmap: HTML5 venue seat locked + Event/Venue/Product checked',e:['seatmap','venue','redis']},
+     {f:2,t:3,l:'pay · ticket',log:'payment: checkout authorized → E-Ticket or Physical Ticket MS',e:['pay','etick']},
+     {f:2,t:4,l:'shared Oracle DB',log:'oracle: all services synced on shared DB (+90% perf gain)',e:['oracle']},
+     {f:3,t:2,l:'emit · Splunk',r:1,log:'splunk: E-Ticket/Physical issued · Splunk & GCP Graylog logged',e:['etick','splunk']},
+     {f:2,t:0,l:'200 OK · 1k+ users',r:1,log:'200 OK  order confirmed · 1,000+ concurrent users stable',e:['web']}]}
   };
   let co='codigo',cur=-1,timer=0,svgUid=0;
   const C=()=>CO[co];
@@ -355,7 +1042,7 @@ if(ty)tick();
   }
   function drawHub(anim=false){
    const W=hub.clientWidth,H=hub.clientHeight;if(!W)return;
-   const d=C(),uid=++svgUid,tier=W<400?3:W<485?2:1,nw=Math.round(Math.min(148,Math.max(92,W*.27))),nh=29,hw=Math.round(Math.min(156,Math.max(106,W*.28))),hh=58,cx=W/2,cy=H/2,px=2;
+   const d=C(),uid=++svgUid,tier=W<400?3:W<485?2:1,nw=Math.round(Math.min(148,Math.max(76,W*(W<390?.26:.27)))),nh=29,hw=Math.round(Math.min(156,Math.max(88,W*(W<390?.27:.28)))),hh=58,cx=W/2,cy=H/2,px=2;
    const pos=(n,i)=>H*(i+1)/(n+1);
    const curve=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`};
    const box=([id,w,m,s],x,y,idx)=>`<g class="hn" data-id="${id}" style="--d:${idx}"><rect x="${x}" y="${y-nh/2}" width="${nw}" height="${nh}" rx="6"/><text x="${x+nw/2}" y="${y+4.5}" text-anchor="middle">${tier===3?s:tier===2?m:w}</text></g>`;
@@ -364,18 +1051,18 @@ if(ty)tick();
    d.R.forEach((item,i)=>{const y=pos(d.R.length,i),eid=`he-${co}-${uid}-${item[0]}`;e+=`<path class="he" id="${eid}" data-id="${item[0]}" d="${curve(cx+hw/2,cy,W-px-nw,y)}"/>`;n+=box(item,W-px-nw,y,delay++)});
    [...d.L,...d.R].forEach(([id],i)=>{p+=`<circle class="hp" r="2.8"><animateMotion dur="${2.2+i*.25}s" begin="-${i*.45}s" repeatCount="indefinite"><mpath href="#he-${co}-${uid}-${id}"/></animateMotion></circle>`});
    n+=`<g class="hh" style="--d:2"><rect x="${cx-hw/2}" y="${cy-hh/2}" width="${hw}" height="${hh}" rx="8"/><text x="${cx}" y="${tier===3?cy+5:cy-3}" text-anchor="middle">${d.hub[0]}</text>${tier===3?'':`<text class="sub" x="${cx}" y="${cy+16}" text-anchor="middle">${tier===2?d.hub[2]:d.hub[1]}</text>`}</g>`;
-   swapSvg(hub,`<svg xmlns="${NS}" width="${W}" height="${H}">${e}${p}${n}</svg>`,anim);
+   swapSvg(hub,`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${e}${p}${n}</svg>`,anim);
    mark();
   }
   function drawSeq(anim=false){
    const W=seq.clientWidth,H=seq.clientHeight;if(!W)return;
-   const d=C(),uid=++svgUid,sm=W<460,pad=Math.round(Math.max(36,Math.min(54,W*.10))),gap=(W-2*pad)/(d.lanes.length-1),xs=d.lanes.map((_,i)=>pad+i*gap);
-   const bw=Math.round(Math.min(96,gap-6)),top=8,bh=30,y0=top+bh+26,dy=(H-y0-14)/(d.steps.length-1),mid=`sq-a-${co}-${uid}`;
+   const d=C(),uid=++svgUid,sm=W<460,pad=Math.round(Math.max(30,Math.min(54,W*(W<390?.095:.10)))),gap=(W-2*pad)/(d.lanes.length-1),xs=d.lanes.map((_,i)=>pad+i*gap);
+   const bw=Math.round(Math.min(96,gap-5)),top=8,bh=30,y0=top+bh+26,dy=(H-y0-14)/(d.steps.length-1),mid=`sq-a-${co}-${uid}`;
    let o=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${d.color}"/></marker></defs>`;
    xs.forEach((x,i)=>{o+=`<line class="sl" x1="${x}" y1="${top+bh}" x2="${x}" y2="${H-4}"/><g class="sh" data-lane="${i}" style="--d:${i}"><rect x="${x-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="6"/><text x="${x}" y="${top+19.5}" text-anchor="middle">${d.lanes[i][sm?1:0]}</text></g>`});
-   d.steps.forEach((s,i)=>{const y=y0+i*dy,x1=xs[s.f],x2=xs[s.t],dir=x2>x1?1:-1,lx=Math.min(x1,x2)+8;
-    o+=`<g class="sm${s.r?' ret':''}" data-i="${i}"><line x1="${x1+dir*3}" y1="${y}" x2="${x2-dir*3}" y2="${y}" marker-end="url(#${mid})"/><text x="${lx}" y="${y-7}">${s.l}</text></g>`});
-   swapSvg(seq,`<svg xmlns="${NS}" width="${W}" height="${H}">${o}</svg>`,anim);
+   d.steps.forEach((s,i)=>{const y=y0+i*dy,x1=xs[s.f],x2=xs[s.t],dir=x2>x1?1:-1,mx=Math.max(48,Math.min(W-48,(x1+x2)/2));
+    o+=`<g class="sm${s.r?' ret':''}" data-i="${i}"><line x1="${x1+dir*3}" y1="${y}" x2="${x2-dir*3}" y2="${y}" marker-end="url(#${mid})"/><text x="${mx}" y="${y-7}" text-anchor="middle">${s.l}</text></g>`});
+   swapSvg(seq,`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${o}</svg>`,anim);
    mark();
   }
   function mark(){
@@ -520,10 +1207,14 @@ function local(q){const my=/[က-႟]/.test(q),t=q.toLowerCase(),has=(...k)=>k.s
  if(my)return["ကျွန်တော်က Ban Bann ရဲ့ အလုပ်အကြောင်းကို ဖြေပေးတဲ့ AI ပါ။ သူက Bangkok မှာနေတဲ့ Senior Java Backend Engineer ဖြစ်ပြီး အတွေ့အကြုံ ၈ နှစ်ကျော် ရှိပါတယ်။ အသေးစိတ် သိချင်ရင် heinko9416@gmail.com ကို ဆက်သွယ်နိုင်ပါတယ်။"];
  if(has("open","hire","hiring","available","job","role","freelance"))return["Yes. Ban Bann is open to senior backend roles. He's based in Bangkok and already works remotely with teams in Singapore. Email: heinko9416@gmail.com",["Contact","#contact"]];
  if(has("aws","cloud","lambda","fargate","serverless"))return["Yes. He's an AWS Certified Developer – Associate. At Jurong Port he runs services on ECS Fargate and builds serverless flows with Lambda, API Gateway, SNS and SQS.",["See the port project","#work-port"]];
- if(has("sistic","ticket","90%"))return["At SISTIC (Feb 2022 – Aug 2025) he built e-ticketing, events, sales and fee modules for clients like Marina Bay Sands and Jewel. He cut query response time by 90% and kept the platform stable for 1,000+ concurrent users.",["Open case study","#work-ticket"]];
+ if(has("sistic","ticket","90%","splunk","seatmap","html5"))return["At SISTIC (Feb 2022 – Aug 2025) he built the Main Ticketing Service for Web & Admin Panel sales by event venue — calling HTML5 / Seat Map, Event-Venue-Product, Payment, and E-Ticket / Physical Ticket services on a single shared Oracle DB monitored with Splunk & GCP Graylog (+90% perf gain, 1,000+ concurrent users).",["Open case study","#work-ticket"]];
+ if(has("jurong","codigo","berth","crane","gate-in","check-in","vessel","lighter"))return["At Codigo for Jurong Port (Sep 2025 – now), he builds Java & Spring Boot microservices powering Check-In (Web Portal), Gate-In (Mobile App), and Boat Booking with Berth & Crane assignment (Boat Booking Portal) using Kafka, GraphQL, AWS ECS Fargate, SNS/SQS/Lambda, Oracle, and Redis.",["Open Jurong Port case study","#work-port"]];
+ if(has("jira","agile","sprint","workflow","keycloak","localstack"))return["He delivers Jira sprint tickets end to end: log tracing and planning, Spring Boot changes with JUnit/Mockito and Postman suites, a Docker local stack (Keycloak, Redis, LocalStack), and GitLab merge requests through DEV and UAT.",["Open Jurong Port case study","#work-port"]];
  if(has("kafka","rabbit","redis","message","event"))return["He uses Kafka for event streaming (Jurong Port, his Booking API), RabbitMQ for integrations at SISTIC, and Redis for caching and distributed locks (Redisson)."];
  if(has("stack","skill","tech","java","spring","language","database","sql"))return["Core Java and Spring Boot (8+ years), plus Spring MVC, Hibernate, REST and GraphQL. Data: Oracle, PostgreSQL, MySQL, MSSQL. Messaging: Kafka, RabbitMQ, Redis. Cloud: AWS. Tools: Docker, Jenkins, Git, Graylog, Splunk.",["See expertise","#expertise"]];
- if(has("project","work","portfolio","github","booking"))return["Highlights: berth booking for Jurong Port, Singapore's SISTIC ticketing platform, e-commerce APIs, insurance systems, and an open-source Booking System API on GitHub.",["Browse projects","#work"]];
+ if(has("advent","pro1","pro 1","linn","membership","ecommerce","e-commerce"))return["At Advent-Soft (Feb 2020 – Jan 2022), he built Mobile REST APIs, JasperReports reporting, and the VIP Membership System syncing with PRO 1 Global Home Center's core enterprise system, plus online electronics e-commerce features for Linn IT Mart (linncomputer.com).",["Open e-commerce case study","#work-cart"]];
+ if(has("thuriya","ggi","fni","insurance","training"))return["At Thuriya ACE Technology (Jan 2018 – Jan 2020), he worked on core insurance systems for GGI Insurance and FNI General in Myanmar — specializing in JasperReports PDF/Excel reporting with MSSQL, hands-on customer training for staff onboarding, JSF/Spring MVC/Hibernate customisation, and production support.",["Open insurance case study","#work-shield"]];
+ if(has("project","work","portfolio","github","booking"))return["Highlights: berth booking for Jurong Port, Singapore's SISTIC ticketing platform, PRO 1 & Linn IT Mart e-commerce, insurance systems, and an open-source Booking System API on GitHub.",["Browse projects","#work"]];
  if(has("experience","year","company","career","worked","codigo"))return["8+ years: Codigo (Jurong Port, 2025 – now), SISTIC (2022 – 2025), Advent-Soft (2020 – 2022) and Thuriya ACE (2018 – 2020).",["See experience","#experience"]];
  if(has("contact","email","reach","phone","linkedin"))return["Email heinko9416@gmail.com, or find him on LinkedIn (linkedin.com/in/heinkolatt).",["Contact","#contact"]];
  if(has("where","location","based","live","bangkok","remote","relocat"))return["He's based in Bangkok, Thailand, and works remotely with teams in Singapore."];
@@ -539,4 +1230,80 @@ async function send(q){q=q.trim();if(!q||busy)return;busy=true;inp.value='';sugs
  catch(_){[text,link]=local(q);demo.hidden=false;await new Promise(r=>setTimeout(r,450))}
  wait.remove();add('assistant',text,link);hist.push({role:'assistant',content:text});
  busy=false;form.querySelector('button').disabled=false;inp.focus()}
+
+{const box=document.querySelector('#expertise .ide'),code=box?.querySelector('.ide-code'),br=document.getElementById('ideBr'),meta=document.getElementById('ideMeta'),tabs=[...document.querySelectorAll('#expertise .ide-tab')],rows=[...document.querySelectorAll('#expertise .xp-list>li')];
+ if(box&&code&&tabs.length){
+  const LN=(n,h)=>`<span class="ln">${n}</span>${h}`;
+  const SNIPS=[
+   {br:'● main',meta:'Java 17 · Spring Boot 3 · banbannhk/booking',lines:[
+    '<span class="an">@Service</span>',
+    '<span class="k">public class</span> <span class="ty">BookingService</span> {',
+    '  <span class="k">public</span> <span class="ty">Booking</span> <span class="fn">book</span>(<span class="ty">Long</span> slotId, <span class="ty">Long</span> userId) {',
+    '    <span class="ty">RLock</span> lock = redisson.<span class="fn">getLock</span>(<span class="sv">"slot:"</span> + slotId);',
+    '    lock.<span class="fn">lock</span>();  <span class="cm\">// no overbooking at peak load</span>',
+    '    <span class="k">try</span> {',
+    '      <span class="ty">Booking</span> b = tx.<span class="fn">execute</span>(s -&gt;',
+    '        repo.<span class="fn">reserve</span>(slotId, userId));',
+    '      kafka.<span class="fn">send</span>(<span class="sv">"booked"</span>, slotId);',
+    '      <span class="k">return</span> b;',
+    '    } <span class="k">finally</span> {',
+    '      <span class="k">if</span> (lock.<span class="fn">isHeldByCurrentThread</span>()) lock.<span class="fn">unlock</span>();',
+    '    }',
+    '  }',
+    '}'
+   ].map((l,i)=>LN(i+1,l)).join('\n')},
+   {br:'● ecs-fargate',meta:'REST · Keycloak JWT · Kafka · SNS/SQS',lines:[
+    '<span class="an">@RestController</span>',
+    '<span class="k">public class</span> <span class="ty">GateInController</span> {',
+    '  <span class="an">@PostMapping</span>(<span class="sv">"/api/v1/gate-in"</span>)',
+    '  <span class="k">public</span> <span class="ty">Receipt</span> <span class="fn">submit</span>(<span class="an">@RequestBody</span> <span class="ty">GateInReq</span> req,',
+    '      <span class="an">@AuthenticationPrincipal</span> <span class="ty">Jwt</span> jwt) {',
+    '    validator.<span class="fn">checkSync</span>(req);   <span class="cm\">// REST pre-check</span>',
+    '    kafka.<span class="fn">send</span>(<span class="sv">"port.gate-in"</span>, jwt.<span class="fn">getSubject</span>(), req);',
+    '    sns.<span class="fn">publish</span>(topicArn, req.<span class="fn">toEvent</span>());',
+    '    <span class="k">return</span> <span class="ty">Receipt</span>.<span class="fn">queued</span>(req.<span class="fn">vesselId</span>());',
+    '  }',
+    '}'
+   ].map((l,i)=>LN(i+1,l)).join('\n')},
+   {br:'● perf-tuning',meta:'Redis Cache · Oracle Native SQL · +90% Perf',lines:[
+    '<span class="an">@Service</span>',
+    '<span class="k">public class</span> <span class="ty">SeatCacheService</span> {',
+    '  <span class="k">public</span> <span class="ty">List&lt;Seat&gt;</span> <span class="fn">findSeats</span>(<span class="ty">Long</span> eventId) {',
+    '    <span class="ty">String</span> key = <span class="sv">"seats:"</span> + eventId;',
+    '    <span class="k">return</span> redis.<span class="fn">getOrLoad</span>(key, <span class="ty">TTL_30S</span>, () -&gt;',
+    '      jdbc.<span class="fn">query</span>(<span class="ty">NATIVE_SEAT_SQL</span>, <span class="ty">MAPPER</span>, eventId));',
+    '  } <span class="cm\">// Redis + native SQL: 90% perf gain, 1k+ users</span>',
+    '}'
+   ].map((l,i)=>LN(i+1,l)).join('\n')}
+  ];
+  let cur=0,manualY=null,swapT=0,raf=0;
+  function showTab(i,fromUser=false){
+   const d=SNIPS[i];if(!d)return;
+   if(fromUser)manualY=window.scrollY;
+   if(i===cur&&tabs[i].getAttribute('aria-selected')==='true')return;
+   cur=i;
+   tabs.forEach((b,idx)=>b.setAttribute('aria-selected',idx===i));
+   rows.forEach((r,idx)=>r.classList.toggle('on',idx===i));
+   clearTimeout(swapT);
+   code.classList.add('swap');
+   swapT=setTimeout(()=>{code.innerHTML=d.lines;if(br)br.textContent=d.br;if(meta)meta.textContent=d.meta;code.classList.remove('swap')},95);
+  }
+  function xpScroll(){
+   raf=0;
+   if(main&&main.hidden)return;
+   if(manualY!==null){if(Math.abs(window.scrollY-manualY)<70)return;manualY=null;}
+   const mid=Math.min(innerHeight*.46,390);
+   let target=0;
+   for(let i=rows.length-1;i>=0;i--){if(rows[i].getBoundingClientRect().top<=mid){target=i;break;}}
+   if(target!==cur)showTab(target,false);
+  }
+  const onXpScroll=()=>{if(!raf)raf=requestAnimationFrame(xpScroll)};
+  addEventListener('scroll',onXpScroll,{passive:true});addEventListener('resize',onXpScroll);xpScroll();
+  tabs.forEach(b=>b.addEventListener('click',()=>showTab(+b.dataset.tab,true)));
+  tabs.forEach((b,idx)=>b.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(idx+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();showTab(n,true)}
+  }));
+  rows.forEach(r=>r.addEventListener('click',e=>{if(!e.target.closest('a'))showTab(+r.dataset.xp,true)}));
+ }
+}
 }
