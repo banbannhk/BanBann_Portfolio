@@ -100,58 +100,58 @@ const COVERS={
  api:()=>{
   const eps=[['POST','#2f6bf0','/api/v1/bookings','201 Created'],['GET','#16a34a','/api/v1/classes','200 OK'],['POST','#2f6bf0','/api/v1/auth/login','JWT Issued'],['DELETE','#e11d48','/api/v1/bookings/{id}','Refund Queued']];
   return [
-   R(52,82,368,292,'#141925',8,'rgba(255,255,255,.08)'),
-   T(68,104,'Swagger UI · REST Endpoints',11.5,'#f8fafc',700),
+   R(52,82,368,292,'var(--am-card)',8,'var(--am-div)'),
+   T(68,104,'Swagger UI · REST Endpoints',11.5,'var(--am-ink)',700),
    ...eps.map(([m,c,u,st],i)=>[
-    R(68,118+i*58,336,46,'#0d111a',6,'rgba(255,255,255,.07)'),
+    R(68,118+i*58,336,46,'var(--am-subcard)',6,'var(--am-div)'),
     R(78,130+i*58,54,22,c,4),T(105,144+i*58,m,10,'#fff',700,'middle',1),
-    T(142,144+i*58,u,11,'#cbd5e1',600,'start',1),T(392,144+i*58,st,9.5,'#64748b',500,'end',1)
+    T(142,144+i*58,u,11,'var(--am-ink)',600,'start',1),T(392,144+i*58,st,9.5,'var(--am-mute)',500,'end',1)
    ]).flat(),
-   R(438,82,310,292,'#141925',8,'rgba(255,255,255,.08)'),
-   T(454,104,'Lock &amp; Async Workers',11.5,'#f8fafc',700),
-   [['RLock slot:42','Acquired · 0 overbooked','#4ade80'],['Quartz Job','Auto-refunds scheduled','#60a5fa'],['Apache Kafka','booking.created → Real-time','#c084fc']].map(([k,v,c],i)=>
-    R(454,118+i*76,278,62,'#0d111a',6,'rgba(255,255,255,.07)')+
+   R(438,82,310,292,'var(--am-card)',8,'var(--am-div)'),
+   T(454,104,'Lock &amp; Async Workers',11.5,'var(--am-ink)',700),
+   [['RLock slot:42','Acquired · 0 overbooked','#16a34a'],['Quartz Job','Auto-refunds scheduled','#3b82f6'],['Apache Kafka','booking.created → Real-time','#9333ea']].map(([k,v,c],i)=>
+    R(454,118+i*76,278,62,'var(--am-subcard)',6,'var(--am-div)')+
     `<circle cx="472" cy="${141+i*76}" r="5" fill="${c}"/>`+
-    T(486,145+i*76,k,12,'#f1f5f9',700)+T(472,165+i*76,v,10.5,'#94a3b8',400, 'start', 1)
+    T(486,145+i*76,k,12,'var(--am-ink)',700)+T(472,165+i*76,v,10.5,'var(--am-sub)',400,'start',1)
    ).join('')
   ].join('');
  },
  shield:()=>[
-  R(52,82,346,292,'#141925',8,'rgba(255,255,255,.08)'),
-  T(68,104,'Policy Underwriting · GGI &amp; FNI',11.5,'#f8fafc',700),
+  R(52,82,346,292,'var(--am-card)',8,'var(--am-div)'),
+  T(68,104,'Policy Underwriting · GGI &amp; FNI',11.5,'var(--am-ink)',700),
   [['Policy No.','GGI-MTR-20441'],['Coverage','Comprehensive Motor'],['Insured Value','Ks 18,500,000']].map(([k,v],i)=>
-   R(68,120+i*62,314,50,'#0d111a',6,'rgba(255,255,255,.07)')+
-   T(82,138+i*62,k,9.5,'#94a3b8',500, 'start', 1)+T(82,158+i*62,v,12,'#f1f5f9',600)
+   R(68,120+i*62,314,50,'var(--am-subcard)',6,'var(--am-div)')+
+   T(82,138+i*62,k,9.5,'var(--am-mute)',500,'start',1)+T(82,158+i*62,v,12,'var(--am-ink)',600)
   ).join(''),
   R(68,314,136,36,'#eab738',6),T(136,336,'Policy Active',11.5,'#0f172a',700,'middle'),
-  R(416,82,332,292,'#141925',8,'rgba(255,255,255,.08)'),
-  T(432,104,'Premium &amp; Reporting',11.5,'#f8fafc',700),
-  R(432,120,300,92,'#0d111a',6,'rgba(255,255,255,.07)'),
-  T(448,142,'Annual Premium',10,'#94a3b8',500),
-  T(448,174,'Ks 245,000',22,'#eab738',700),
-  T(448,196,'Validated via Spring MVC + MSSQL',10,'#64748b',400),
-  [['JasperReports','Motor & fire schedules','#38bdf8'],['Two Insurers','Custom rules on 1 core','#4ade80']].map(([k,v,c],i)=>
-   R(432,226+i*68,300,56,'#0d111a',6,'rgba(255,255,255,.07)')+
+  R(416,82,332,292,'var(--am-card)',8,'var(--am-div)'),
+  T(432,104,'Premium &amp; Reporting',11.5,'var(--am-ink)',700),
+  R(432,120,300,92,'var(--am-subcard)',6,'var(--am-div)'),
+  T(448,142,'Annual Premium',10,'var(--am-mute)',500),
+  T(448,174,'Ks 245,000',22,'var(--am-amb-s)',700),
+  T(448,196,'Validated via Spring MVC + MSSQL',10,'var(--am-mute)',400),
+  [['JasperReports','Motor & fire schedules','#0284c7'],['Two Insurers','Custom rules on 1 core','#16a34a']].map(([k,v,c],i)=>
+   R(432,226+i*68,300,56,'var(--am-subcard)',6,'var(--am-div)')+
    `<circle cx="450" cy="${246+i*68}" r="4.5" fill="${c}"/>`+
-   T(464,250+i*68,k,11.5,'#f1f5f9',700)+T(450,268+i*68,v,10,'#94a3b8',400)
+   T(464,250+i*68,k,11.5,'var(--am-ink)',700)+T(450,268+i*68,v,10,'var(--am-mute)',400)
   ).join('')
  ].join(''),
  flow:()=>{
-  const lanes=[['Partner REST','#60a5fa'],['Fee &amp; Event MS','#818cf8'],['RabbitMQ','#f97316'],['GCP Graylog','#34d399']];
-  const msgs=[['partner.venue.sync','ACK · 14ms','#34d399'],['fee.rule.updated','Routed → Event MS','#60a5fa'],['ticket.pdf.issued','Logged in Graylog','#c084fc']];
+  const lanes=[['Partner REST','#3b82f6'],['Fee &amp; Event MS','#6366f1'],['RabbitMQ','#ea580c'],['GCP Graylog','#10b981']];
+  const msgs=[['partner.venue.sync','ACK · 14ms','#10b981'],['fee.rule.updated','Routed → Event MS','#3b82f6'],['ticket.pdf.issued','Logged in Graylog','#9333ea']];
   return [
-   R(52,82,696,92,'#141925',8,'rgba(255,255,255,.08)'),
-   T(68,103,'Service-to-Service Pipeline',11,'#f8fafc',700),
+   R(52,82,696,92,'var(--am-card)',8,'var(--am-div)'),
+   T(68,103,'Service-to-Service Pipeline',11,'var(--am-ink)',700),
    ...lanes.map(([lb,c],i)=>{const x=68+i*170;
-    return (i<3?`<line x1="${x+140}" y1="138" x2="${x+170}" y2="138" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 3"/>`:'')+
-    R(x,116,140,44,'#0d111a',6,'rgba(255,255,255,.1)')+`<circle cx="${x+16}" cy="138" r="5" fill="${c}"/>`+T(x+28,142,lb,11.5,'#f1f5f9',600)}).join(''),
-   R(52,188,696,186,'#141925',8,'rgba(255,255,255,.08)'),
-   T(68,210,'Integration Bus · 3.2k msgs/min · 0.1% err',11,'#5eead4',600,'start',1),
+    return (i<3?`<line x1="${x+140}" y1="138" x2="${x+170}" y2="138" stroke="var(--am-blue-st)" stroke-width="1.6" stroke-dasharray="4 3"/>`:'')+
+    R(x,116,140,44,'var(--am-subcard)',6,'var(--am-div)')+`<circle cx="${x+16}" cy="138" r="5" fill="${c}"/>`+T(x+28,142,lb,11.5,'var(--am-ink)',600)}).join(''),
+   R(52,188,696,186,'var(--am-card)',8,'var(--am-div)'),
+   T(68,210,'Integration Bus · 3.2k msgs/min · 0.1% err',11,'var(--am-teal-s)',600,'start',1),
    ...msgs.map(([q,st,c],i)=>
-    R(68,224+i*46,664,36,'#0d111a',6,'rgba(255,255,255,.07)')+
+    R(68,224+i*46,664,36,'var(--am-subcard)',6,'var(--am-div)')+
     `<circle cx="86" cy="${242+i*46}" r="4.5" fill="${c}"/>`+
-    T(102,246+i*46,q,11.5,'#f1f5f9',600,'start',1)+
-    T(716,246+i*46,st,10.5,'#94a3b8',500,'end',1)
+    T(102,246+i*46,q,11.5,'var(--am-ink)',600,'start',1)+
+    T(716,246+i*46,st,10.5,'var(--am-mute)',500,'end',1)
    ).join('')
   ].join('');
  }
@@ -162,15 +162,14 @@ function mock(p){
  if(p.id=='ticket')return ticketPageMock();
  if(p.id=='cart')return cartPageMock();
  if(p.id=='shield')return shieldPageMock();
- return `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <rect width="800" height="420" fill="#0b0e14"/>
- <g fill="rgba(148,163,184,.16)">${Array.from({length:12},(_,i)=>Array.from({length:7},(__,j)=>`<circle cx="${32+i*68}" cy="${24+j*62}" r="1"/>`).join('')).join('')}</g>
- <rect x="34" y="24" width="732" height="372" rx="12" fill="#0f131c" stroke="rgba(255,255,255,.12)"/>
- <rect x="34" y="24" width="732" height="40" rx="12" fill="#171d2b"/>
- <rect x="34" y="48" width="732" height="16" fill="#171d2b"/>
+ return `<svg class="am-svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <g fill="var(--am-dot)">${Array.from({length:12},(_,i)=>Array.from({length:7},(__,j)=>`<circle cx="${32+i*68}" cy="${24+j*62}" r="1"/>`).join('')).join('')}</g>
+ <rect x="34" y="24" width="732" height="372" rx="12" fill="var(--am-win)" stroke="var(--am-win-st)"/>
+ <rect x="34" y="24" width="732" height="40" rx="12" fill="var(--am-bar)"/>
+ <rect x="34" y="48" width="732" height="16" fill="var(--am-bar)"/>
  <circle cx="56" cy="44" r="5" fill="#f87171"/><circle cx="74" cy="44" r="5" fill="#fbbf24"/><circle cx="92" cy="44" r="5" fill="#4ade80"/>
- <rect x="200" y="33" width="380" height="22" rx="11" fill="#0b0f17" stroke="rgba(255,255,255,.08)"/>
- ${T(390,48,MOCK_HDR[p.id]||p.app,10.5,'#cbd5e1',500,'middle',1)}
+ <rect x="200" y="33" width="380" height="22" rx="11" fill="var(--am-well)" stroke="var(--am-div)"/>
+ ${T(390,48,MOCK_HDR[p.id]||p.app,10.5,'var(--am-sub)',500,'middle',1)}
  ${COVERS[p.id](p)}
  </svg>`;
 }
@@ -544,8 +543,8 @@ function initPortCovers(){
 }
 function portArchMock(){
  const u=++jpMockUid,p=`jpm-${u}`;
- const zn=(x,y,w,h,t,c='#8d8d9a',bg='rgba(255,255,255,.02)',st='rgba(255,255,255,.12)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
- const bx=(x,y,w,h,t,s1,s2,bg='#12151f',st='rgba(255,255,255,.16)',tc='#ededf0',sc='#8d8d9a',sc2='#9fb6d8',sw=1)=>{
+ const zn=(x,y,w,h,t,c='var(--am-mute)',bg='var(--am-zn)',st='var(--am-zn-st)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
+ const bx=(x,y,w,h,t,s1,s2,bg='var(--am-box)',st='var(--am-box-st)',tc='var(--am-ink)',sc='var(--am-mute)',sc2='var(--am-sub)',sw=1)=>{
   const sm=h<=48,y1=s2?y+24:s1?(sm?y+17.5:y+25):y+h/2+4,y2=s2?y+41:(sm?y+31.5:y+42);
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${bg}" stroke="${st}" stroke-width="${sw}"/><text x="${x+w/2}" y="${y1}" text-anchor="middle" font-family="Geist,sans-serif" font-size="${s2?12:sm?11:11.5}" font-weight="600" fill="${tc}">${t}</text>${s1?`<text x="${x+w/2}" y="${y2}" text-anchor="middle" font-family="Space Mono,monospace" font-size="${sm?8.5:9}" fill="${sc}">${s1}</text>`:''}${s2?`<text x="${x+w/2}" y="${y+56}" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" fill="${sc2}">${s2}</text>`:''}`;
  };
@@ -556,131 +555,128 @@ function portArchMock(){
   ['e3','M174 345 C192 345 192 323 210 323','#24bdb6',2.4,.8],
   ['e4','M380 147 C409 147 409 134 438 134','#fb923c',2.1,.2],
   ['e5','M380 230 C409 230 409 140 438 140','#fb923c',2.5,.7],
-  ['e6','M380 240 C409 240 409 192 438 192','#c4b5fd',2.2,1.0],
-  ['e7','M588 192 H612','#c4b5fd',1.5,.3],
-  ['e8','M380 250 C409 250 409 288 438 288','#4ade80',2.4,.5],
-  ['e9','M380 318 C409 318 409 298 438 298','#4ade80',2.1,.9],
-  ['e10','M380 330 C409 330 409 350 438 350','#f87171',2.3,.6]
+  ['e6','M380 240 C409 240 409 192 438 192','#a78bfa',2.2,1.0],
+  ['e7','M588 192 H612','#a78bfa',1.5,.3],
+  ['e8','M380 250 C409 250 409 288 438 288','#22c55e',2.4,.5],
+  ['e9','M380 318 C409 318 409 298 438 298','#22c55e',2.1,.9],
+  ['e10','M380 330 C409 330 409 350 438 350','#ef4444',2.3,.6]
  ];
  const pills=[[88,118,'Java · Spring Boot'],[213,98,'GraphQL · REST'],[318,102,'Kafka · SNS/SQS'],[427,94,'Oracle · Redis'],[528,116,'Docker · LocalStack'],[651,110,'Jira · JUnit · GitLab']];
- return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ return `<svg class="am-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <defs>
-  <linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f151f"/><stop offset="1" stop-color="#0b0c12"/></linearGradient>
-  <radialGradient id="${p}-gl" cx="38%" cy="48%" r="50%"><stop offset="0" stop-color="#24bdb6" stop-opacity=".16"/><stop offset="1" stop-color="#24bdb6" stop-opacity="0"/></radialGradient>
-  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#24bdb6" fill-opacity=".14"/></pattern>
+  <radialGradient id="${p}-gl" cx="38%" cy="48%" r="50%"><stop offset="0" stop-color="#24bdb6" stop-opacity=".1"/><stop offset="1" stop-color="#24bdb6" stop-opacity="0"/></radialGradient>
+  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--am-dot)"/></pattern>
  </defs>
- <rect width="800" height="500" fill="url(#${p}-bg)"/>
  <rect width="800" height="500" fill="url(#${p}-dot)"/>
  <rect width="800" height="500" fill="url(#${p}-gl)"/>
- <rect x="18" y="24" width="764" height="452" rx="10" fill="rgba(12,14,22,.76)" stroke="rgba(255,255,255,.11)"/>
- <line x1="18" y1="62" x2="782" y2="62" stroke="rgba(255,255,255,.09)"/>
- <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".8"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".8"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".8"/>
- <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="#ededf0">CODIGO · JURONG PORT</text>
- <text x="234" y="47" font-family="Geist,sans-serif" font-size="11" fill="#8d8d9a">3-System Backend Architecture &amp; Event Flow</text>
- <rect x="578" y="33" width="188" height="20" rx="10" fill="rgba(36,189,182,.12)" stroke="rgba(36,189,182,.42)"/>
- <circle cx="591" cy="43" r="3" fill="#24bdb6"/>
- <text x="601" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="#5eead4">AWS ECS · KAFKA · ORACLE</text>
+ <rect x="18" y="24" width="764" height="452" rx="10" fill="var(--am-win)" stroke="var(--am-win-st)"/>
+ <line x1="18" y1="62" x2="782" y2="62" stroke="var(--am-div)"/>
+ <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".85"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".85"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".85"/>
+ <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="var(--am-ink)">CODIGO · JURONG PORT</text>
+ <text x="234" y="47" font-family="Geist,sans-serif" font-size="11" fill="var(--am-mute)">3-System Backend Architecture &amp; Event Flow</text>
+ <rect x="578" y="33" width="188" height="20" rx="10" fill="var(--am-teal-bg)" stroke="var(--am-teal-st)" stroke-opacity=".55"/>
+ <circle cx="591" cy="43" r="3" fill="var(--am-teal-st)"/>
+ <text x="601" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="var(--am-teal-s)">AWS ECS · KAFKA · ORACLE</text>
  ${zn(28,78,156,310,'3 SYSTEMS & EDGE')}
- ${zn(198,78,194,310,'AWS ECS FARGATE · JAVA','#5eead4','rgba(36,189,182,.05)','rgba(36,189,182,.4)')}
- ${zn(426,78,346,148,'ASYNC EVENTS & AWS SERVERLESS','#fdba74')}
- ${zn(426,240,346,148,'DATABASE & CACHING','#86efac')}
+ ${zn(198,78,194,310,'AWS ECS FARGATE · JAVA','var(--am-teal-s)','var(--am-teal-zn)','var(--am-teal-st)')}
+ ${zn(426,78,346,148,'ASYNC EVENTS & AWS SERVERLESS','var(--am-org-s)')}
+ ${zn(426,240,346,148,'DATABASE & CACHING','var(--am-grn-s)')}
  <g fill="none" stroke-width="1.35">
-  <path d="M106 144 V150 M106 190 V196 M106 242 V258 M106 304 V316" stroke="rgba(36,189,182,.42)"/><path d="M592 293 H606" stroke="rgba(74,222,128,.45)"/>
-  ${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="4 4"/>`).join('')}
+  <path d="M106 144 V150 M106 190 V196 M106 242 V258 M106 304 V316" stroke="var(--am-teal-st)" stroke-opacity=".5"/><path d="M592 293 H606" stroke="var(--am-grn-st)" stroke-opacity=".6"/>
+  ${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".6" stroke-dasharray="4 4"/>`).join('')}
  </g>
  <g>${edges.map(([id,,c,dur,bg])=>`<circle class="pkt" r="2.7" fill="${c}"><animateMotion dur="${dur}s" begin="-${bg}s" repeatCount="indefinite"><mpath href="#${p}-${id}"/></animateMotion></circle>`).join('')}</g>
- ${bx(38,104,136,40,'Web Portal','01 · Check-In','','','#24bdb6','#f0fdfa','#5eead4')}
- ${bx(38,150,136,40,'Mobile App','02 · Gate-In','','','#6ea8fe','#eff6ff','#93c5fd')}
- ${bx(38,196,136,46,'Boat Booking Portal','03–04 · Berth & Crane','','#102426','rgba(36,189,182,.68)','#ccfbf1','#5eead4','',1.25)}
+ ${bx(38,104,136,40,'Web Portal','01 · Check-In','','var(--am-box)','var(--am-teal-st)','var(--am-ink)','var(--am-teal-s)')}
+ ${bx(38,150,136,40,'Mobile App','02 · Gate-In','','var(--am-box)','var(--am-blue-st)','var(--am-ink)','var(--am-blue-s)')}
+ ${bx(38,196,136,46,'Boat Booking Portal','03–04 · Berth & Crane','','var(--am-teal-bg)','var(--am-teal-st)','var(--am-teal-t)','var(--am-teal-s)','',1.25)}
  ${bx(38,258,136,46,'API Gateway','AWS Edge Routing')}
- ${bx(38,316,136,58,'BFF Service','Spring Security · JWT','Keycloak Auth','#122026','rgba(36,189,182,.5)','#ccfbf1','#5eead4','#94a3b8',1.15)}
- ${bx(210,110,170,74,'Berth & Crane Service','DSL · Berth–Crane Map','Core Java · Spring Boot','#112428','#24bdb6','#ffffff','#5eead4','#a7d8d5',1.35)}
- ${bx(210,198,170,74,'Cargo & Gate-In API','Sync Pre-Check → Async','GraphQL · REST Validation','#152440','#6ea8fe','#ffffff','#93c5fd','#a9c3e8',1.35)}
- ${bx(210,286,170,74,'Vessel & Dockage Sync','Batched SQL · Lifecycle','Event Consumer & Status','#112428','#24bdb6','#ffffff','#5eead4','#a7d8d5',1.35)}
- <rect x="438" y="112" width="322" height="44" rx="6" fill="#1d1714" stroke="rgba(251,146,60,.58)" stroke-width="1.2"/>
+ ${bx(38,316,136,58,'BFF Service','Spring Security · JWT','Keycloak Auth','var(--am-teal-bg)','var(--am-teal-st)','var(--am-teal-t)','var(--am-teal-s)','var(--am-sub)',1.15)}
+ ${bx(210,110,170,74,'Berth & Crane Service','DSL · Berth–Crane Map','Core Java · Spring Boot','var(--am-teal-bg)','var(--am-teal-st)','var(--am-teal-t)','var(--am-teal-s)','var(--am-teal-s2)',1.35)}
+ ${bx(210,198,170,74,'Cargo & Gate-In API','Sync Pre-Check → Async','GraphQL · REST Validation','var(--am-blue-bg)','var(--am-blue-st)','var(--am-blue-t)','var(--am-blue-s)','var(--am-blue-s2)',1.35)}
+ ${bx(210,286,170,74,'Vessel & Dockage Sync','Batched SQL · Lifecycle','Event Consumer & Status','var(--am-teal-bg)','var(--am-teal-st)','var(--am-teal-t)','var(--am-teal-s)','var(--am-teal-s2)',1.35)}
+ <rect x="438" y="112" width="322" height="44" rx="6" fill="var(--am-org-bg)" stroke="var(--am-org-st)" stroke-width="1.2"/>
  <circle cx="454" cy="134" r="3.5" fill="#fb923c"/>
- <text x="466" y="138" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#ffedd5">Apache Kafka</text>
- <text x="748" y="138" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="#fdba74">Check-In · Gate-In · Visit Topics</text>
- <rect x="438" y="170" width="150" height="44" rx="6" fill="#191624" stroke="rgba(196,181,253,.48)"/>
- <text x="513" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#f3e8ff">AWS SNS · SQS</text>
- <text x="513" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#c4b5fd">Async Fan-Out</text>
- <rect x="612" y="170" width="148" height="44" rx="6" fill="#191624" stroke="rgba(196,181,253,.48)"/>
- <text x="686" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#f3e8ff">AWS Lambda</text>
- <text x="686" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#c4b5fd">Partner Workers</text>
- <rect x="438" y="270" width="154" height="46" rx="6" fill="#121e19" stroke="rgba(74,222,128,.48)"/>
- <text x="515" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#dcfce7">Oracle DB</text>
- <text x="515" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#86efac">Berth · Crane · Cargo</text>
- <rect x="606" y="270" width="154" height="46" rx="6" fill="#121e19" stroke="rgba(74,222,128,.48)"/>
- <text x="683" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="#dcfce7">PostgreSQL</text>
- <text x="683" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#86efac">Domain Store</text>
- <rect x="438" y="328" width="322" height="44" rx="6" fill="#201419" stroke="rgba(248,113,113,.5)" stroke-width="1.15"/>
- <circle cx="454" cy="350" r="3.5" fill="#f87171"/>
- <text x="466" y="354" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="#fee2e2">Redis Cache</text>
- <text x="748" y="354" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="#fca5a5">Fast Berth Availability Reads</text>
- <rect x="28" y="408" width="744" height="46" rx="7" fill="#10131c" stroke="rgba(255,255,255,.1)"/>
- <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="#24bdb6">STACK</text>
- ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#d6d6de">${t}</text>`).join('')}
+ <text x="466" y="138" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="var(--am-org-t)">Apache Kafka</text>
+ <text x="748" y="138" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="var(--am-org-s)">Check-In · Gate-In · Visit Topics</text>
+ <rect x="438" y="170" width="150" height="44" rx="6" fill="var(--am-pur-bg)" stroke="var(--am-pur-st)"/>
+ <text x="513" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-pur-t)">AWS SNS · SQS</text>
+ <text x="513" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-pur-s)">Async Fan-Out</text>
+ <rect x="612" y="170" width="148" height="44" rx="6" fill="var(--am-pur-bg)" stroke="var(--am-pur-st)"/>
+ <text x="686" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-pur-t)">AWS Lambda</text>
+ <text x="686" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-pur-s)">Partner Workers</text>
+ <rect x="438" y="270" width="154" height="46" rx="6" fill="var(--am-grn-bg)" stroke="var(--am-grn-st)"/>
+ <text x="515" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-grn-t)">Oracle DB</text>
+ <text x="515" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-grn-s)">Berth · Crane · Cargo</text>
+ <rect x="606" y="270" width="154" height="46" rx="6" fill="var(--am-grn-bg)" stroke="var(--am-grn-st)"/>
+ <text x="683" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-grn-t)">PostgreSQL</text>
+ <text x="683" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-grn-s)">Domain Store</text>
+ <rect x="438" y="328" width="322" height="44" rx="6" fill="var(--am-red-bg)" stroke="var(--am-red-st)" stroke-width="1.15"/>
+ <circle cx="454" cy="350" r="3.5" fill="#ef4444"/>
+ <text x="466" y="354" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="var(--am-red-t)">Redis Cache</text>
+ <text x="748" y="354" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="var(--am-red-s)">Fast Berth Availability Reads</text>
+ <rect x="28" y="408" width="744" height="46" rx="7" fill="var(--am-card)" stroke="var(--am-div)"/>
+ <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="var(--am-teal-s)">STACK</text>
+ ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="var(--am-pill)" stroke="var(--am-pill-st)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-pill-t)">${t}</text>`).join('')}
  </svg>`;
 }
 function ticketArchMock(){
  const u=++jpMockUid,p=`tkm-${u}`;
- const zn=(x,y,w,h,t,c='#8d8d9a',bg='rgba(255,255,255,.02)',st='rgba(255,255,255,.12)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
- const bx=(x,y,w,h,t,s1,bg='#12151f',st='rgba(255,255,255,.16)',tc='#ededf0',sc='#94a3b8',sw=1)=>
+ const zn=(x,y,w,h,t,c='var(--am-mute)',bg='var(--am-zn)',st='var(--am-zn-st)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${st}" stroke-dasharray="4 4"/><text x="${x+12}" y="${y+17}" font-family="Space Mono,monospace" font-size="8.5" letter-spacing=".07em" fill="${c}">${t}</text>`;
+ const bx=(x,y,w,h,t,s1,bg='var(--am-box)',st='var(--am-box-st)',tc='var(--am-ink)',sc='var(--am-sub)',sw=1)=>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${bg}" stroke="${st}" stroke-width="${sw}"/><text x="${x+w/2}" y="${y+(s1?19:h/2+4)}" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="${tc}">${t}</text>${s1?`<text x="${x+w/2}" y="${y+34}" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="${sc}">${s1}</text>`:''}`;
  const edges=[
   ['e1','M162 152 C180 152 180 218 198 218','#60a5fa',2.0,0],
   ['e2','M162 286 C180 286 180 238 198 238','#60a5fa',2.0,.4],
   ['e3','M344 218 C362 218 362 126 380 126','#38bdf8',2.1,.2],
   ['e4','M344 224 C362 224 362 180 380 180','#60a5fa',2.2,.5],
-  ['e5','M344 230 C362 230 362 234 380 234','#4ade80',2.0,.8],
-  ['e6','M344 236 C362 236 362 288 380 288','#c084fc',2.3,1.1],
+  ['e5','M344 230 C362 230 362 234 380 234','#22c55e',2.0,.8],
+  ['e6','M344 236 C362 236 362 288 380 288','#a78bfa',2.3,1.1],
   ['e7','M344 242 C362 242 362 342 380 342','#fb923c',2.4,.3],
-  ['e8','M550 126 C570 126 570 144 590 144','#4ade80',2.2,.6],
-  ['e9','M550 180 C570 180 570 148 590 148','#4ade80',2.5,.9],
-  ['e10','M550 234 C570 234 570 152 590 152','#4ade80',2.1,.1],
-  ['e11','M550 288 C570 288 570 156 590 156','#4ade80',2.3,.7],
-  ['e12','M550 342 C570 342 570 160 590 160','#4ade80',2.4,1.0],
-  ['e13','M550 132 C570 132 570 218 590 218','#f87171',1.9,.4],
-  ['e14','M550 238 C570 238 570 294 590 294','#fbbf24',2.2,.8]
+  ['e8','M550 126 C570 126 570 144 590 144','#22c55e',2.2,.6],
+  ['e9','M550 180 C570 180 570 148 590 148','#22c55e',2.5,.9],
+  ['e10','M550 234 C570 234 570 152 590 152','#22c55e',2.1,.1],
+  ['e11','M550 288 C570 288 570 156 590 156','#22c55e',2.3,.7],
+  ['e12','M550 342 C570 342 570 160 590 160','#22c55e',2.4,1.0],
+  ['e13','M550 132 C570 132 570 218 590 218','#ef4444',1.9,.4],
+  ['e14','M550 238 C570 238 570 294 590 294','#f59e0b',2.2,.8]
  ];
  const pills=[[88,118,'Spring MVC · Boot'],[213,110,'HTML5 Seat Map'],[330,116,'Main Service MS'],[453,116,'Shared Oracle DB'],[576,94,'Redis · 90%'],[677,94,'Splunk · Log']];
- return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ return `<svg class="am-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <defs>
-  <linearGradient id="${p}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1525"/><stop offset="1" stop-color="#0b0c12"/></linearGradient>
-  <radialGradient id="${p}-gl" cx="42%" cy="48%" r="50%"><stop offset="0" stop-color="#60a5fa" stop-opacity=".16"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
-  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#60a5fa" fill-opacity=".14"/></pattern>
+  <radialGradient id="${p}-gl" cx="42%" cy="48%" r="50%"><stop offset="0" stop-color="#60a5fa" stop-opacity=".1"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+  <pattern id="${p}-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--am-dot)"/></pattern>
  </defs>
- <rect width="800" height="500" fill="url(#${p}-bg)"/><rect width="800" height="500" fill="url(#${p}-dot)"/><rect width="800" height="500" fill="url(#${p}-gl)"/>
- <rect x="18" y="24" width="764" height="452" rx="10" fill="rgba(12,14,22,.76)" stroke="rgba(255,255,255,.11)"/>
- <line x1="18" y1="62" x2="782" y2="62" stroke="rgba(255,255,255,.09)"/>
- <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".8"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".8"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".8"/>
- <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="#ededf0">SISTIC · TICKETING</text>
- <text x="218" y="47" font-family="Geist,sans-serif" font-size="11" fill="#8d8d9a">Web &amp; Admin → Main Service → Shared Oracle DB</text>
- <rect x="572" y="33" width="194" height="20" rx="10" fill="rgba(96,165,250,.12)" stroke="rgba(96,165,250,.42)"/>
- <circle cx="585" cy="43" r="3" fill="#60a5fa"/>
- <text x="595" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="#93c5fd">SHARED DB · SPLUNK · REDIS</text>
+ <rect width="800" height="500" fill="url(#${p}-dot)"/><rect width="800" height="500" fill="url(#${p}-gl)"/>
+ <rect x="18" y="24" width="764" height="452" rx="10" fill="var(--am-win)" stroke="var(--am-win-st)"/>
+ <line x1="18" y1="62" x2="782" y2="62" stroke="var(--am-div)"/>
+ <circle cx="36" cy="43" r="3.5" fill="#f87171" fill-opacity=".85"/><circle cx="48" cy="43" r="3.5" fill="#fbbf24" fill-opacity=".85"/><circle cx="60" cy="43" r="3.5" fill="#4ade80" fill-opacity=".85"/>
+ <text x="76" y="47" font-family="Space Mono,monospace" font-size="11" font-weight="700" letter-spacing=".05em" fill="var(--am-ink)">SISTIC · TICKETING</text>
+ <text x="218" y="47" font-family="Geist,sans-serif" font-size="11" fill="var(--am-mute)">Web &amp; Admin → Main Service → Shared Oracle DB</text>
+ <rect x="572" y="33" width="194" height="20" rx="10" fill="var(--am-blue-bg)" stroke="var(--am-blue-st)" stroke-opacity=".55"/>
+ <circle cx="585" cy="43" r="3" fill="var(--am-blue-st)"/>
+ <text x="595" y="46.5" font-family="Space Mono,monospace" font-size="9.2" fill="var(--am-blue-s)">SHARED DB · SPLUNK · REDIS</text>
  ${zn(28,78,144,310,'CHANNELS')}
- ${zn(186,78,170,310,'MAIN SERVICE','#93c5fd','rgba(96,165,250,.05)','rgba(96,165,250,.4)')}
+ ${zn(186,78,170,310,'MAIN SERVICE','var(--am-blue-s)','var(--am-blue-zn)','var(--am-blue-st)')}
  ${zn(370,78,192,310,'DOWNSTREAM SERVICES')}
- ${zn(576,78,196,176,'SAME SHARED DB &amp; CACHE','#86efac')}
- ${zn(576,266,196,122,'OBSERVABILITY &amp; SYNC','#fde68a')}
- <g fill="none" stroke-width="1.3">${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="4 4"/>`).join('')}</g>
+ ${zn(576,78,196,176,'SAME SHARED DB &amp; CACHE','var(--am-grn-s)')}
+ ${zn(576,266,196,122,'OBSERVABILITY &amp; SYNC','var(--am-amb-s)')}
+ <g fill="none" stroke-width="1.3">${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".6" stroke-dasharray="4 4"/>`).join('')}</g>
  <g>${edges.map(([id,,c,dur,bg])=>`<circle class="pkt" r="2.6" fill="${c}"><animateMotion dur="${dur}s" begin="-${bg}s" repeatCount="indefinite"><mpath href="#${p}-${id}"/></animateMotion></circle>`).join('')}</g>
- ${bx(38,128,124,48,'Web Portal','Event · Venue Buy','#111d36','#60a5fa','#eff6ff','#93c5fd',1.2)}
- ${bx(38,262,124,48,'Admin Panel','Box-Office Ticket','#111d36','#60a5fa','#eff6ff','#93c5fd',1.2)}
- ${bx(198,176,146,104,'Main Ticketing','Orchestrator Service','#14223d','#60a5fa','#ffffff','#93c5fd',1.4)}
- ${bx(380,104,170,44,'HTML5 / Seat Map','Venue Seat Select','#121b2b','rgba(56,189,248,.55)','#e0f2fe','#7dd3fc')}
+ ${bx(38,128,124,48,'Web Portal','Event · Venue Buy','var(--am-blue-bg)','var(--am-blue-st)','var(--am-blue-t)','var(--am-blue-s)',1.2)}
+ ${bx(38,262,124,48,'Admin Panel','Box-Office Ticket','var(--am-blue-bg)','var(--am-blue-st)','var(--am-blue-t)','var(--am-blue-s)',1.2)}
+ ${bx(198,176,146,104,'Main Ticketing','Orchestrator Service','var(--am-blue-bg)','var(--am-blue-st)','var(--am-blue-t)','var(--am-blue-s)',1.4)}
+ ${bx(380,104,170,44,'HTML5 / Seat Map','Venue Seat Select','var(--am-sky-bg)','var(--am-sky-st)','var(--am-sky-t)','var(--am-sky-s)')}
  ${bx(380,158,170,44,'Event · Venue · Prod','Catalog &amp; Fee APIs')}
- ${bx(380,212,170,44,'Payment Service','Checkout Confirm','#12201b','rgba(74,222,128,.55)','#dcfce7','#86efac')}
+ ${bx(380,212,170,44,'Payment Service','Checkout Confirm','var(--am-grn-bg)','var(--am-grn-st)','var(--am-grn-t)','var(--am-grn-s)')}
  ${bx(380,266,170,44,'E-Ticket Service','Digital PDF · QR')}
  ${bx(380,320,170,44,'Physical Ticket','Counter Fulfillment')}
- ${bx(590,114,170,64,'Shared Oracle DB','1 DB for All Services','#112219','#4ade80','#dcfce7','#86efac',1.3)}
- ${bx(590,192,170,48,'Redis Cache','+90% Perf · 1ms','#22141a','rgba(248,113,113,.5)','#fee2e2','#fca5a5')}
- ${bx(590,290,170,42,'Splunk · Graylog','Telemetry &amp; Traces','#1e1a12','rgba(251,191,36,.45)','#fef3c7','#fde68a')}
+ ${bx(590,114,170,64,'Shared Oracle DB','1 DB for All Services','var(--am-grn-bg)','var(--am-grn-st)','var(--am-grn-t)','var(--am-grn-s)',1.3)}
+ ${bx(590,192,170,48,'Redis Cache','+90% Perf · 1ms','var(--am-red-bg)','var(--am-red-st)','var(--am-red-t)','var(--am-red-s)')}
+ ${bx(590,290,170,42,'Splunk · Graylog','Telemetry &amp; Traces','var(--am-amb-bg)','var(--am-amb-st)','var(--am-amb-t)','var(--am-amb-s)')}
  ${bx(590,338,170,40,'RabbitMQ · Jasper','Async · PDF Reports')}
- <rect x="28" y="408" width="744" height="46" rx="7" fill="#10131c" stroke="rgba(255,255,255,.1)"/>
- <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="#60a5fa">STACK</text>
- ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#d6d6de">${t}</text>`).join('')}
+ <rect x="28" y="408" width="744" height="46" rx="7" fill="var(--am-card)" stroke="var(--am-div)"/>
+ <text x="42" y="434.5" font-family="Space Mono,monospace" font-size="9.2" font-weight="700" fill="var(--am-blue-s)">STACK</text>
+ ${pills.map(([x,w,t])=>`<rect x="${x}" y="420" width="${w}" height="22" rx="11" fill="var(--am-pill)" stroke="var(--am-pill-st)"/><text x="${x+w/2}" y="434.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-pill-t)">${t}</text>`).join('')}
  </svg>`;
 }
 /* mock() moved cleanly above */
@@ -1058,7 +1054,7 @@ if(ty)tick();
    const W=seq.clientWidth,H=seq.clientHeight;if(!W)return;
    const d=C(),uid=++svgUid,sm=W<460,pad=Math.round(Math.max(30,Math.min(54,W*(W<390?.095:.10)))),gap=(W-2*pad)/(d.lanes.length-1),xs=d.lanes.map((_,i)=>pad+i*gap);
    const bw=Math.round(Math.min(96,gap-5)),top=8,bh=30,y0=top+bh+26,dy=(H-y0-14)/(d.steps.length-1),mid=`sq-a-${co}-${uid}`;
-   let o=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${d.color}"/></marker></defs>`;
+   let o=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--pipe-c)"/></marker></defs>`;
    xs.forEach((x,i)=>{o+=`<line class="sl" x1="${x}" y1="${top+bh}" x2="${x}" y2="${H-4}"/><g class="sh" data-lane="${i}" style="--d:${i}"><rect x="${x-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="6"/><text x="${x}" y="${top+19.5}" text-anchor="middle">${d.lanes[i][sm?1:0]}</text></g>`});
    d.steps.forEach((s,i)=>{const y=y0+i*dy,x1=xs[s.f],x2=xs[s.t],dir=x2>x1?1:-1,mx=Math.max(48,Math.min(W-48,(x1+x2)/2));
     o+=`<g class="sm${s.r?' ret':''}" data-i="${i}"><line x1="${x1+dir*3}" y1="${y}" x2="${x2-dir*3}" y2="${y}" marker-end="url(#${mid})"/><text x="${mx}" y="${y-7}" text-anchor="middle">${s.l}</text></g>`});
@@ -1182,6 +1178,26 @@ if(copyBtn)copyBtn.addEventListener('click',async()=>{
  copyBtn.classList.add('copied');lbl.textContent='Copied ✓';
  setTimeout(()=>{copyBtn.classList.remove('copied');lbl.textContent='Copy email'},1800);
 });
+
+/* ---------- Theme switcher: System (default) / Light / Dark ---------- */
+{const sw=document.getElementById('themeSw'),mq=matchMedia('(prefers-color-scheme: dark)'),root=document.documentElement;
+ if(sw){
+  const btns=[...sw.querySelectorAll('button[data-theme-set]')];
+  const resolve=m=>m==='system'?(mq.matches?'dark':'light'):m;
+  function applyTheme(mode,save){
+   const m=(mode==='light'||mode==='dark'||mode==='system')?mode:'system';
+   root.dataset.theme=resolve(m);
+   root.dataset.themeMode=m;
+   btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));
+   if(save){try{if(m==='system')localStorage.removeItem('theme');else localStorage.setItem('theme',m)}catch(_){}}
+  }
+  let saved='system';
+  try{saved=localStorage.getItem('theme')||'system'}catch(_){}
+  applyTheme(saved,false);
+  btns.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeSet,true)));
+  const onOs=()=>{if((root.dataset.themeMode||'system')==='system')applyTheme('system',false)};
+  if(mq.addEventListener)mq.addEventListener('change',onOs);else if(mq.addListener)mq.addListener(onOs);
+ }}
 
 /* ---------- Ask about Ban Bann (DeepSeek via /api/chat) ---------- */
 const askBtn=document.getElementById('askBtn'),ask=document.getElementById('ask'),msgs=document.getElementById('msgs'),sugs=document.getElementById('sugs'),form=document.getElementById('askForm'),inp=document.getElementById('askIn'),demo=document.getElementById('demo');
