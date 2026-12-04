@@ -17,6 +17,70 @@ const P=[
  {id:"port",t:"Berth & Boat Booking System",c:"Microservices",w:1,brand:"#24bdb6",acc:"#0f5f5b",app:"Port Booking",
   company:"Codigo – The Mobile App Company",coKey:"codigo",client:"Jurong Port Pte Ltd",clKey:"jp",role:"Senior Backend Developer",period:"Sep 2025 – Present",
   sum:"Event-driven Spring Boot microservices unifying web check-in, mobile gate-in, and berth–crane booking across AWS ECS Fargate, Kafka & Oracle.",
+  lead:"Jurong Port's vessel and cargo operations run across three connected systems — a web check-in portal, a mobile gate-in app, and a boat booking portal for berth and crane scheduling. Working remotely from Bangkok with Codigo's Singapore team, I build and maintain the Java and AWS backend services that keep all three synchronized.",
+  numbers:{
+   items:[
+    ["3 Systems","Web check-in, mobile gate-in, and boat booking portal connected end to end"],
+    ["AWS Cloud","Containerized Java services on ECS Fargate with Lambda and SNS/SQS"],
+    ["Event-Driven","Apache Kafka streaming paired with synchronous REST pre-validation"],
+    ["Remote SG","Collaborating daily with Singapore BAs, QA, PMs, and engineering leads"]
+   ],
+   note:"Production backend services supporting Singapore's national multipurpose port from Sep 2025 to present."
+  },
+  challenge:{
+   headline:"Three port systems that cannot fall out of sync.",
+   items:[
+    ["Cross-system handoffs","Check-in starts on the web, gate-in happens on mobile, and berth–crane scheduling runs in the booking portal — every state transition must stay consistent across all three."],
+    ["Invalid cargo submissions","Accepting unvalidated gate-in declarations asynchronously risks partial database writes and audit drift that operations teams have to reconcile manually."],
+    ["High-frequency scheduling reads","Per-vessel external lookups and frequent berth availability queries create latency unless backed by batched SQL, caching, and decoupled partner queues."]
+   ]
+  },
+  projects:[
+   {id:"port-checkin",num:"01",name:"Web Portal — Vessel & Cargo Check-In",logo:"jp",domain:"Port Arrival Operations",platform:"Web Portal · GraphQL / REST BFF",
+    overview:"Digital entry point where port staff and vessel operators register incoming vessels and initiate cargo check-in before field operations begin. Built to authenticate users cleanly and feed accurate arrival data into downstream gate-in and scheduling workflows.",
+    built:[
+     ["GraphQL & REST BFF / DSL","Built Backend-for-Frontend and Domain Service Layer APIs in Core Java and Spring Boot behind AWS API Gateway."],
+     ["Keycloak JWT Security","Secured check-in and domain endpoints with Spring Security and Keycloak JWT role validation."],
+     ["Kafka Lifecycle Publishing","Streamed vessel arrival and check-in state transitions through Apache Kafka into Oracle and PostgreSQL domain schemas."]
+    ],
+    flow:"Web Portal → AWS API Gateway → GraphQL/REST BFF (Keycloak JWT) → Spring Boot Service (ECS Fargate) → Oracle / PostgreSQL + Kafka",
+    outcome:"Reliable arrival handoff from web check-in into mobile gate-in and berth scheduling, backed by JUnit/Mockito tests and Postman collections.",
+    stack:["Core Java","Spring Boot","GraphQL","REST APIs","Spring Security","Keycloak","AWS API Gateway","Apache Kafka","Oracle","PostgreSQL"]
+   },
+   {id:"port-gatein",num:"02",name:"Mobile App — Gate-In & Cargo Validation",logo:"codigo",domain:"Field Gate Operations",platform:"Mobile App · Sync Pre-Check + Async Events",
+    overview:"Field workflow used at port gates to submit cargo declarations and confirm clearances before cargo moves to berths. Designed so invalid declarations are caught immediately instead of failing halfway through asynchronous processing.",
+    built:[
+     ["Synchronous REST Pre-Validation","Added a synchronous REST status pre-check in the BFF before async Kafka submission so invalid declarations fail fast with zero partial writes or audit drift."],
+     ["Kafka Consumer & Guard Fixes","Traced live consumer logs to fix guard conditions so loading-in-progress and berth-assigned events publish reliably across systems."],
+     ["UAT & Data Verification","Verified UAT-to-DEV Oracle test datasets with Toad alongside automated Postman regression suites."]
+    ],
+    flow:"Mobile App → API Gateway → BFF → Gate-In & Cargo API (Sync REST Pre-Check) → Oracle DB + Kafka Async Submit",
+    outcome:"Immediate validation feedback for mobile operators and clean, atomic gate-in persistence without audit mismatches.",
+    stack:["Spring Boot","BFF Services","REST APIs","Apache Kafka","Spring Security","Keycloak","Oracle","JUnit","Mockito","Postman","Toad"]
+   },
+   {id:"port-boat",num:"03",name:"Boat Booking Portal — Berth & Crane Assignment",logo:"jp",domain:"Marine Scheduling & Dispatch",platform:"Boat Booking Portal · AWS ECS Fargate + Serverless",
+    overview:"Unified scheduling portal for booking service boats and water-bunker slots and mapping each booking to available berths and cranes. Engineered for responsive schedule reads and scalable partner notifications.",
+    built:[
+     ["Set-Based Berth–Crane Mapping","Implemented set-based berth-to-crane mappings for boat and water-bunker bookings in Spring Boot DSL services on AWS ECS Fargate."],
+     ["Batched Oracle SQL & Redis Cache","Replaced per-vessel external API calls with batched Oracle queries for faster job enrichment and layered Redis caching on berth availability reads."],
+     ["AWS Serverless Partner Flows","Built asynchronous fan-out integrations using AWS SNS, SQS queues, and Lambda workers so partner traffic scales independently."]
+    ],
+    flow:"Boat Booking Portal → API Gateway → BFF → Booking & Berth DSL (ECS Fargate) → Oracle + Redis → Kafka / AWS SNS → SQS → Lambda",
+    outcome:"Faster vessel job enrichment and berth availability lookups with partner notifications isolated on serverless AWS queues.",
+    stack:["AWS ECS Fargate","AWS Lambda","SNS","SQS","Spring Boot","DSL Services","GraphQL","Oracle","Redis","Docker","LocalStack"]
+   }
+  ],
+  decisions:[
+   ["Synchronous pre-check before async Kafka","Validates cargo declarations synchronously before emitting Kafka events so invalid requests fail fast without partial writes or audit drift."],
+   ["Batched SQL and set-based mappings","Replaced per-vessel external API calls with batched Oracle SQL and set-based berth–crane lookups, backed by Redis for fast availability reads."],
+   ["ECS Fargate core with serverless fan-out","Kept transactional Java microservices on AWS ECS Fargate while offloading decoupled partner workflows onto SNS, SQS, and AWS Lambda."]
+  ],
+  roleItems:[
+   "Own backend feature delivery and defect resolution across Jira sprints for Jurong Port's three connected systems",
+   "Collaborate remotely from Bangkok with Singapore BAs, UI/UX designers, QA engineers, PMs, and engineering managers",
+   "Maintain code quality with JUnit, Mockito, Postman test suites, GitLab merge requests, and Toad UAT-to-DEV verification",
+   "Built and documented a Docker local stack (Keycloak, Redis, LocalStack) to speed up local development for the team"
+  ],
   ch:"Jurong Port's vessel and cargo lifecycle spans three client systems — Web Portal check-in, Mobile App gate-in, and the Boat Booking Portal for assigning boats to berths and cranes. Keeping high-concurrency bookings, strict cargo validation, and async partner events consistent across ECS Fargate, Kafka, AWS serverless, and Oracle requires tight synchronization without hurting throughput.",
   resp:[
    ["3-System Port Workflow","Built backend services connecting Check-In (Web Portal), Gate-In (Mobile App), and Boat Booking with Berth & Crane assignment (Boat Booking Portal) for Singapore's leading multipurpose port."],
@@ -34,6 +98,63 @@ const P=[
  {id:"cart",t:"Retail & Electronics Mobile Apps",c:"Enterprise",brand:"#0f766e",acc:"#f2552c",app:"AdventSoft",
   company:"Advent-Soft Co., Ltd",coKey:"advent",client:"PRO 1 Global",clKey:"pro1",partner:"Linn IT Mart",ptKey:"linn",role:"Software Engineer",period:"Feb 2020 – Jan 2022",
   sum:"Mobile REST APIs integrating VIP points & voucher sync with core enterprise retail, plus online electronics checkout and JasperReports analytics.",
+  lead:"At Advent-Soft Co., Ltd, I built backend services for two major Myanmar retail e-commerce platforms — PRO 1 Global Home Center and Linn IT Mart — spanning mobile REST APIs, core enterprise VIP membership synchronization, operational reporting, and junior mentoring.",
+  numbers:{
+   items:[
+    ["2 Platforms","PRO 1 Global Home Center & Linn IT Mart shipped on Java and Spring Boot"],
+    ["Core Sync","VIP member IDs, points, and vouchers synced with PRO 1's core enterprise system"],
+    ["2 Years","Software Engineer from Feb 2020 to Jan 2022 in Myanmar"],
+    ["Mentoring","Resolved live storefront defects and mentored junior Java developers"]
+   ],
+   note:"Two separate production retail platforms serving nationwide home-improvement and IT electronics shoppers."
+  },
+  challenge:{
+   headline:"Two distinct retail businesses with different operational demands.",
+   items:[
+    ["Unified VIP loyalty","PRO 1 Global shoppers expected their online and mobile points, coupons, and purchase history to match in-store records inside PRO 1's core enterprise system."],
+    ["Regional retail catalogs","Home-improvement inventory and promotions varied by Myanmar division and township across Android, iOS, and web clients."],
+    ["Multi-category electronics orders","Linn IT Mart needed clean catalog, cart, and order workflows covering laptops, mobile phones, printers, CCTV, and solar products with dependable live support."]
+   ]
+  },
+  projects:[
+   {id:"cart-pro1",num:"01",name:"PRO 1 Global Home Center",logo:"pro1",domain:"Home-Improvement Retail · pro1globalhomecenter.com",platform:"Android / iOS Mobile APIs · Web Portal · Core Enterprise Sync",
+    overview:"Mobile and web shopping backend for PRO 1 Global Home Center ('One Place, Get All'), structured around Myanmar divisions and townships and directly integrated with PRO 1's core enterprise system for VIP loyalty rewards.",
+    built:[
+     ["Core Enterprise Membership Sync","Integrated the mobile and web membership system with PRO 1 Global's core enterprise platform to synchronize VIP member IDs, points collection, coupon redemptions, and purchase history."],
+     ["Mobile & Storefront REST APIs","Built Java and Spring Boot REST APIs powering division/township catalog browsing, product comparison, promotions, shopping cart, and checkout across Android, iOS, and web."],
+     ["Operational JasperReports","Built sales, SKU, and VIP membership activity reports with JasperReports backed by MySQL and Hibernate."]
+    ],
+    flow:"Android / iOS App & Web → Spring Boot REST APIs → PRO 1 Core Membership Sync + Hibernate / MySQL → JasperReports",
+    outcome:"Consistent VIP rewards between online apps and PRO 1's core retail system, plus automated sales and membership reports for operations.",
+    stack:["Java","Spring Boot","Hibernate","REST APIs","MySQL","JasperReports","jQuery"]
+   },
+   {id:"cart-linn",num:"02",name:"Linn IT Mart",logo:"linn",domain:"IT & Electronics E-Commerce · linncomputer.com",platform:"Web Storefront (shop.linn.com.mm) · Catalog & Order Backend",
+    overview:"Online shopping backend for Linn IT Mart serving customers browsing and ordering laptops, mobile phones, printers, CCTV kits, and solar equipment across Myanmar.",
+    built:[
+     ["Catalog & Order Workflows","Developed Spring Boot and Hibernate backend workflows supporting multi-category IT and electronics browsing, cart management, and online order processing."],
+     ["Storefront Integration & Fixes","Supported jQuery storefront flows and resolved live production defects across catalog, checkout, and MySQL queries."],
+     ["Team Code Support","Reviewed changes and guided junior developers working across Advent-Soft's Java e-commerce modules."]
+    ],
+    flow:"Linn Web Storefront (jQuery) → Spring Boot Backend Services → Hibernate ORM → MySQL DB",
+    outcome:"Stable multi-category electronics purchasing workflows with responsive production defect resolution.",
+    stack:["Java","Spring Boot","Hibernate","REST APIs","MySQL","jQuery"]
+   }
+  ],
+  archLanes:[
+   {label:"01 · PRO 1 Global Home Center — Mobile APIs, Core Membership Sync & Reporting",logo:"pro1",hl:1,cols:[["PRO 1 Mobile App","Web Storefront"],["Spring Boot REST APIs","Catalog · Cart · VIP"],["PRO 1 Core Sync","JasperReports"],["PRO 1 Core System","MySQL DB"]]},
+   {label:"02 · Linn IT Mart — IT & Electronics E-Commerce Storefront",logo:"linn",hl:1,cols:[["Linn IT Mart Web","jQuery Storefront"],["Spring Boot Services","Catalog · Cart · Orders"],["Hibernate ORM","Defect Fixes"],["MySQL DB"]]}
+  ],
+  decisions:[
+   ["Direct core enterprise sync for VIP loyalty","Synchronized VIP member IDs, points, and coupon vouchers directly with PRO 1's core enterprise platform instead of maintaining isolated e-commerce balances."],
+   ["Division- and township-aware REST contracts","Structured mobile and web endpoints around regional availability so Android, iOS, and web storefronts consumed one consistent API."],
+   ["Repeatable JasperReports over MySQL","Automated recurring sales, SKU, and membership summaries with JasperReports templates rather than manual database exports."]
+  ],
+  roleItems:[
+   "Built mobile REST APIs, core enterprise membership integration, and JasperReports analytics for PRO 1 Global Home Center",
+   "Developed catalog, cart, and order backend workflows for Linn IT Mart's online electronics store",
+   "Investigated and resolved live production bugs across both retail platforms",
+   "Mentored junior developers on Java, Spring Boot, Hibernate, and MySQL delivery practices"
+  ],
   ch:"PRO 1 Global Home Center ('One Place, Get All') runs web and mobile storefronts organized by division and township that needed mobile REST APIs, reporting, and a unified VIP Membership System integrated directly with PRO 1's core enterprise platform — while Linn IT Mart required tailored catalog, cart, and order workflows for IT and electronics online shopping.",
   resp:[
    ["PRO 1 Membership Integration","Integrated the mobile & web membership system with PRO 1 Global's core enterprise system, syncing VIP member IDs, points collection, coupon redemptions, and purchase history."],
@@ -48,6 +169,70 @@ const P=[
  {id:"ticket",t:"Enterprise Ticketing Platform",c:"Enterprise",brand:"#0a3e9d",acc:"#f43f5e",app:"SISTIC",
   client:"SISTIC.com Pte Ltd",clKey:"sistic",venue:"Marina Bay Sands",vnKey:"mbs",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
   sum:"High-concurrency web & box-office orchestration handling 1,000+ concurrent users (+90% perf) across HTML5 seat maps and a shared Oracle DB.",
+  lead:"SISTIC is Singapore's largest live-event ticketing platform, serving public web buyers and box-office teams for major venues including Marina Bay Sands. Over 3.5 years as a remote Product Engineer, I engineered the core ticketing orchestrator, improved system performance by 90%, and delivered fulfillment and partner integration services.",
+  numbers:{
+   items:[
+    ["+90%","System performance improvement via Native SQL tuning and Redis caching"],
+    ["1,000+","Concurrent users handled stably during major live-event launches"],
+    ["3.5 Years","Product Engineer from Feb 2022 to Aug 2025 for Singapore's ticketing leader"],
+    ["3 Modules","Core seat-map ticketing, payment & fulfillment, and partner integrations"]
+   ],
+   note:"Serving both public online buyers and SISTIC Admin Panel box-office counters on a unified shared Oracle database."
+  },
+  challenge:{
+   headline:"Peak launch demand hitting web and box office at the exact same second.",
+   items:[
+    ["Shared seat inventory under load","Major Marina Bay Sands launches draw sudden spikes from online buyers and box-office staff simultaneously, requiring zero double-booking on one shared Oracle DB."],
+    ["Multi-step fulfillment reliability","Each confirmed payment must reliably route to either digital E-Ticket (PDF/QR) or counter Physical Ticket issuance without losing audit state."],
+    ["Decoupled partner traffic","External venue partners and internal fee/event services need continuous sync without adding latency to live customer checkouts."]
+   ]
+  },
+  projects:[
+   {id:"ticket-core",num:"01",name:"Main Ticketing Service & HTML5 Seat Map",logo:"sistic",domain:"Core Event & Venue Sales",platform:"Web Portal & SISTIC Admin Panel · High-Concurrency Orchestrator",
+    overview:"Core ticket-purchasing engine serving both online customers and SISTIC Admin Panel counter staff to browse events by venue and reserve interactive seats without contention.",
+    built:[
+     ["Main Ticketing Orchestrator","Engineered the Spring MVC / Spring Boot Main Ticketing Service receiving purchases by event and venue from both Web and Admin Panel channels."],
+     ["HTML5 Seat Map & Product APIs","Connected the Main Service to the HTML5 Seat Map service alongside Event, Venue, and Product services on the shared Oracle database."],
+     ["Native SQL & Redis Tuning (+90% Perf)","Replaced bottlenecked ORM queries with tuned Oracle Native SQL and Redis seat-availability caching, improving performance by 90% at 1,000+ concurrent users."]
+    ],
+    flow:"Web Portal / SISTIC Admin Panel → Main Ticketing Service → HTML5 Seat Map + Event/Venue/Product MS → Redis Cache + Shared Oracle DB",
+    outcome:"90% faster system performance and stable checkout throughput across 1,000+ concurrent buyers during peak launches.",
+    stack:["Java","Spring MVC","Spring Boot","Hibernate","HTML5 Seat Map","Oracle","Native SQL","Redis"]
+   },
+   {id:"ticket-fulfill",num:"02",name:"Payment, E-Ticket & Physical Ticket Fulfillment",logo:"mbs",domain:"Checkout, Issuance & Observability",platform:"Payment Service · Digital PDF/QR & Counter Printing",
+    overview:"Checkout authorization and ticket issuance flow handling both instant digital E-Tickets (PDF/QR) for web buyers and printed Physical Tickets at venue counters.",
+    built:[
+     ["Payment & Conditional Issuance","Orchestrated Payment Service confirmation followed by E-Ticket Service (digital PDF/QR) or Physical Ticket Service issuance on the shared Oracle DB."],
+     ["Production Observability","Traced live requests and investigated peak-event incidents using Splunk and GCP Graylog."],
+     ["Executive & Sales Reporting","Built and maintained operational sales and venue reporting using JasperReports."]
+    ],
+    flow:"Main Ticketing Service → Payment Service → [E-Ticket Service (PDF/QR) | Physical Ticket Service] → Shared Oracle DB → Splunk / Graylog & JasperReports",
+    outcome:"Unified digital and box-office fulfillment with real-time operational tracing and reliable sales reporting.",
+    stack:["Spring Boot","REST APIs","Oracle","Splunk","GCP Graylog","JasperReports"]
+   },
+   {id:"ticket-partner",num:"03",name:"Partner, Fee & Event API Integrations",logo:"sistic",domain:"Third-Party & Internal Microservices",platform:"REST Partner APIs · RabbitMQ Async Messaging · CI/CD",
+    overview:"Asynchronous integration layer connecting SISTIC with external venue partners and internal Fee and Event microservices so partner updates never slow down live sales.",
+    built:[
+     ["REST Partner APIs & RabbitMQ","Built resilient third-party REST APIs and RabbitMQ queues routing asynchronous updates to dedicated Fee and Event microservices."],
+     ["Centralized Log Monitoring","Monitored integration health, retries, and latency in GCP Graylog."],
+     ["Docker & Jenkins CI/CD","Packaged services with Docker and shipped automated releases through Jenkins CI/CD pipelines."]
+    ],
+    flow:"Partner Systems → REST APIs → RabbitMQ Async Queues → Fee & Event Microservices → GCP Graylog",
+    outcome:"Isolated partner synchronization from live customer ticket traffic with repeatable CI/CD deployments.",
+    stack:["Spring Boot","REST APIs","RabbitMQ","Docker","Jenkins","GCP Graylog"]
+   }
+  ],
+  decisions:[
+   ["Native SQL + Redis on hot seat lookups","Bypassed heavy ORM overhead on peak seat-map queries with tuned Oracle Native SQL and Redis caching, driving the 90% performance gain."],
+   ["Single shared Oracle source of truth","Coordinated Main, Seat Map, Event/Venue/Product, Payment, and E-Ticket/Physical services on one shared Oracle DB so Web and Admin stock never diverges."],
+   ["RabbitMQ isolation for partner sync","Moved third-party partner updates and fee/event messaging onto RabbitMQ queues so external latency never blocks ticket checkout."]
+  ],
+  roleItems:[
+   "Engineered core Java and Spring ticketing services serving Web buyers and SISTIC Admin Panel teams for venues like Marina Bay Sands",
+   "Led Oracle Native SQL and Redis optimizations that improved system performance by 90% under 1,000+ concurrent users",
+   "Supported high-traffic live event launches with real-time Splunk and GCP Graylog monitoring",
+   "Delivered partner REST/RabbitMQ integrations, JasperReports sales outputs, and Docker/Jenkins CI/CD releases"
+  ],
   ch:"Major launches at Marina Bay Sands spike concurrent demand across Web buyers and SISTIC Admin Panel box-office teams. The Main Ticketing Service orchestrates Event/Venue/Product rules, HTML5 seat selection, payment, and E-Ticket or Physical ticket issuance on a single shared Oracle DB without latency bottlenecks.",
   resp:[
    ["Web &amp; Admin Main Service","Engineered the Main Ticketing Service receiving ticket purchases by event and venue from both Web buyers and the SISTIC Admin Panel."],
@@ -64,6 +249,63 @@ const P=[
   company:"Thuriya ACE Technology",coKey:"thuriya",client:"GGI Insurance",clKey:"ggi",partner:"FNI General",ptKey:"fni",
   clLbl:"Client · GGI",ptLbl:"Client · FNI",role:"Junior Software Engineer",period:"Jan 2018 – Jan 2020",roleShort:"Jr. Eng · 2018–20",
   sum:"Customised core underwriting workflows for two insurers alongside MSSQL-backed JasperReports PDF/Excel reporting, support, and client staff training.",
+  lead:"At Thuriya ACE Technology, I worked on enterprise core insurance software customized separately for two major Myanmar insurers — Grand Guardian Insurance (GGI) and First National Insurance (FNI General) — focusing on JasperReports financial reporting, module customisation, live support, and hands-on client staff training.",
+  numbers:{
+   items:[
+    ["2 Insurers","GGI Insurance & FNI General customized on a shared Java insurance core"],
+    ["PDF & Excel","JasperReports (.jrxml) policy and financial reports backed by MSSQL"],
+    ["2 Years","Junior Software Engineer from Jan 2018 to Jan 2020 in Myanmar"],
+    ["Training","Hands-on onboarding and live support for client ops and finance teams"]
+   ],
+   note:"Delivered client-specific underwriting rules, operational reporting, and smooth daily staff adoption across both insurers."
+  },
+  challenge:{
+   headline:"Two major insurers sharing one core system, each with its own rules.",
+   items:[
+    ["Distinct policy & underwriting rules","GGI Insurance and FNI General shared a core Java platform but required separate workflows across Fire, Motor, Marine Cargo, Health, Life, and Travel lines."],
+    ["Auditable financial reporting","Underwriting and finance teams relied on accurate multi-branch policy schedules, premium summaries, and claims reconciliation in PDF and Excel formats."],
+    ["Smooth staff adoption","New features and reports only succeeded when client underwriting and finance teams were trained directly and backed by responsive production support."]
+   ]
+  },
+  projects:[
+   {id:"shield-ggi",num:"01",name:"GGI Insurance (Grand Guardian Insurance)",logo:"ggi",domain:"General & Life Insurance · ggipinsurance.com",platform:"Core Insurance Portal · JasperReports PDF/Excel · Staff Training",
+    overview:"Core insurance platform customisation, automated reporting, and staff onboarding for Grand Guardian Insurance across Fire, Motor, Marine Cargo, Health, and Life/Travel lines.",
+    built:[
+     ["JasperReports & MSSQL Reporting","Built, customized, and tuned .jrxml JasperReports templates exporting PDF and Excel policy schedules, premium summaries, and claims reconciliation backed by MSSQL."],
+     ["Core Module Customisation","Tailored Java, JSF, Spring MVC, and Hibernate modules to match GGI's underwriting, endorsement, and policy business rules."],
+     ["Customer Training & Live Support","Conducted hands-on walkthroughs for GGI underwriting, operations, and finance staff and resolved live JSF/Spring MVC and SQL incidents."]
+    ],
+    flow:"GGI Staff (JSF Web Portal) → Spring MVC + Hibernate Modules → MSSQL Server → JasperReports (.jrxml → PDF / Excel)",
+    outcome:"Accurate automated PDF/Excel reporting and confident daily portal adoption across GGI's underwriting and finance teams.",
+    stack:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports","Client Training"]
+   },
+   {id:"shield-fni",num:"02",name:"FNI General (First National Insurance)",logo:"fni",domain:"General Insurance · fnigeneral.com",platform:"Core General Lines Portal · Multi-Branch Reporting · Support",
+    overview:"Tailored general insurance workflows, multi-branch reporting, and production support for First National Insurance covering Motor, Fire, Marine Cargo, and Travel lines.",
+    built:[
+     ["FNI Rule Customisation","Implemented FNI-specific underwriting, endorsement, and policy workflow rules within the Java, JSF, Spring MVC, and Hibernate codebase."],
+     ["Multi-Branch MSSQL Reports","Authored MSSQL aggregation queries powering JasperReports underwriting, marine cargo, and claim settlement reconciliation reports."],
+     ["Onboarding & Incident Resolution","Trained FNI operations and finance staff on portal filters and report exports while maintaining live production stability."]
+    ],
+    flow:"FNI Staff (JSF Web Portal) → Custom Spring MVC / Hibernate Rules → MSSQL Multi-Branch SQL → JasperReports PDF / Excel",
+    outcome:"Consistent multi-branch policy and claim reconciliation outputs with dependable live production continuity for FNI General.",
+    stack:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports","Client Training"]
+   }
+  ],
+  archLanes:[
+   {label:"01 · GGI Insurance — General & Life Core Customisation, Reporting & Training",logo:"ggi",hl:1,cols:[["GGI Ops & Finance","Staff Training"],["JSF Web Portal","Fire · Motor · Health"],["Spring MVC","Hibernate ORM"],["MSSQL Server","JasperReports PDF/XLS"]]},
+   {label:"02 · FNI General — General Lines Customisation, Multi-Branch Reports & Support",logo:"fni",hl:1,cols:[["FNI Ops & Finance","Onboarding & Support"],["JSF Web Portal","Motor · Cargo · Travel"],["Spring MVC","Hibernate ORM"],["MSSQL Server","JasperReports PDF/XLS"]]}
+  ],
+  decisions:[
+   ["Client-isolated rules on a shared core","Structured GGI and FNI underwriting and endorsement customisations cleanly over the shared Java/Spring MVC core to keep maintenance predictable."],
+   ["SQL-tuned JasperReports templates","Backed .jrxml PDF and Excel reports with tuned MSSQL queries so finance teams could export accurate multi-branch schedules directly from the portal."],
+   ["Training paired with production support","Combined hands-on client staff onboarding with live defect resolution to catch workflow edge cases early."]
+  ],
+  roleItems:[
+   "Built and tuned JasperReports PDF/Excel operational and financial reports backed by MSSQL for both GGI Insurance and FNI General",
+   "Customized Java, JSF, Spring MVC, and Hibernate core insurance modules to match each insurer's underwriting rules",
+   "Delivered hands-on customer training and system walkthroughs for client underwriting, operations, and finance staff",
+   "Provided live production support and fixed JSF, Spring MVC, and MSSQL issues to keep daily operations running smoothly"
+  ],
   ch:"Two major Myanmar insurers — Grand Guardian Insurance (GGI) and First National Insurance (FNI General) — ran shared core insurance software but required distinct underwriting rules across Fire, Motor, Marine Cargo, Health, and Travel lines alongside clear JasperReports outputs and hands-on staff training.",
   resp:[
    ["Insurance Reporting (JasperReports & MSSQL)","Built, customized, and tuned JasperReports templates (.jrxml → PDF/Excel) backed by MSSQL queries for policy schedules, premium summaries, and claims reconciliation."],
@@ -687,6 +929,7 @@ const filt=document.getElementById('filter'),grid=document.getElementById('grid'
 filt.innerHTML='<span class="flt-lbl">Filter</span>'+cats.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('');
 const cardArr='<svg class="carr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>';
 const coShort=s=>s.split(' – ')[0].replace(/(?: Co\.,? Ltd\.?| Technology)$/,'');
+const projShort=n=>n.split(' — ')[0].split(' (')[0];
 const cardMeta=p=>{
  if(p.ptKey)return `<p class="cmeta">${coShort(p.company)}<i aria-hidden="true">·</i>${p.client} &amp; ${p.partner}</p>`;
  if(p.coKey&&p.clKey)return `<p class="cmeta">${coShort(p.company)}<i aria-hidden="true">·</i>${p.client}</p>`;
@@ -905,9 +1148,25 @@ function initArchShowcase(key){
 
 /* ---------- work detail pages (#work-<id>) ---------- */
 const det=document.getElementById('detail'),main=document.getElementById('main');
+det.addEventListener('click',e=>{
+ const jb=e.target.closest('button[data-jump]');
+ if(jb){
+  const tgt=document.getElementById(jb.dataset.jump);
+  if(tgt){
+   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   tgt.scrollIntoView({behavior:red?'auto':'smooth',block:'start'});
+   tgt.classList.remove('flash');void tgt.offsetWidth;tgt.classList.add('flash');
+  }
+ }
+});
 function detail(p){
  const i=VP.indexOf(p),pv=VP[(i+VP.length-1)%VP.length],nx=VP[(i+1)%VP.length];
- const arch=SHOWCASES[p.id]?archShowcase(p.id):`<div class="arch">${p.arch.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==p.hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('')}</div>`;
+ const archCols=(cols,hl)=>`<div class="arch">${cols.map((col,k)=>`${k?'<span class="ar" aria-hidden="true">→</span>':''}<div class="col${k==hl?' hl':''}">${col.map(b=>`<div class="box">${b}</div>`).join('')}</div>`).join('')}</div>`;
+ const arch=SHOWCASES[p.id]
+  ?archShowcase(p.id)
+  :p.archLanes
+  ?`<div class="arch-lanes">${p.archLanes.map(ln=>`<div class="arch-lane"><div class="arch-lh">${ln.logo?logoImg(ln.logo,'md'):''}<b>${ln.label}</b></div>${archCols(ln.cols,ln.hl)}</div>`).join('')}</div>`
+  :archCols(p.arch,p.hl);
  const row=(label,body,w)=>`<section class="pd-row${w?' pd-wide':''}"><h2 class="pd-l">${label}</h2><div class="pd-r">${body}</div></section>`;
  const rules=a=>`<ul class="pd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  const resps=a=>`<ul class="pd-list pd-resp">${a.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>`;
@@ -917,18 +1176,62 @@ function detail(p){
   :p.company
   ?`<div><dt>Company</dt><dd>${metaVal(p.company.split(' – ')[0],p.coKey)}</dd></div><div><dt>Client</dt><dd>${metaVal(p.client,p.clKey)}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div>`
   :`<div><dt>Client</dt><dd>${metaVal(p.client,p.clKey)}</dd></div><div><dt>${p.venue?'Key venue':'Role'}</dt><dd>${p.venue?metaVal(p.venue,p.vnKey):p.role}</dd></div><div><dt>${p.venue?'Role':'Period'}</dt><dd>${p.venue?p.role:p.period}</dd></div><div><dt>${p.venue?'Period':'Type'}</dt><dd>${p.venue?p.period:p.c}</dd></div>`;
+ const numsSec=p.numbers?row('By the numbers',`
+  <dl class="pd-nums">${p.numbers.items.map(([v,l])=>`<div><dd>${v}</dd><dt>${l}</dt></div>`).join('')}</dl>
+  ${p.numbers.note?`<p class="pd-num-note">${p.numbers.note}</p>`:''}
+ `):'';
+ const chSec=p.challenge?row('The challenge',`
+  <p class="pd-lead">${p.challenge.headline}</p>
+  <ul class="pd-chgrid">${p.challenge.items.map(([k,v])=>`<li><b>${k}</b><p>${v}</p></li>`).join('')}</ul>
+ `):row('Challenge',`<p class="pd-lead">${p.ch}</p>`);
+ const projsSec=p.projects?`<section class="pd-row pd-wide">
+  <div class="pd-prhead">
+   <h2 class="pd-l">Projects · ${p.projects.length}</h2>
+   <div class="pd-jumps" role="navigation" aria-label="Jump to project">
+    ${p.projects.map(pr=>`<button type="button" data-jump="${pr.id}"><i>${pr.num}</i><span>${projShort(pr.name)}</span></button>`).join('')}
+   </div>
+  </div>
+  <div class="pd-projs">
+   ${p.projects.map(pr=>`<article class="pd-proj" id="${pr.id}">
+    <header class="pd-proj-h">
+     <div class="pd-proj-id">
+      <span class="pd-pnum">${pr.num}</span>
+      ${pr.logo?logoImg(pr.logo,'md'):''}
+      <div class="pd-proj-t">
+       <h3>${pr.name}</h3>
+       <p class="pd-pdom">${pr.domain}<i aria-hidden="true">·</i>${pr.platform}</p>
+      </div>
+     </div>
+    </header>
+    <div class="pd-proj-b">
+     <p class="pd-pover">${pr.overview}</p>
+     <div class="pd-psec">
+      <p class="pd-psub">What I built</p>
+      ${resps(pr.built)}
+     </div>
+     <div class="pd-flow"><span>Request flow</span><code>${pr.flow}</code></div>
+     <div class="pd-pfoot">
+      <p class="pd-pout"><b>Outcome</b><span>${pr.outcome}</span></p>
+      <ul class="pd-ptools">${pr.stack.map(t=>`<li>${t}</li>`).join('')}</ul>
+     </div>
+    </div>
+   </article>`).join('')}
+  </div>
+ </section>`:'';
  const card=(q,dir)=>`<a class="pd-card" href="#work-${q.id}"><div class="pd-th">${mock(q)}</div><div class="pd-cb"><h3><span class="ctitle">${q.t}</span>${cardArr}</h3>${cardMeta(q)}</div><span class="sr-only">${dir} project</span></a>`;
  return `<div class="pd">
  <div class="pd-top"><a class="back" href="#work">← All work</a><span class="pd-l">${p.c}</span></div>
- <header class="pd-hero"><h1>${p.t}</h1><p>${p.sum}</p>
+ <header class="pd-hero"><h1>${p.t}</h1><p>${p.lead||p.sum}</p>
   ${p.link?`<p><a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a></p>`:''}</header>
  <dl class="pd-meta">${meta}</dl>
  <div class="pd-img${(p.id=='port'||p.id=='ticket'||p.id=='cart'||p.id=='shield')?' pd-dark':''}">${p.id=='port'?portArchMock():p.id=='ticket'?ticketArchMock():p.id=='cart'?cartPageMock():p.id=='shield'?shieldPageMock():mock(p).replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"')}<p class="note">${p.id=='port'?'3-system backend architecture &amp; event flow — Codigo for Jurong Port.':p.id=='ticket'?'Web &amp; Admin → Main Service → HTML5 Seat Map, Event/Venue, Payment &amp; Issuance on Shared Oracle DB.':p.id=='cart'?'PRO 1 Global &amp; Linn IT Mart dual mobile e-commerce apps synced with backend REST APIs, PRO 1 core membership &amp; JasperReports.':p.id=='shield'?'GGI Insurance &amp; FNI General insurance systems — custom rules, JasperReports PDF reporting &amp; customer training.':'Sample mockup image.'}</p></div>
- ${row('Challenge',`<p class="pd-lead">${p.ch}</p>`)}
- ${p.resp?row('Key responsibilities',resps(p.resp)):row('What I built',rules(p.built))}
- ${row(SHOWCASES[p.id]?'System architecture & ownership':'Architecture',arch,1)}
- ${row('Highlights',rules(p.hls))}
- ${row('Technical environment',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
+ ${numsSec}
+ ${chSec}
+ ${projsSec}
+ ${row(SHOWCASES[p.id]?'System architecture':'Architecture',arch,1)}
+ ${p.decisions?row('Engineering decisions',resps(p.decisions)):''}
+ ${p.roleItems?row('My role',rules(p.roleItems)):''}
+ ${row('Tools',`<ul class="pd-tools">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
  <div class="pd-pn" role="navigation" aria-label="More projects"><div class="pd-pnh"><a href="#work-${pv.id}">← Previous project</a><a href="#work-${nx.id}">Next project →</a></div>
   <div class="pd-cards">${card(pv,'Previous')}${card(nx,'Next')}</div></div>
  </div>`;
@@ -976,7 +1279,7 @@ function tick(){if(!ty)return;const w=words[wi];if(still){ty.textContent=w;wi=(w
 if(ty)tick();
 /* ---------- hero: hub graph + sequence diagram, smooth Codigo <-> SISTIC transitions ---------- */
 {const fig=document.querySelector('.pipe'),hub=document.getElementById('hubFig'),seq=document.getElementById('seqFig'),lg=document.getElementById('plog'),tabs=[...document.querySelectorAll('.pipe-tabs button')],pill=document.querySelector('.pipe-pill'),tag=document.getElementById('pipeTag'),prog=document.getElementById('pipeProg'),hubSub=document.getElementById('hubSub'),seqSub=document.getElementById('seqSub');
- if(fig&&hub&&seq&&lg){
+ if(fig&&hub&&seq&&lg&&!fig.closest('[hidden]')){
   const NS='http://www.w3.org/2000/svg';
   /* nodes: [id, wideLabel, midLabel, narrowLabel] */
   const CO={
@@ -1112,7 +1415,7 @@ if(ty)tick();
 
 
 const nav=document.getElementById('nav'),top=document.getElementById('top');
-const navLinks=[...document.querySelectorAll('#navLinks a[data-sec]')],navLine=document.getElementById('navLine');
+const navLinks=[...document.querySelectorAll('#navLinks a[data-sec]:not([hidden])')],navLine=document.getElementById('navLine');
 let navActive='home',navLock='',navLockTimer=0;
 function moveNavLine(immediate){
  const a=navLinks.find(x=>x.dataset.sec==navActive);
@@ -1154,7 +1457,7 @@ function navScroll(immediate=false){
   const cut=Math.max(110,innerHeight*.34);
   for(const a of navLinks){
    const sec=document.getElementById(a.dataset.sec);
-   if(sec&&sec.getBoundingClientRect().top<=cut)id=a.dataset.sec;
+   if(sec&&!sec.hidden&&sec.getBoundingClientRect().top<=cut)id=a.dataset.sec;
   }
  }
  setNav(id,immediate);
@@ -1320,6 +1623,39 @@ async function send(q){q=q.trim();if(!q||busy)return;busy=true;inp.value='';sugs
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(idx+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();showTab(n,true)}
   }));
   rows.forEach(r=>r.addEventListener('click',e=>{if(!e.target.closest('a'))showTab(+r.dataset.xp,true)}));
+ }
+}
+/* ---------- Hero logo wall: staggered cross-fade slots ---------- */
+{const wall=document.getElementById('logoWall');
+ if(wall){
+  const tiles=[...wall.querySelectorAll('.logo-tile')],dots=[...wall.querySelectorAll('.lm-dots button')];
+  if(still){
+   tiles.forEach(t=>{t.removeAttribute('tabindex');t.removeAttribute('aria-hidden')});
+  }else{
+   let page=0,paused=false,tm=0,resetT=0;
+   function showPage(next){
+    if(next===page)return;
+    const prev=page;page=next;
+    wall.dataset.page=String(next);
+    clearTimeout(resetT);
+    tiles.forEach(t=>{
+     const s=+t.dataset.set;
+     if(s===next){t.classList.remove('out');t.classList.add('on');t.removeAttribute('tabindex');t.removeAttribute('aria-hidden')}
+     else if(s===prev){t.classList.remove('on');t.classList.add('out');t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true')}
+     else{t.classList.remove('on','out');t.setAttribute('tabindex','-1');t.setAttribute('aria-hidden','true')}
+    });
+    dots.forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.lp===next)));
+    resetT=setTimeout(()=>tiles.forEach(t=>{if(+t.dataset.set!==page)t.classList.remove('out')}),950);
+   }
+   const tickWall=()=>{if(!paused&&!document.hidden&&(!main||!main.hidden))showPage(page?0:1)};
+   const startWall=()=>{clearInterval(tm);tm=setInterval(tickWall,2500)};
+   wall.addEventListener('mouseenter',()=>{paused=true});
+   wall.addEventListener('mouseleave',()=>{paused=false});
+   wall.addEventListener('focusin',()=>{paused=true});
+   wall.addEventListener('focusout',()=>{paused=false});
+   dots.forEach(b=>b.addEventListener('click',()=>{showPage(+b.dataset.lp);startWall()}));
+   startWall();
+  }
  }
 }
 }
