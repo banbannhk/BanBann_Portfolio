@@ -27,13 +27,13 @@ Checked: 2 Dec 2026.
 - **Backend:** Core Java, Spring Boot, Spring MVC, Spring Security, Hibernate, Spring Data JPA, REST, GraphQL, JUnit, Mockito (8+ years)
 - **Cloud:** AWS ECS Fargate, Lambda, API Gateway, SNS, SQS
 - **Messaging and cache:** Kafka, RabbitMQ, Redis
-- **Databases:** Oracle, MySQL, PostgreSQL, MSSQL (tuning), Toad
+- **Databases:** Oracle, MySQL, MSSQL (tuning), Toad
 - **Tools:** Jira, GitLab, Jenkins CI/CD, Docker, Keycloak, LocalStack, Postman, Git, Graylog, Splunk, JasperReports
 
 ### Experience
 | Period | Role | Company | Key points |
 |---|---|---|---|
-| Sep 2025 – now | Senior Backend Developer | Codigo | Client Jurong Port. Migrating legacy on-premises port workloads to AWS Cloud (ongoing) across a 3-system port workflow: Web Portal (Check-In), Mobile App (Gate-In), Boat Booking Portal (Berth & Crane). Spring Boot microservices, Kafka, sync REST pre-check + GraphQL BFF/DSL with Spring Security & Keycloak, ECS Fargate, Lambda, API Gateway, SNS/SQS, Oracle/PostgreSQL, Redis. Jira sprints with JUnit/Mockito, Postman, Docker/LocalStack, GitLab. |
+| Sep 2025 – now | Senior Backend Developer | Codigo | Client Jurong Port. Migrating legacy on-premises port workloads to AWS Cloud (ongoing) across a 3-system port workflow: Web Portal (Check-In), Mobile App (Gate-In), Boat Booking Portal (Berth & Crane). Spring Boot microservices, Kafka, sync REST pre-check + GraphQL BFF/DSL with Spring Security & Keycloak, ECS Fargate, Lambda, API Gateway, SNS/SQS, Oracle, Redis. Jira sprints with JUnit/Mockito, Postman, Docker/LocalStack, GitLab. |
 | Feb 2022 – Aug 2025 | Product Engineer | SISTIC.com | Enterprise ticketing for Marina Bay Sands. Web &amp; Admin Panel → Main Ticketing Service → HTML5/Seat Map, Event/Venue/Product, Payment, E-Ticket &amp; Physical Ticket services on a shared Oracle DB. RabbitMQ. **90% faster peak ticketing &amp; seat-map query response, 1,000+ concurrent users.** Splunk, GCP Graylog, JasperReports. |
 | Feb 2020 – Jan 2022 | Software Engineer | Advent-Soft | PRO 1 Global Home Center (`pro1globalhomecenter.com`): Mobile REST APIs, JasperReports reporting, and Membership System integration synced with PRO 1 core enterprise system; Linn IT Mart (`linncomputer.com`) IT &amp; electronics online shopping; mentored juniors. |
 | Jan 2018 – Jan 2020 | Junior Software Engineer | Thuriya ACE Technology | Core insurance systems customized for GGI Insurance (`ggipinsurance.com`) and FNI General (`fnigeneral.com`) in Myanmar. Focused on JasperReports reporting with MSSQL, customer training & onboarding, JSF, Spring MVC, Hibernate, and production support. |

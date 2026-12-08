@@ -40,11 +40,11 @@ const P=[
     built:[
      ["GraphQL & REST BFF / DSL","Built Backend-for-Frontend and Domain Service Layer APIs in Core Java and Spring Boot behind AWS API Gateway as part of the on-premises to AWS migration."],
      ["Keycloak JWT Security","Secured check-in and domain endpoints with Spring Security and Keycloak JWT role validation."],
-     ["Kafka Lifecycle Publishing","Streamed vessel arrival and check-in state transitions through Apache Kafka into Oracle and PostgreSQL domain schemas."]
+     ["Kafka Lifecycle Publishing","Streamed vessel arrival and check-in state transitions through Apache Kafka into Oracle domain schemas."]
     ],
-    flow:"Web Portal → AWS API Gateway → GraphQL/REST BFF (Keycloak JWT) → Spring Boot Service (ECS Fargate) → Oracle / PostgreSQL + Kafka",
+    flow:"Web Portal → AWS API Gateway → GraphQL/REST BFF (Keycloak JWT) → Spring Boot Service (ECS Fargate) → Oracle DB + Kafka",
     outcome:"Reliable arrival handoff from web check-in into mobile gate-in and berth scheduling, backed by JUnit/Mockito tests and Postman collections.",
-    stack:["Core Java","Spring Boot","GraphQL","REST APIs","Spring Security","Keycloak","AWS API Gateway","Apache Kafka","Oracle","PostgreSQL"]
+    stack:["Core Java","Spring Boot","GraphQL","REST APIs","Spring Security","Keycloak","AWS API Gateway","Apache Kafka","Oracle"]
    },
    {id:"port-gatein",num:"02",name:"Mobile App — Gate-In & Cargo Validation",logo:"jp",domain:"Field Gate Operations",platform:"Mobile App · Sync Pre-Check + Async Events",
     overview:"Field workflow used at port gates to submit cargo declarations and confirm clearances before cargo moves to berths. Designed so invalid declarations are caught immediately instead of failing halfway through asynchronous processing.",
@@ -87,13 +87,13 @@ const P=[
    ["Berth Scheduling & Query Optimization","Built boat and water-bunker berth allocation workflows, and replaced per-vessel external API calls with batched Oracle queries for faster job enrichment."],
    ["Event-Driven Kafka & Lifecycle Sync","Streamed vessel, lighter berthing-time, and dockage events via Apache Kafka; traced consumer logs to fix guard conditions so loading-in-progress and berth-assigned events publish reliably."],
    ["AWS ECS Fargate & Serverless","Deployed containerized Core Java and Spring Boot microservices on AWS ECS Fargate and built serverless integrations with API Gateway, SNS/SQS queues, and AWS Lambda workers."],
-   ["Oracle, PostgreSQL & Redis Caching","Designed Oracle and PostgreSQL schemas for berth availability, bookings, and cargo state with Redis caching optimization and UAT-to-DEV test data verification via Toad."],
+   ["Oracle & Redis Caching","Designed and tuned Oracle schemas for berth availability, bookings, and cargo state with Redis caching optimization and UAT-to-DEV test data verification via Toad."],
    ["Agile Delivery & Local Dev Stack","Delivered Jira stories, bugs, and improvements across sprints with JUnit, Mockito, and Postman collections, GitLab merge requests, and a Docker local stack (Keycloak, Redis, LocalStack) documented for the team."]
   ],
   built:["Backend connecting Web Portal (Check-In), Mobile App (Gate-In), and Boat Booking Portal (Berth & Crane)","Spring Boot microservices on AWS ECS Fargate with Kafka event streaming and AWS SNS/SQS + Lambda","BFF and DSL services secured with Spring Security and Keycloak JWT","Sync REST pre-validation before async Kafka submission for atomic gate-in persistence","Batched Oracle SQL queries and Redis caching for berth availability"],
-  arch:[["Web Portal · Check-In","Mobile App · Gate-In","Boat Booking Portal"],["API Gateway","BFF · Spring Security"],["Gate-In & Cargo","Booking & Berth DSL","Vessel Sync"],["Kafka · SNS/SQS","AWS Lambda"],["Oracle · PostgreSQL","Redis Cache"]],hl:2,
-  hls:["Company: Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Remote from Bangkok)","Connected 3-system flow: Web Portal (Check-In) → Mobile App (Gate-In) → Boat Booking Portal (Berth & Crane)","Cloud-native Java / Spring Boot on AWS ECS Fargate with GraphQL BFF, Kafka, AWS SNS/SQS/Lambda, Oracle/PostgreSQL, and Redis"],
-  tags:["Core Java","Spring Boot","AWS ECS Fargate","AWS Lambda","API Gateway","SNS","SQS","Apache Kafka","REST APIs","GraphQL","Spring Security","Keycloak","Spring Data JPA","BFF Services","DSL Services","Oracle","PostgreSQL","Redis","Docker","LocalStack","JUnit","Mockito","Postman","Toad","Jira","GitLab"]},
+  arch:[["Web Portal · Check-In","Mobile App · Gate-In","Boat Booking Portal"],["API Gateway","BFF · Spring Security"],["Gate-In & Cargo","Booking & Berth DSL","Vessel Sync"],["Kafka · SNS/SQS","AWS Lambda"],["Oracle DB","Redis Cache"]],hl:2,
+  hls:["Company: Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Remote from Bangkok)","Connected 3-system flow: Web Portal (Check-In) → Mobile App (Gate-In) → Boat Booking Portal (Berth & Crane)","Cloud-native Java / Spring Boot on AWS ECS Fargate with GraphQL BFF, Kafka, AWS SNS/SQS/Lambda, Oracle, and Redis"],
+  tags:["Core Java","Spring Boot","AWS ECS Fargate","AWS Lambda","API Gateway","SNS","SQS","Apache Kafka","REST APIs","GraphQL","Spring Security","Keycloak","Spring Data JPA","BFF Services","DSL Services","Oracle","Redis","Docker","LocalStack","JUnit","Mockito","Postman","Toad","Jira","GitLab"]},
  {id:"ticket",t:"Enterprise Ticketing Platform",c:"Microservices",brand:"#0a3e9d",acc:"#f43f5e",app:"SISTIC",
   client:"SISTIC.com Pte Ltd",clKey:"sistic",venue:"Marina Bay Sands",vnKey:"mbs",role:"Product Engineer",period:"Feb 2022 – Aug 2025",
   sum:"High-concurrency web & box-office microservices sustaining 1,000+ concurrent users with 90% faster peak ticketing & seat-map response across Oracle & Redis.",
@@ -819,7 +819,7 @@ function portArchMock(){
  ${zn(426,78,346,148,'ASYNC EVENTS & AWS SERVERLESS','var(--am-org-s)')}
  ${zn(426,240,346,148,'DATABASE & CACHING','var(--am-grn-s)')}
  <g fill="none" stroke-width="1.35">
-  <path d="M106 144 V150 M106 190 V196 M106 242 V258 M106 304 V316" stroke="var(--am-teal-st)" stroke-opacity=".5"/><path d="M592 293 H606" stroke="var(--am-grn-st)" stroke-opacity=".6"/>
+  <path d="M106 144 V150 M106 190 V196 M106 242 V258 M106 304 V316" stroke="var(--am-teal-st)" stroke-opacity=".5"/>
   ${edges.map(([id,d,c])=>`<path id="${p}-${id}" d="${d}" stroke="${c}" stroke-opacity=".6" stroke-dasharray="4 4"/>`).join('')}
  </g>
  <g>${edges.map(([id,,c,dur,bg])=>`<circle class="pkt" r="2.7" fill="${c}"><animateMotion dur="${dur}s" begin="-${bg}s" repeatCount="indefinite"><mpath href="#${p}-${id}"/></animateMotion></circle>`).join('')}</g>
@@ -841,12 +841,10 @@ function portArchMock(){
  <rect x="612" y="170" width="148" height="44" rx="6" fill="var(--am-pur-bg)" stroke="var(--am-pur-st)"/>
  <text x="686" y="189.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-pur-t)">AWS Lambda</text>
  <text x="686" y="204.5" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-pur-s)">Partner Workers</text>
- <rect x="438" y="270" width="154" height="46" rx="6" fill="var(--am-grn-bg)" stroke="var(--am-grn-st)"/>
- <text x="515" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-grn-t)">Oracle DB</text>
- <text x="515" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-grn-s)">Berth · Crane · Cargo</text>
- <rect x="606" y="270" width="154" height="46" rx="6" fill="var(--am-grn-bg)" stroke="var(--am-grn-st)"/>
- <text x="683" y="290" text-anchor="middle" font-family="Geist,sans-serif" font-size="11.5" font-weight="600" fill="var(--am-grn-t)">PostgreSQL</text>
- <text x="683" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="var(--am-grn-s)">Domain Store</text>
+ <rect x="438" y="270" width="322" height="46" rx="6" fill="var(--am-grn-bg)" stroke="var(--am-grn-st)" stroke-width="1.2"/>
+ <circle cx="454" cy="293" r="3.5" fill="#22c55e"/>
+ <text x="466" y="297" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="var(--am-grn-t)">Oracle DB</text>
+ <text x="748" y="297" text-anchor="end" font-family="Space Mono,monospace" font-size="9.2" fill="var(--am-grn-s)">Berth · Crane · Cargo · Domain</text>
  <rect x="438" y="328" width="322" height="44" rx="6" fill="var(--am-red-bg)" stroke="var(--am-red-st)" stroke-width="1.15"/>
  <circle cx="454" cy="350" r="3.5" fill="#ef4444"/>
  <text x="466" y="354" font-family="Geist,sans-serif" font-size="12" font-weight="600" fill="var(--am-red-t)">Redis Cache</text>
@@ -951,10 +949,10 @@ const SHOWCASES={
     note:'Check-In starts on the Web Portal before Mobile App gate-in: BFF calls a synchronous REST status pre-check so invalid declarations fail fast without DB writes or audit drift before publishing the async Kafka submit event.',
     nodes:['web','mobile','apigw','bff','gatein','oracle','kafka'],
     edges:['e-web-gw','e-mob-gw','e-gw-bff','e-bff-gate','e-gate-ora','e-gate-kafka']},
-   booking:{label:'Boat → Berth & Crane',path:'Boat Booking Portal → API Gateway → BFF (Spring Security) → Booking & DSL + Vessel & Berth (ECS Fargate) → Oracle / PostgreSQL + Redis → Kafka',
+   booking:{label:'Boat → Berth & Crane',path:'Boat Booking Portal → API Gateway → BFF (Spring Security) → Booking & DSL + Vessel & Berth (ECS Fargate) → Oracle DB + Redis → Kafka',
     note:'Inside the Boat Booking Portal, bookings are assigned to berths and cranes using batched Oracle vessel SQL, Redis caching, and Kafka lifecycle sync.',
-    nodes:['portal','apigw','bff','booking','berth','oracle','pg','redis','kafka'],
-    edges:['e-por-gw','e-gw-bff','e-bff-book','e-bff-berth','e-book-ora','e-berth-ora','e-ora-pg','e-berth-redis','e-book-kafka']},
+    nodes:['portal','apigw','bff','booking','berth','oracle','redis','kafka'],
+    edges:['e-por-gw','e-gw-bff','e-bff-book','e-bff-berth','e-book-ora','e-berth-ora','e-berth-redis','e-book-kafka']},
    serverless:{label:'AWS Serverless (SNS · SQS · Lambda)',path:'Booking & DSL (ECS Fargate) → Apache Kafka + AWS SNS → SQS → AWS Lambda Workers',
     note:'Asynchronous event-driven workflows on AWS: Booking services fan out notifications and dockage updates via Kafka and SNS/SQS to AWS Lambda workers so partner integrations scale independently.',
     nodes:['booking','kafka','sns','lambda'],
@@ -977,7 +975,6 @@ const SHOWCASES={
    sns:['AWS SNS · SQS','Managed pub/sub fan-out (SNS) and durable queues (SQS) powering reliable asynchronous workflows.'],
    lambda:['AWS Lambda · Serverless Integrations','Serverless workers triggered by SNS/SQS for decoupled async event processing with zero server overhead.'],
    oracle:['Oracle DB · Berth, Crane & Cargo SQL','Tuned relational schemas for berth schedules, crane availability, vessel enrichment, and cargo declarations.'],
-   pg:['PostgreSQL · Domain Persistence','Relational database supporting domain service storage alongside Oracle.'],
    redis:['Redis Cache · Availability Optimization','In-memory caching layer accelerating berth availability lookups and reducing load on Oracle.']
   },
   svg:()=>{
@@ -989,7 +986,7 @@ const SHOWCASES={
     ['e-gate-ora','M548 81 C578 81 578 226 608 226','gatein','oracle'],['e-book-kafka','M548 169 C578 169 578 72 608 72','booking','kafka'],
     ['e-book-sns','M548 169 C578 169 578 125 608 125','booking','sns'],['e-sns-lam','M744 125 H760','sns','lambda'],
     ['e-book-ora','M548 169 C578 169 578 232 608 232','booking','oracle'],['e-berth-ora','M548 257 C578 257 578 238 608 238','berth','oracle'],
-    ['e-berth-redis','M548 257 C578 257 578 292 608 292','berth','redis'],['e-ora-pg','M746 232 H758','oracle','pg']
+    ['e-berth-redis','M548 257 C578 257 578 292 608 292','berth','redis']
    ];
    return `<svg class="jp-svg" viewBox="0 0 920 340" role="img" aria-label="Interactive Jurong Port backend architecture">
     <defs><marker id="sc-arr-port" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#24bdb6"/></marker></defs>
@@ -1002,8 +999,8 @@ const SHOWCASES={
     ${scNode('bff',214,184,124,72,'BFF Service','Security · Keycloak',1)}${scNode('gatein',390,52,158,58,'Gate-In &amp; Cargo','Sync Pre-Check API',1)}
     ${scNode('booking',390,140,158,58,'Booking &amp; DSL','Boat → Berth–Crane',1)}${scNode('berth',390,228,158,58,'Vessel &amp; Berth','Batched SQL · Sync',1)}
     ${scNode('kafka',608,42,288,46,'Apache Kafka','Event Streaming · Visit Topics')}${scNode('sns',608,102,136,46,'AWS SNS · SQS','Async Fan-Out')}
-    ${scNode('lambda',760,102,136,46,'AWS Lambda','Partner Workers')}${scNode('oracle',608,208,138,48,'Oracle DB','Berth · Crane · Cargo')}
-    ${scNode('pg',758,208,138,48,'PostgreSQL','Service Store')}${scNode('redis',608,268,288,48,'Redis Cache','Berth Availability Cache')}
+    ${scNode('lambda',760,102,136,46,'AWS Lambda','Partner Workers')}${scNode('oracle',608,208,288,48,'Oracle DB','Berth · Crane · Cargo Schemas')}
+    ${scNode('redis',608,268,288,48,'Redis Cache','Berth Availability Cache')}
    </svg>`;
   }
  },
@@ -1324,7 +1321,7 @@ function route(){
 addEventListener('hashchange',route);route();
 
 const E=[
- {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Present",m:"Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Singapore) · Remote from Bangkok",b:["Migrating legacy on-premises port workloads to AWS Cloud (ECS Fargate, API Gateway, SNS/SQS, Lambda) while building services across Web Portal (Check-In), Mobile App (Gate-In), and Boat Booking Portal (Berth & Crane)","Built Core Java & Spring Boot GraphQL/REST BFF and DSL microservices secured with Spring Security & Keycloak JWT, adding synchronous REST pre-validation before async Kafka submission to prevent partial writes and audit drift","Replaced per-vessel external calls with batched Oracle SQL and layered Redis caching over Oracle and PostgreSQL schemas","Delivered Jira sprint stories with Singapore cross-functional teams using JUnit/Mockito, Postman, Toad UAT-to-DEV verification, GitLab MRs, and a documented Docker local stack (Keycloak, Redis, LocalStack)"],t:["Core Java","Spring Boot","Spring Data JPA","Kafka","REST APIs","GraphQL","AWS ECS Fargate","AWS Lambda","API Gateway","SNS / SQS","Spring Security","Keycloak","BFF / DSL","Oracle","PostgreSQL","Redis","Docker","LocalStack","JUnit / Mockito","Postman","Toad","Jira","GitLab"]},
+ {r:"Senior Backend Developer @ Codigo",y:"Sep 2025 – Present",m:"Codigo – The Mobile App Company · Client: Jurong Port Pte Ltd (Singapore) · Remote from Bangkok",b:["Migrating legacy on-premises port workloads to AWS Cloud (ECS Fargate, API Gateway, SNS/SQS, Lambda) while building services across Web Portal (Check-In), Mobile App (Gate-In), and Boat Booking Portal (Berth & Crane)","Built Core Java & Spring Boot GraphQL/REST BFF and DSL microservices secured with Spring Security & Keycloak JWT, adding synchronous REST pre-validation before async Kafka submission to prevent partial writes and audit drift","Replaced per-vessel external calls with batched Oracle SQL and layered Redis caching over Oracle schemas","Delivered Jira sprint stories with Singapore cross-functional teams using JUnit/Mockito, Postman, Toad UAT-to-DEV verification, GitLab MRs, and a documented Docker local stack (Keycloak, Redis, LocalStack)"],t:["Core Java","Spring Boot","Spring Data JPA","Kafka","REST APIs","GraphQL","AWS ECS Fargate","AWS Lambda","API Gateway","SNS / SQS","Spring Security","Keycloak","BFF / DSL","Oracle","Redis","Docker","LocalStack","JUnit / Mockito","Postman","Toad","Jira","GitLab"]},
  {r:"Product Engineer @ SISTIC.com",y:"Feb 2022 – Aug 2025",m:"SISTIC.com Pte Ltd · Key venue: Marina Bay Sands (Singapore) · Remote",b:["Engineered the Main Ticketing Service for Web Portal and SISTIC Admin Panel sales by event and venue, orchestrating HTML5 Seat Map, Event/Venue/Product, Payment, and E-Ticket (PDF/QR) or Physical Ticket fulfillment","Unified ticketing services on one shared Oracle DB, achieving 90% faster peak ticketing & seat-map query response while sustaining 1,000+ concurrent users via tuned Native SQL and Redis caching","Connected Fee and Event microservices via RabbitMQ async queues without slowing live checkout","Monitored high-traffic Marina Bay Sands launches in Splunk and GCP Graylog, maintained JasperReports sales reports, and shipped containerized releases via Docker and Jenkins CI/CD"],t:["Java","Spring MVC","Spring Boot","Hibernate","HTML5 Seat Map","REST APIs","RabbitMQ","Redis","Oracle","Splunk","GCP Graylog","JasperReports","Docker","Jenkins"]},
  {r:"Software Engineer @ Advent-Soft",y:"Feb 2020 – Jan 2022",m:"Advent-Soft Co., Ltd · Clients: PRO 1 Global Home Center & Linn IT Mart (Myanmar)",b:["Built Android, iOS, and web REST APIs for PRO 1 Global Home Center covering division/township catalogs, product comparisons, promotions, cart, and checkout, alongside operational sales and VIP JasperReports over MySQL","Integrated PRO 1's online and mobile Membership System with its core enterprise platform to synchronize VIP member IDs, points collection, coupon vouchers, and purchase history","Developed multi-category IT & electronics catalog, cart, and order workflows for Linn IT Mart (linncomputer.com) with jQuery storefront support, live defect resolution, code reviews, and junior developer mentoring"],t:["Java","Spring Boot","Hibernate","REST APIs","MySQL","JasperReports","jQuery"]},
  {r:"Junior Software Engineer @ Thuriya ACE",y:"Jan 2018 – Jan 2020",m:"Thuriya ACE Technology · Clients: GGI Insurance & FNI General (Myanmar)",b:["Built and tuned JasperReports (.jrxml → PDF/Excel) policy schedules, premium summaries, and multi-branch claims reconciliation backed by MSSQL for GGI Insurance and FNI General","Customised shared Java, JSF, Spring MVC, and Hibernate insurance modules to separate client underwriting, endorsement, and policy rules across Fire, Motor, Marine Cargo, Health, Life, and Travel lines","Conducted hands-on customer training and portal onboarding for underwriting, operations, and finance teams while providing live production support and SQL/JSF incident resolution"],t:["Java","JSF","Spring MVC","Hibernate","MSSQL","JasperReports","Client Training"]}
@@ -1344,7 +1341,7 @@ addEventListener('scroll',tlUpdate,{passive:true});addEventListener('resize',tlU
 const S=[
  ["Backend","8+ years","Core Java, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, JSF, REST, GraphQL, Spring Security, JWT, JUnit, Mockito"],
  ["Cloud","AWS certified","ECS Fargate, Lambda, API Gateway, SNS, SQS, GCP"],
- ["Data & messaging","4+ years","Oracle, PostgreSQL, MySQL, MSSQL, Redis, Redisson, Kafka, RabbitMQ"],
+ ["Data & messaging","4+ years","Oracle, MySQL, MSSQL, Redis, Redisson, Kafka, RabbitMQ"],
  ["DevOps & tools","4+ years","Jira, Docker, Jenkins CI/CD, Git, GitLab, Keycloak, LocalStack, Postman, Toad, Graylog, Splunk, JasperReports, Quartz"]
 ];
 const SI=[["#60a5fa","<path d=\"M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12\"/>"],["#fb923c","<path d=\"M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z\"/>"],["#4ade80","<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"2.5\"/><path d=\"M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5\"/>"],["#f472b6","<path d=\"M4 17l5-5-5-5M12 19h8\"/>"]];
@@ -1367,12 +1364,12 @@ if(ty)tick();
     hubSub:'ECS Fargate · Kafka · SNS/SQS',seqSub:'REST & GraphQL → SNS / SQS',total:31,
     hub:['Spring Boot','ECS Fargate · DSL','ECS Fargate'],
     L:[['web','REST · GraphQL APIs','REST · GraphQL','REST · GQL'],['apigw','API GW · Keycloak','API GW · Auth','API GW'],['bff','BFF · Spring Security','BFF · Security','BFF · Auth']],
-    R:[['kafka','Kafka','Kafka','Kafka'],['sns','AWS SNS · SQS','AWS SNS · SQS','SNS · SQS'],['lambda','AWS Lambda','AWS Lambda','Lambda'],['db','Oracle · PostgreSQL','Oracle · PG','Oracle · PG'],['redis','Redis','Redis','Redis']],
+    R:[['kafka','Kafka','Kafka','Kafka'],['sns','AWS SNS · SQS','AWS SNS · SQS','SNS · SQS'],['lambda','AWS Lambda','AWS Lambda','Lambda'],['db','Oracle DB','Oracle DB','Oracle'],['redis','Redis','Redis','Redis']],
     lanes:[['API Gateway','API GW'],['BFF · Auth','BFF'],['Spring Boot','Booking'],['Kafka','Kafka'],['SNS · SQS','SNS/SQS']],
     steps:[
      {f:0,t:1,l:'REST · GraphQL',log:'api-gw: REST pre-check + POST /graphql → bookBerth("B3")',e:['web','apigw']},
      {f:1,t:2,l:'Keycloak · BFF',log:'bff: Spring Security + Keycloak JWT → ECS Fargate DSL',e:['bff']},
-     {f:2,t:3,l:'berth.booked',log:'kafka: gate-in & berth.booked → Oracle, PostgreSQL & Redis',e:['kafka','db','redis']},
+     {f:2,t:3,l:'berth.booked',log:'kafka: gate-in & berth.booked → Oracle DB & Redis',e:['kafka','db','redis']},
      {f:2,t:4,l:'SNS → SQS',log:'aws: SNS fan-out → SQS queue → Lambda async workflow',e:['sns','lambda']},
      {f:2,t:1,l:'201 Created',r:1,log:'oracle: berth B3 schedule saved · redis cache refreshed',e:['db','redis']},
      {f:1,t:0,l:'200 OK · synced',r:1,log:'200 OK  check-in, gate-in & berth B3 synced · ECS Fargate',e:['web','apigw']}]},
@@ -1613,7 +1610,7 @@ function local(q){const my=/[က-႟]/.test(q),t=q.toLowerCase(),has=(...k)=>k.s
  if(has("jurong","codigo","berth","crane","gate-in","check-in","vessel","lighter"))return["At Codigo for Jurong Port (Sep 2025 – now), he is migrating on-premises port workloads to AWS Cloud and building Java/Spring Boot microservices across Web Portal (Check-In), Mobile App (Gate-In), and Boat Booking Portal (Berth & Crane) with Kafka, GraphQL, ECS Fargate, SNS/SQS/Lambda, Oracle, and Redis.",["Open Jurong Port case study","#work-port"]];
  if(has("jira","agile","sprint","workflow","keycloak","localstack"))return["He delivers Jira sprint tickets end to end: log tracing and planning, Spring Boot changes with JUnit/Mockito and Postman suites, a Docker local stack (Keycloak, Redis, LocalStack), and GitLab merge requests through DEV and UAT.",["Open Jurong Port case study","#work-port"]];
  if(has("kafka","rabbit","redis","message","event"))return["He uses Kafka for event streaming (Jurong Port, his Booking API), RabbitMQ for integrations at SISTIC, and Redis for caching and distributed locks (Redisson)."];
- if(has("stack","skill","tech","java","spring","database","sql","program","language"))return["Core Java and Spring Boot (8+ years), plus Spring MVC, Hibernate, REST and GraphQL. Data: Oracle, PostgreSQL, MySQL, MSSQL. Messaging: Kafka, RabbitMQ, Redis. Cloud: AWS. Tools: Docker, Jenkins, Git, Graylog, Splunk.",["See expertise","#expertise"]];
+ if(has("stack","skill","tech","java","spring","database","sql","program","language"))return["Core Java and Spring Boot (8+ years), plus Spring MVC, Hibernate, REST and GraphQL. Data: Oracle, MySQL, MSSQL. Messaging: Kafka, RabbitMQ, Redis. Cloud: AWS. Tools: Docker, Jenkins, Git, Graylog, Splunk.",["See expertise","#expertise"]];
  if(has("advent","pro1","pro 1","linn","membership","ecommerce","e-commerce"))return["At Advent-Soft (Feb 2020 – Jan 2022), he built Mobile REST APIs, JasperReports reporting, and the VIP Membership System syncing with PRO 1 Global Home Center's core enterprise system, plus online electronics e-commerce features for Linn IT Mart (linncomputer.com).",["Open e-commerce case study","#work-cart"]];
  if(has("thuriya","ggi","fni","insurance","training"))return["At Thuriya ACE Technology (Jan 2018 – Jan 2020), he worked on core insurance systems for GGI Insurance and FNI General in Myanmar — specializing in JasperReports PDF/Excel reporting with MSSQL, hands-on customer training for staff onboarding, JSF/Spring MVC/Hibernate customisation, and production support.",["Open insurance case study","#work-shield"]];
  if(has("project","work","portfolio","booking"))return["Highlights: Jurong Port on-prem to AWS migration & berth booking, Singapore's SISTIC ticketing platform, PRO 1 & Linn IT Mart e-commerce, GGI & FNI insurance systems, and an open-source Booking System API on GitHub.",["Browse projects","#work"]];
