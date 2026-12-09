@@ -1491,8 +1491,20 @@ if(ty)tick();
  }}
 
 
-const nav=document.getElementById('nav'),top=document.getElementById('top');
+const nav=document.getElementById('nav'),top=document.getElementById('top'),navTog=document.getElementById('navTog');
 const navLinks=[...document.querySelectorAll('#navLinks a[data-sec]:not([hidden])')],navLine=document.getElementById('navLine');
+function setMenuOpen(open){
+ if(!nav)return;
+ nav.classList.toggle('menu-open',open);
+ if(navTog)navTog.setAttribute('aria-expanded',open?'true':'false');
+}
+if(navTog){
+ navTog.addEventListener('click',e=>{e.stopPropagation();setMenuOpen(!nav.classList.contains('menu-open'))});
+ document.addEventListener('click',e=>{if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setMenuOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('menu-open')){setMenuOpen(false);navTog.focus()}});
+ const navLogo=nav.querySelector('.logo');
+ if(navLogo)navLogo.addEventListener('click',()=>setMenuOpen(false));
+}
 let navActive='home',navLock='',navLockTimer=0;
 function moveNavLine(immediate){
  const a=navLinks.find(x=>x.dataset.sec==navActive);
@@ -1540,13 +1552,14 @@ function navScroll(immediate=false){
  setNav(id,immediate);
 }
 navLinks.forEach(a=>a.addEventListener('click',()=>{
+ setMenuOpen(false);
  const id=a.dataset.sec;
  navLock=id;clearTimeout(navLockTimer);
  navLockTimer=setTimeout(()=>{navLock='';navScroll()},850);
  setNav(id,false);
 }));
 addEventListener('scroll',()=>navScroll(false),{passive:true});
-addEventListener('resize',()=>{moveNavLine(true);navScroll(true)});
+addEventListener('resize',()=>{if(innerWidth>720)setMenuOpen(false);moveNavLine(true);navScroll(true)});
 addEventListener('hashchange',()=>{if(main&&main.hidden)setNav('work',false);else setTimeout(()=>navScroll(false),60)});
 document.fonts?.ready?.then(()=>moveNavLine(true));
 if(main&&main.hidden)setNav('work',true);else navScroll(true);

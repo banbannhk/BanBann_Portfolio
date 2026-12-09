@@ -1368,12 +1368,9 @@ nav.on{background:rgba(12,12,16,.9);border-bottom-color:rgba(255,255,255,.24)}
  .pd-cards{gap:0}
  .pd-card:first-child{border-right:0}
 }
-@media (max-width:640px){
- .nav{gap:12px;height:56px}
- .logo{font-size:15.5px;flex:none}
- .links{display:flex!important;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:14px;padding-right:12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .links::-webkit-scrollbar{display:none}
- .links a{font-size:13px;padding:8px 0}
+@media (max-width:720px){
+ .nav{gap:10px;height:56px}
+ .logo{font-size:16px;flex:none}
 }
 @media (max-width:600px){
  .ec-cov{padding:14px 12px 0}
@@ -1595,9 +1592,50 @@ nav.on{background:rgba(12,12,16,.9);border-bottom-color:rgba(255,255,255,.24)}
 :root[data-theme="light"] .cert-badge:hover .cert-txt{color:var(--vio)}
 :root[data-theme="light"] .aws-inline .aws-sm{color:#232f3e}
 
-/* mobile nav-r + theme switcher layout */
+/* mobile nav-r + theme switcher + hamburger menu */
 .theme-sw{flex:none}
-@media (max-width:640px){.nav-r{flex:1;min-width:0;justify-content:flex-end;gap:8px}}
+.links a{flex:none}
+.nav-tog{display:none;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;flex:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.nav-tog:hover{border-color:var(--vio);color:var(--ink)}
+.nav-tog .ic-x{display:none}
+nav.menu-open .nav-tog .ic-m{display:none}
+nav.menu-open .nav-tog .ic-x{display:block}
+nav.menu-open .nav-tog{border-color:var(--vio);background:rgba(96,165,250,.12)}
+:root[data-theme="light"] .nav-tog{background:rgba(15,23,42,.03);border-color:var(--line2)}
+:root[data-theme="light"] nav.menu-open .nav-tog{background:rgba(37,99,235,.08);border-color:var(--vio);color:var(--vio)}
+@media (max-width:720px){
+ .nav-r{margin-left:auto;gap:8px;flex:none}
+ .nav-tog{display:inline-grid}
+ .links{display:none!important}
+ nav.menu-open{background:rgba(12,12,16,.96);border-bottom-color:var(--line)}
+ nav.menu-open .links{
+  display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
+  position:absolute;left:0;right:0;top:100%;
+  padding:10px var(--px) 16px;
+  background:rgba(12,12,16,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 18px 36px rgba(0,0,0,.42);
+  overflow:visible;-webkit-mask-image:none;mask-image:none
+ }
+ nav.menu-open .links a{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:11px 14px;border-radius:10px;
+  font-size:15px;font-weight:500;color:var(--mute)
+ }
+ nav.menu-open .links a[hidden]{display:none}
+ nav.menu-open .links a:hover,nav.menu-open .links a:focus-visible{background:rgba(255,255,255,.05);color:var(--ink)}
+ nav.menu-open .links a.on{background:rgba(96,165,250,.13);color:var(--ink)}
+ nav.menu-open .links a.on::after{content:"";width:6px;height:6px;border-radius:999px;background:var(--vio)}
+ .nav-line{display:none}
+ :root[data-theme="light"] nav.menu-open{background:rgba(248,249,251,.98)}
+ :root[data-theme="light"] nav.menu-open .links{background:rgba(248,249,251,.98);border-bottom-color:rgba(15,23,42,.12);box-shadow:0 18px 36px rgba(15,23,42,.12)}
+ :root[data-theme="light"] nav.menu-open .links a:hover,:root[data-theme="light"] nav.menu-open .links a:focus-visible{background:rgba(15,23,42,.05);color:var(--ink)}
+ :root[data-theme="light"] nav.menu-open .links a.on{background:rgba(37,99,235,.1);color:var(--vio)}
+}
+@media (max-width:380px){
+ .theme-sw button{width:26px;height:26px}
+ .nav-tog{width:34px;height:34px}
+}
 
 /* ===== theme-aware showcase cover backgrounds (Dark vs Light) ===== */
 /* Jurong Port backdrop in dark mode: deep calm teal-slate behind the white portal mockup */
